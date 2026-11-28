@@ -516,7 +516,7 @@
             "type": "string",
             "minLength": 1,
             "title": "Period",
-            "description": "Display text, e.g. 'Jul 2023 – Jul 2025'."
+            "description": "Display text, e.g. 'Jul 2023 \u2013 Jul 2025'."
           },
           "title": {
             "anyOf": [
