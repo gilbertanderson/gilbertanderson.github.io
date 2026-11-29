@@ -87,6 +87,8 @@ export type Role = {
   company: string;
   /** Company logo, path under frontend/public. */
   logo?: string | null;
+  /** Who the work was for, used to color the career timeline. */
+  sector?: ("defense" | "intelligence" | "commercial") | null;
   /** Display text, e.g. 'Jul 2023 – Jul 2025'. */
   period: string;
   title?: string | null;
@@ -98,6 +100,11 @@ export type Stat = {
   /** The figure as shown, e.g. '15+'. */
   value: string;
   label: string;
+};
+export type SkillTrack = {
+  name: string;
+  /** Case-sensitive regular expressions tested against each role's titles, notes and highlights. */
+  match: string[];
 };
 export type ToolGroup = {
   group: string;
@@ -141,6 +148,7 @@ export type SiteContent = {
   projects: Project[];
   experience?: Role[];
   stats?: Stat[];
+  skill_tracks?: SkillTrack[];
   tools: ToolGroup[];
   core_skills?: SkillLevel[];
   credentials?: ToolGroup[];

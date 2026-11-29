@@ -4,10 +4,11 @@ import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import type { Role, Stat } from '../client/siteApi';
+import type { Role, SkillTrack, Stat } from '../client/siteApi';
 import { mono } from '../theme';
 import ResumeMenu from './ResumeMenu';
 import Section from './Section';
+import SkillPicker, { matchRoles } from './SkillPicker';
 import Stats from './Stats';
 import Timeline from './Timeline';
 
@@ -80,10 +81,13 @@ function RoleList({ roles, continued, offset = 0 }: { roles: Role[]; continued?:
   );
 }
 
-type Props = { roles: Role[]; stats?: Stat[]; resume?: string | null; resumePdf?: string | null };
+type Props = { roles: Role[]; stats?: Stat[]; tracks?: SkillTrack[]; resume?: string | null; resumePdf?: string | null };
 
-export default function Experience({ roles, stats = [], resume, resumePdf }: Props) {
+export default function Experience({ roles, stats = [], tracks = [], resume, resumePdf }: Props) {
   const [showAll, setShowAll] = useState(false);
+  const [skill, setSkill] = useState<string | null>(null);
+  const track = tracks.find((t) => t.name === skill);
+  const highlight = track ? matchRoles(roles, track) : null;
   // Open the older roles if needed, then scroll to the role picked on the timeline.
   const select = (index: number) => {
     if (index >= RECENT) setShowAll(true);
@@ -103,7 +107,8 @@ export default function Experience({ roles, stats = [], resume, resumePdf }: Pro
       }
     >
       {stats.length ? <Stats stats={stats} /> : null}
-      <Timeline roles={roles} onSelect={select} />
+      {tracks.length ? <SkillPicker roles={roles} tracks={tracks} selected={skill} onChange={setSkill} /> : null}
+      <Timeline roles={roles} onSelect={select} highlight={highlight} />
       <RoleList roles={roles.slice(0, RECENT)} />
       {roles.length > RECENT ? (
         <>
