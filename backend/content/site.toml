@@ -403,7 +403,7 @@ highlights = [
 
 [[experience]]
 company = "Jacobs"
-sector = "commercial"
+sector = "intelligence"
 logo = "/logos/jacobs.jpg"
 title = "User Experience Designer"
 period = "Jun 2020 – Jan 2021"
@@ -470,7 +470,7 @@ highlights = [
 
 [[experience]]
 company = "Universal Consulting Services (UCS)"
-sector = "commercial"
+sector = "defense"
 logo = "/logos/ucs.jpg"
 title = "Senior Application Developer"
 period = "Apr 2018 – Jun 2018"
