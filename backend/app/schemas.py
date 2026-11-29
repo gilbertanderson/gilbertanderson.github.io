@@ -5,9 +5,10 @@ TypeScript types from that file, so a change here shows up as a type error
 in the React code that uses it.
 """
 
+import re
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
 HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
 
@@ -78,6 +79,9 @@ class Position(Strict):
 class Role(Strict):
     company: str = Field(min_length=1)
     logo: str | None = Field(default=None, description="Company logo, path under frontend/public.")
+    sector: Literal["defense", "intelligence", "commercial"] | None = Field(
+        default=None, description="Who the work was for, used to color the career timeline."
+    )
     period: str = Field(min_length=1, description="Display text, e.g. 'Jul 2023 – Jul 2025'.")
     title: str | None = None
     highlights: list[str] = []
@@ -98,6 +102,20 @@ class Stat(Strict):
 
     value: str = Field(min_length=1, description="The figure as shown, e.g. '15+'.")
     label: str = Field(min_length=1)
+
+
+class SkillTrack(Strict):
+    """A skill you can pick above the career timeline to highlight the roles whose text mentions it."""
+
+    name: str = Field(min_length=1)
+    match: list[str] = Field(min_length=1, description="Case-sensitive regular expressions tested against each role's titles, notes and highlights.")
+
+    @field_validator("match")
+    @classmethod
+    def _patterns_compile(cls, v: list[str]) -> list[str]:
+        for pattern in v:
+            re.compile(pattern)
+        return v
 
 
 class Article(Strict):
@@ -133,6 +151,7 @@ class SiteContent(Strict):
     projects: list[Project] = Field(min_length=1)
     experience: list[Role] = []
     stats: list[Stat] = []
+    skill_tracks: list[SkillTrack] = []
     tools: list[ToolGroup]
     core_skills: list[SkillLevel] = []
     credentials: list[ToolGroup] = []

@@ -150,8 +150,59 @@ label = "investigators and auditors trained"
 value = "TS/SCI"
 label = "active clearance with CI polygraph"
 
+# Skills you can pick above the career timeline. Each one highlights the roles whose titles,
+# notes or highlights match one of its patterns, so the chart only shows what the role text says.
+[[skill_tracks]]
+name = "React"
+match = ["\\bReact\\b"]
+
+[[skill_tracks]]
+name = "TypeScript"
+match = ["TypeScript"]
+
+[[skill_tracks]]
+name = "Angular"
+match = ["\\bAngular"]
+
+[[skill_tracks]]
+name = "Java"
+match = ["\\bJava\\b", "Spring"]
+
+[[skill_tracks]]
+name = "Python"
+match = ["Python"]
+
+[[skill_tracks]]
+name = "Docker & Kubernetes"
+match = ["Docker", "Kubernetes"]
+
+[[skill_tracks]]
+name = "AWS"
+match = ["\\bAWS\\b"]
+
+[[skill_tracks]]
+name = "CI/CD"
+match = ["CI/CD", "Jenkins", "GitLab", "GitHub Actions"]
+
+[[skill_tracks]]
+name = "Dashboards"
+match = ["Grafana", "dashboard"]
+
+[[skill_tracks]]
+name = "Generative AI"
+match = ["\\bLLM", "Claude", "GPT", "generative AI", "Bedrock"]
+
+[[skill_tracks]]
+name = "Section 508"
+match = ["508", "WCAG"]
+
+[[skill_tracks]]
+name = "Scrum"
+match = ["Scrum"]
+
 [[experience]]
 company = "CACI International Inc"
+sector = "defense"
 logo = "/logos/caci.svg"
 title = "Senior Software Engineer, UI Team Lead"
 period = "Feb 2026 – Present"
@@ -168,6 +219,7 @@ highlights = [
 
 [[experience]]
 company = "StrikeWorks Studio"
+sector = "commercial"
 logo = "/logos/strikeworks.jpg"
 period = "Jul 2020 – Present"
 
@@ -205,6 +257,7 @@ highlights = [
 
 [[experience]]
 company = "Federal Bureau of Investigation (FBI CJIS Division)"
+sector = "intelligence"
 logo = "/logos/fbi.jpg"
 title = "Software Engineer"
 period = "Aug 2024 – Jan 2025"
@@ -215,6 +268,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Department of Defense (DTRA)"
+sector = "defense"
 logo = "/logos/dtra.png"
 period = "Jul 2023 – Jul 2025"
 
@@ -231,6 +285,7 @@ highlights = [
 
 [[experience]]
 company = "Plarium USA (Rumble Entertainment)"
+sector = "commercial"
 logo = "/logos/plarium.jpg"
 title = "Technical Producer"
 period = "Jun 2022 – Mar 2023"
@@ -245,6 +300,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Department of Homeland Security (DHS)"
+sector = "intelligence"
 logo = "/logos/dhs.jpg"
 title = "Lead User Interface Developer"
 period = "Feb 2022 – May 2022"
@@ -256,6 +312,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Department of Defense (Navy)"
+sector = "defense"
 logo = "/logos/navy.jpg"
 title = "Senior Frontend Developer"
 period = "Dec 2021 – Feb 2023"
@@ -268,6 +325,7 @@ highlights = [
 
 [[experience]]
 company = "GE Transportation, a Wabtec company"
+sector = "commercial"
 logo = "/logos/wabtec.jpg"
 title = "Senior Quality Assurance Automation Engineer"
 period = "Aug 2021 – Nov 2021"
@@ -281,6 +339,7 @@ highlights = [
 
 [[experience]]
 company = "Fusion92"
+sector = "commercial"
 logo = "/logos/fusion92.jpg"
 title = "Senior Web Developer"
 period = "Jul 2021 – Aug 2021"
@@ -290,6 +349,7 @@ highlights = [
 
 [[experience]]
 company = "Quad22 Foundation"
+sector = "commercial"
 logo = "/logos/quad22.jpg"
 period = "May 2021 – May 2022"
 
@@ -309,6 +369,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Department of the Treasury"
+sector = "intelligence"
 logo = "/logos/treasury.jpg"
 title = "Senior User Experience Designer"
 period = "Jan 2021 – Mar 2021"
@@ -318,6 +379,7 @@ highlights = [
 
 [[experience]]
 company = "Mobomo"
+sector = "commercial"
 logo = "/logos/mobomo.jpg"
 title = "Software Engineer"
 period = "Oct 2020 – Nov 2020"
@@ -327,6 +389,7 @@ highlights = [
 
 [[experience]]
 company = "National Geospatial-Intelligence Agency (NGA)"
+sector = "intelligence"
 logo = "/logos/nga.jpg"
 title = "Lead Software Engineer"
 period = "Sep 2020 – Jul 2021"
@@ -340,6 +403,7 @@ highlights = [
 
 [[experience]]
 company = "Jacobs"
+sector = "commercial"
 logo = "/logos/jacobs.jpg"
 title = "User Experience Designer"
 period = "Jun 2020 – Jan 2021"
@@ -351,6 +415,7 @@ highlights = [
 
 [[experience]]
 company = "Federal Bureau of Investigation (FBI)"
+sector = "intelligence"
 logo = "/logos/fbi.jpg"
 title = "Software Developer"
 period = "Oct 2019 – Oct 2020"
@@ -362,6 +427,7 @@ highlights = [
 
 [[experience]]
 company = "Defense Information Systems Agency (DISA)"
+sector = "defense"
 logo = "/logos/disa.jpg"
 title = "Software Engineer"
 period = "Jun 2018 – Aug 2018"
@@ -371,6 +437,7 @@ highlights = [
 
 [[experience]]
 company = "Defense Intelligence Agency (DIA)"
+sector = "intelligence"
 logo = "/logos/dia.jpg"
 period = "May 2018 – Aug 2019"
 
@@ -403,6 +470,7 @@ highlights = [
 
 [[experience]]
 company = "Universal Consulting Services (UCS)"
+sector = "commercial"
 logo = "/logos/ucs.jpg"
 title = "Senior Application Developer"
 period = "Apr 2018 – Jun 2018"
@@ -413,6 +481,7 @@ highlights = [
 
 [[experience]]
 company = "7 Generation Games"
+sector = "commercial"
 logo = "/logos/7-generation-games.jpg"
 title = "Game Programmer"
 period = "Jan 2018 – Mar 2018"
@@ -422,6 +491,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Army Human Resources Command"
+sector = "defense"
 logo = "/logos/army.jpg"
 title = "Java Developer"
 period = "Aug 2017 – Apr 2018"
@@ -433,6 +503,7 @@ highlights = [
 
 [[experience]]
 company = "GE Digital, supporting GE Transportation and GE Oil & Gas (Baker Hughes)"
+sector = "commercial"
 logo = "/logos/ge.jpg"
 title = "Software Engineer"
 period = "Oct 2016 – Jan 2018"
@@ -446,6 +517,7 @@ highlights = [
 
 [[experience]]
 company = "Premium Parking"
+sector = "commercial"
 logo = "/logos/premium-parking.jpg"
 title = "IT Intern"
 period = "Oct 2016 – Dec 2016"
@@ -456,6 +528,7 @@ highlights = [
 
 [[experience]]
 company = "Criterion Systems"
+sector = "defense"
 logo = "/logos/criterion.jpg"
 title = "IT Consultant"
 period = "May 2016 – Jul 2016"
@@ -465,6 +538,7 @@ highlights = [
 
 [[experience]]
 company = "U.S. Department of Defense (Marine Forces Reserve)"
+sector = "defense"
 logo = "/logos/marforres.jpg"
 title = "IT Specialist/SharePoint Developer"
 period = "Sep 2015 – Mar 2016"
@@ -474,6 +548,7 @@ highlights = [
 
 [[experience]]
 company = "SmartSource Technical Solutions"
+sector = "commercial"
 logo = "/logos/smartsource.jpg"
 title = "IT Consultant"
 period = "Aug 2015 – Aug 2016"
@@ -483,6 +558,7 @@ highlights = [
 
 [[experience]]
 company = "Modis"
+sector = "commercial"
 logo = "/logos/modis.jpg"
 title = "IT Consultant"
 period = "May 2015 – Aug 2015"
@@ -492,6 +568,7 @@ highlights = [
 
 [[experience]]
 company = "Coca-Cola Bottling Company UNITED"
+sector = "commercial"
 logo = "/logos/cocacola-united.jpg"
 title = "IT Intern"
 period = "Dec 2014 – Mar 2015"
@@ -501,6 +578,7 @@ highlights = [
 
 [[experience]]
 company = "Electronic Arts (EA)"
+sector = "commercial"
 logo = "/logos/ea.jpg"
 title = "Compatibility and Technology (CAT) Lab Technician"
 period = "Apr 2014 – Apr 2015"
@@ -511,6 +589,7 @@ highlights = [
 
 [[experience]]
 company = "PRO Unlimited"
+sector = "commercial"
 logo = "/logos/pro-unlimited.jpg"
 title = "QA Tester, Mobile"
 period = "Jan 2014 – Apr 2014"
@@ -521,6 +600,7 @@ highlights = [
 
 [[experience]]
 company = "Air National Guard"
+sector = "defense"
 logo = "/logos/air-national-guard.jpg"
 title = "Client Systems Technician"
 period = "Jan 2013 – Jan 2019"
@@ -532,6 +612,7 @@ highlights = [
 
 [[experience]]
 company = "StrikeWorks"
+sector = "commercial"
 logo = "/logos/strikeworks.jpg"
 period = "Dec 2012 – Sep 2019"
 
@@ -551,6 +632,7 @@ highlights = [
 
 [[experience]]
 company = "University of Louisiana at Lafayette"
+sector = "commercial"
 logo = "/logos/ull.jpg"
 title = "Computer Lab Assistant"
 period = "Jan 2012 – Mar 2012"
@@ -560,6 +642,7 @@ highlights = [
 
 [[experience]]
 company = "Best Buy"
+sector = "commercial"
 logo = "/logos/bestbuy.jpg"
 title = "Computer Sales Specialist and Geek Squad Agent"
 period = "Sep 2009 – Nov 2013"

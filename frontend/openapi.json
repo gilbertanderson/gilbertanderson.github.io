@@ -512,6 +512,23 @@
             "title": "Logo",
             "description": "Company logo, path under frontend/public."
           },
+          "sector": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "defense",
+                  "intelligence",
+                  "commercial"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sector",
+            "description": "Who the work was for, used to color the career timeline."
+          },
           "period": {
             "type": "string",
             "minLength": 1,
@@ -701,6 +718,14 @@
             "title": "Stats",
             "default": []
           },
+          "skill_tracks": {
+            "items": {
+              "$ref": "#/components/schemas/SkillTrack"
+            },
+            "type": "array",
+            "title": "Skill Tracks",
+            "default": []
+          },
           "tools": {
             "items": {
               "$ref": "#/components/schemas/ToolGroup"
@@ -787,6 +812,32 @@
         ],
         "title": "SkillLevel",
         "description": "A headline skill shown as a card with a progress bar (level is 0 to 100)."
+      },
+      "SkillTrack": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Name"
+          },
+          "match": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Match",
+            "description": "Case-sensitive regular expressions tested against each role's titles, notes and highlights."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "match"
+        ],
+        "title": "SkillTrack",
+        "description": "A skill you can pick above the career timeline to highlight the roles whose text mentions it."
       },
       "Stat": {
         "properties": {
