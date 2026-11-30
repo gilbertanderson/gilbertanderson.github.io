@@ -1,0 +1,29 @@
+{
+  "name": "foundframe",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "FoundFrame: private event photo delivery. Each guest gets a gallery of only the photos they're in. Static demo for gilbertanderson.com/foundframe/",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:preview": "tsc --noEmit && FF_BASE=./ FF_OUT=dist-preview vite build",
+    "preview": "vite preview",
+    "placeholders": "python3 scripts/make-placeholders.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.5",
+    "@tanstack/react-query": "^5.100.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router": "7.18.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "~5.6.3",
+    "vite": "^6.4.2"
+  }
+}

@@ -1,0 +1,804 @@
+{
+ "version": 1,
+ "event": {
+  "id": "ev-moonlight",
+  "name": "Moonlight Market",
+  "date": "2026-11-14",
+  "venue": "Eastside, Austin"
+ },
+ "guests": [
+  {
+   "id": "g-maya",
+   "name": "Maya Reyes",
+   "contact": "maya.reyes@example.com"
+  },
+  {
+   "id": "g-jordan",
+   "name": "Jordan Ellis",
+   "contact": "+1 512 555 0142"
+  },
+  {
+   "id": "g-priya",
+   "name": "Priya Shah",
+   "contact": "priya@example.com"
+  },
+  {
+   "id": "g-marcus",
+   "name": "Marcus Bell",
+   "contact": "+1 512 555 0187"
+  },
+  {
+   "id": "g-lena",
+   "name": "Lena Park",
+   "contact": "lena.park@example.com"
+  },
+  {
+   "id": "g-theo",
+   "name": "Theo Grant",
+   "contact": "+1 737 555 0119"
+  }
+ ],
+ "photos": [
+  {
+   "file": "frame-01.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      299,
+      293,
+      122,
+      150
+     ]
+    },
+    {
+     "guestId": "g-priya",
+     "face": [
+      744,
+      325,
+      128,
+      158
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:04:00-06:00"
+  },
+  {
+   "file": "frame-02.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      438,
+      451,
+      156,
+      192
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:11:00-06:00"
+  },
+  {
+   "file": "frame-03.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      339,
+      310,
+      130,
+      160
+     ]
+    },
+    {
+     "guestId": "g-lena",
+     "face": [
+      729,
+      315,
+      131,
+      162
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:15:00-06:00"
+  },
+  {
+   "file": "frame-04.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [],
+   "highlight": true,
+   "takenAt": "2026-11-14T19:16:00-06:00"
+  },
+  {
+   "file": "frame-05.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-theo",
+     "face": [
+      388,
+      470,
+      166,
+      205
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:23:00-06:00"
+  },
+  {
+   "file": "frame-06.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      525,
+      335,
+      131,
+      161
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:25:00-06:00"
+  },
+  {
+   "file": "frame-07.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-priya",
+     "face": [
+      437,
+      495,
+      147,
+      181
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:30:00-06:00"
+  },
+  {
+   "file": "frame-08.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      134,
+      273,
+      129,
+      159
+     ]
+    },
+    {
+     "guestId": "g-marcus",
+     "face": [
+      545,
+      297,
+      142,
+      175
+     ]
+    },
+    {
+     "guestId": "g-theo",
+     "face": [
+      928,
+      274,
+      128,
+      158
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:35:00-06:00"
+  },
+  {
+   "file": "frame-09.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-lena",
+     "face": [
+      559,
+      286,
+      135,
+      167
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:39:00-06:00"
+  },
+  {
+   "file": "frame-10.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [],
+   "highlight": true,
+   "takenAt": "2026-11-14T19:43:00-06:00"
+  },
+  {
+   "file": "frame-11.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-theo",
+     "face": [
+      315,
+      318,
+      134,
+      166
+     ]
+    },
+    {
+     "guestId": "g-priya",
+     "face": [
+      693,
+      299,
+      148,
+      182
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:45:00-06:00"
+  },
+  {
+   "file": "frame-12.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-lena",
+     "face": [
+      440,
+      519,
+      158,
+      194
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:50:00-06:00"
+  },
+  {
+   "file": "frame-13.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      352,
+      277,
+      143,
+      176
+     ]
+    },
+    {
+     "guestId": "g-maya",
+     "face": [
+      770,
+      292,
+      141,
+      173
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:55:00-06:00"
+  },
+  {
+   "file": "frame-14.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      501,
+      300,
+      124,
+      152
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T19:58:00-06:00"
+  },
+  {
+   "file": "frame-15.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-priya",
+     "face": [
+      212,
+      298,
+      131,
+      161
+     ]
+    },
+    {
+     "guestId": "g-lena",
+     "face": [
+      509,
+      291,
+      123,
+      152
+     ]
+    },
+    {
+     "guestId": "g-theo",
+     "face": [
+      911,
+      266,
+      140,
+      173
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:00:00-06:00"
+  },
+  {
+   "file": "frame-16.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      365,
+      446,
+      146,
+      180
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:04:00-06:00"
+  },
+  {
+   "file": "frame-17.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [],
+   "highlight": true,
+   "takenAt": "2026-11-14T20:08:00-06:00"
+  },
+  {
+   "file": "frame-18.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      368,
+      328,
+      128,
+      158
+     ]
+    },
+    {
+     "guestId": "g-lena",
+     "face": [
+      779,
+      302,
+      138,
+      170
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:14:00-06:00"
+  },
+  {
+   "file": "frame-19.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      361,
+      477,
+      168,
+      208
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:17:00-06:00"
+  },
+  {
+   "file": "frame-20.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      370,
+      335,
+      122,
+      150
+     ]
+    },
+    {
+     "guestId": "g-theo",
+     "face": [
+      795,
+      295,
+      129,
+      159
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:21:00-06:00"
+  },
+  {
+   "file": "frame-21.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-priya",
+     "face": [
+      417,
+      471,
+      144,
+      178
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:27:00-06:00"
+  },
+  {
+   "file": "frame-22.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-theo",
+     "face": [
+      366,
+      316,
+      129,
+      158
+     ]
+    },
+    {
+     "guestId": "g-marcus",
+     "face": [
+      733,
+      322,
+      121,
+      150
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:30:00-06:00"
+  },
+  {
+   "file": "frame-23.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      517,
+      308,
+      134,
+      165
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:32:00-06:00"
+  },
+  {
+   "file": "frame-24.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-lena",
+     "face": [
+      333,
+      316,
+      140,
+      173
+     ]
+    },
+    {
+     "guestId": "g-priya",
+     "face": [
+      713,
+      318,
+      124,
+      153
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:39:00-06:00"
+  },
+  {
+   "file": "frame-25.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      291,
+      319,
+      137,
+      169
+     ]
+    },
+    {
+     "guestId": "g-jordan",
+     "face": [
+      755,
+      311,
+      126,
+      155
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:41:00-06:00"
+  },
+  {
+   "file": "frame-26.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      380,
+      493,
+      162,
+      199
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:46:00-06:00"
+  },
+  {
+   "file": "frame-27.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [],
+   "highlight": true,
+   "takenAt": "2026-11-14T20:50:00-06:00"
+  },
+  {
+   "file": "frame-28.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-theo",
+     "face": [
+      450,
+      493,
+      149,
+      184
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:54:00-06:00"
+  },
+  {
+   "file": "frame-29.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-lena",
+     "face": [
+      555,
+      277,
+      127,
+      156
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T20:59:00-06:00"
+  },
+  {
+   "file": "frame-30.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-priya",
+     "face": [
+      356,
+      326,
+      135,
+      166
+     ]
+    },
+    {
+     "guestId": "g-jordan",
+     "face": [
+      715,
+      294,
+      131,
+      161
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:03:00-06:00"
+  },
+  {
+   "file": "frame-31.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-theo",
+     "face": [
+      435,
+      463,
+      169,
+      209
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:04:00-06:00"
+  },
+  {
+   "file": "frame-32.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      548,
+      268,
+      138,
+      170
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:11:00-06:00"
+  },
+  {
+   "file": "frame-33.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-maya",
+     "face": [
+      145,
+      317,
+      129,
+      159
+     ]
+    },
+    {
+     "guestId": "g-lena",
+     "face": [
+      566,
+      331,
+      128,
+      158
+     ]
+    },
+    {
+     "guestId": "g-priya",
+     "face": [
+      953,
+      325,
+      129,
+      160
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:13:00-06:00"
+  },
+  {
+   "file": "frame-34.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:17:00-06:00"
+  },
+  {
+   "file": "frame-35.jpg",
+   "w": 1200,
+   "h": 800,
+   "people": [
+    {
+     "guestId": "g-jordan",
+     "face": [
+      297,
+      306,
+      147,
+      182
+     ]
+    },
+    {
+     "guestId": "g-theo",
+     "face": [
+      707,
+      292,
+      133,
+      164
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:21:00-06:00"
+  },
+  {
+   "file": "frame-36.jpg",
+   "w": 960,
+   "h": 1200,
+   "people": [
+    {
+     "guestId": "g-marcus",
+     "face": [
+      263,
+      437,
+      156,
+      193
+     ]
+    },
+    {
+     "guestId": "g-lena",
+     "face": [
+      596,
+      437,
+      150,
+      185
+     ]
+    }
+   ],
+   "highlight": false,
+   "takenAt": "2026-11-14T21:27:00-06:00"
+  }
+ ],
+ "note": "Placeholder illustrations drawn by scripts/make-placeholders.py."
+}

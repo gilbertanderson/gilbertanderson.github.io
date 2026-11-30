@@ -73,6 +73,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           CLUB_OUT=../frontend/dist/theclub npx vite build
+      - name: Build the FoundFrame demo into the site at /foundframe/
+        working-directory: foundframe
+        run: |
+          npm ci --no-audit --no-fund
+          FF_OUT=../frontend/dist/foundframe npx vite build
       - name: Get the BucketSeat source
         uses: actions/checkout@v4
         with:
@@ -157,10 +162,36 @@ jobs:
         working-directory: theclub/tests
         run: npm test
 
+  foundframe:
+    name: FoundFrame tests (features, Section 508, security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: foundframe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: foundframe/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check and build
+        run: npm run build
+      - name: Install test browser
+        working-directory: foundframe/tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run tests against the production build
+        working-directory: foundframe/tests
+        run: npm test
+
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-    needs: [backend, frontend, nutritionscanner, sharecrops, theclub]
+    needs: [backend, frontend, nutritionscanner, sharecrops, theclub, foundframe]
     runs-on: ubuntu-latest
     permissions:
       pages: write
