@@ -56,7 +56,7 @@ kind = "WebXR prototype"
 description = "A seat-booking prototype built for PC VR that also runs in the browser: pick one of 2,612 seats in a 3D concert hall, step into it to see your exact view, and watch a live broadcast from the stage before you book. Each seat gets a sightline score with a plain-language reason. Built with React Three Fiber, WebXR and TypeScript."
 url = "https://github.com/gilbertanderson/sightline-xr"
 demos = [
-  { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/sightline-xr/" },
+  { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/bucketseat/" },
 ]
 image = "/projects/sightline-xr.jpg"
 
