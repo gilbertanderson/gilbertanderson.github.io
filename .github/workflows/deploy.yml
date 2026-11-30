@@ -78,6 +78,18 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           FF_OUT=../frontend/dist/foundframe npx vite build
+      - name: Get the BucketSeat source
+        uses: actions/checkout@v4
+        with:
+          repository: gilbertanderson/sightline-xr
+          path: bucketseat-src
+      - name: Test and build BucketSeat into the site at /bucketseat/
+        working-directory: bucketseat-src
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          node scripts/copy-xr-profiles.mjs
+          npx vite build --base /bucketseat/ --outDir ../frontend/dist/bucketseat --emptyOutDir
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
