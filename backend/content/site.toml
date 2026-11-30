@@ -154,7 +154,7 @@ label = "years building software for DoD and the Intelligence Community"
 
 [[stats]]
 value = "15+"
-label = "automated Grafana dashboards deployed for Navy stakeholders"
+label = "dashboards for data analytics deployed for gov stakeholders"
 
 [[stats]]
 value = "100+"
@@ -162,11 +162,11 @@ label = "non-technical users on self-service analytics portals"
 
 [[stats]]
 value = "200+"
-label = "users on the Casepoint platform I deployed for NGA OIG"
+label = "users supported on a deployed SaaS platform"
 
 [[stats]]
 value = "50+"
-label = "investigators and auditors trained"
+label = "developers and analysts trained"
 
 [[stats]]
 value = "TS/SCI"
@@ -213,10 +213,6 @@ match = ["Grafana", "dashboard"]
 [[skill_tracks]]
 name = "Generative AI"
 match = ["\\bLLM", "Claude", "GPT", "generative AI", "Bedrock"]
-
-[[skill_tracks]]
-name = "Section 508"
-match = ["508", "WCAG"]
 
 [[skill_tracks]]
 name = "Scrum"
