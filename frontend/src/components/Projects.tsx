@@ -9,18 +9,36 @@ import TextLink from './TextLink';
 
 type Numbered = { project: Project; n: string };
 
+/** Where a click on the picture goes: the first "Try it" demo, or the project link if there's no demo. */
+export function thumbHref(project: Project): string | undefined {
+  return project.demos?.[0]?.url ?? project.url ?? undefined;
+}
+
 function Thumb({ project }: { project: Project }) {
   const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: '6px', overflow: 'hidden' } as const;
-  if (project.image) {
-    return (
-      <Box sx={frame}>
-        <Box component="img" src={project.image} alt={`Preview of ${project.title}`} loading="lazy" sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block' }} />
-      </Box>
-    );
-  }
-  return (
-    <Box aria-hidden="true" sx={{ ...frame, display: 'grid', placeItems: 'center', p: 2, fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText' }}>
+  const picture = project.image ? (
+    <Box sx={frame}>
+      <Box component="img" src={project.image} alt="" loading="lazy" sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 300ms ease', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+    </Box>
+  ) : (
+    <Box sx={{ ...frame, display: 'grid', placeItems: 'center', p: 2, fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText' }}>
       {project.title}
+    </Box>
+  );
+  const href = thumbHref(project);
+  if (!href) return <Box aria-hidden="true">{picture}</Box>;
+  // A mouse shortcut to the same place as "Try it". Keyboard and screen reader users get the labeled links below, so this one stays out of the tab order.
+  return (
+    <Box
+      component="a"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      aria-hidden="true"
+      sx={{ display: 'block', borderRadius: '6px', '&:hover img': { transform: 'scale(1.03)' } }}
+    >
+      {picture}
     </Box>
   );
 }
