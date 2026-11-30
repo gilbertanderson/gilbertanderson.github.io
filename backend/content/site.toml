@@ -42,13 +42,13 @@ url = "https://www.linkedin.com/in/gilbertanderson"
 title = "Nutrition Scanner"
 kind = "Web app · PWA"
 description = "Scan a grocery barcode and see whether it fits your diet, with every flag traced to its source, down to the cookbook page. Built in diets are the Best Bet Diet, Vegan and Diabetic, and you can add your own from any cookbook. It catches shared-equipment warnings, works offline, installs to a home screen, and has views for phones, Meta Quest, Meta Ray-Ban Display glasses and a full VR mode for Quest and PC VR that works with controllers or your bare hands. Tested to Section 508 and for security with 49 automated tests."
-url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/frontend/public/nutrition-scanner"
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/frontend/public/nutritionscanner"
 link_label = "View the code"
 demos = [
-  { label = "Open it", hint = "Phone, Quest or Ray-Ban Display", url = "https://gilbertanderson.com/nutrition-scanner/" },
+  { label = "Open it", hint = "Phone, Quest or Ray-Ban Display", url = "https://gilbertanderson.com/nutritionscanner/" },
 ]
-article_url = "https://gilbertanderson.com/nutrition-scanner/case-study.html"
-image = "/projects/nutrition-scanner.jpg"
+article_url = "https://gilbertanderson.com/nutritionscanner/case-study.html"
+image = "/projects/nutritionscanner.jpg"
 
 [[projects]]
 title = "BucketSeat"
@@ -80,24 +80,24 @@ link_label = "View on GitHub"
 title = "The Club"
 kind = "Web app"
 description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
-url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/the-club"
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
 link_label = "View the code"
 demos = [
-  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/the-club/" },
+  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
 ]
-image = "/projects/the-club.jpg"
+image = "/projects/theclub.jpg"
 
 [[projects]]
 title = "Share Crops"
 kind = "Web app"
 description = "A neighborhood produce swap app where people list homegrown produce, herbs, eggs and honey, propose trades, message each other and rate the exchange, with a list of what's most requested nearby. The full-stack version runs on React, Hono, Supabase Postgres and Firebase Auth; the demo here is the same app rebuilt to run entirely in the browser, with simulated neighbors who answer your offers and messages. Tested to Section 508 and for security with 17 automated tests."
-url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/share-crops"
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/sharecrops"
 link_label = "View the code"
 demos = [
-  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/share-crops/" },
+  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/sharecrops/" },
 ]
-article_url = "https://gilbertanderson.com/share-crops/case-study.html"
-image = "/projects/share-crops.jpg"
+article_url = "https://gilbertanderson.com/sharecrops/case-study.html"
+image = "/projects/sharecrops.jpg"
 
 [[projects]]
 title = "Disaster Drive"
