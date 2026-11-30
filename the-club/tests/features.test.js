@@ -197,7 +197,8 @@ test("the chosen theme and accent repaint the app and survive a reload", async (
   assert.equal(a.ground, "#F4EFE5");
   assert.equal(a.fs, "20px");
   await page.reload();
-  await page.waitForFunction(() => document.documentElement.dataset.theme === "invitation");
+  // The theme attribute is set by script, which can run before the stylesheet applies; wait for both.
+  await page.waitForFunction(() => document.documentElement.dataset.theme === "invitation" && getComputedStyle(document.documentElement).fontSize === "20px");
   assert.deepEqual(await read(), a);
   await page.context().close();
 });
