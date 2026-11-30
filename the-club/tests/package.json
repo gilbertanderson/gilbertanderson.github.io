@@ -1,0 +1,12 @@
+{
+  "name": "the-club-tests",
+  "private": true,
+  "description": "Feature, security and Section 508 / WCAG 2.2 AA tests for the The Club demo build",
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}

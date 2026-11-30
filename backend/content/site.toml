@@ -51,7 +51,7 @@ article_url = "https://gilbertanderson.com/nutrition-scanner/case-study.html"
 image = "/projects/nutrition-scanner.jpg"
 
 [[projects]]
-title = "Sightline XR"
+title = "BucketSeat"
 kind = "WebXR prototype"
 description = "A seat-booking prototype built for PC VR that also runs in the browser: pick one of 2,612 seats in a 3D concert hall, step into it to see your exact view, and watch a live broadcast from the stage before you book. Each seat gets a sightline score with a plain-language reason. Built with React Three Fiber, WebXR and TypeScript."
 url = "https://github.com/gilbertanderson/sightline-xr"
@@ -75,6 +75,17 @@ url = "https://github.com/gilbertanderson/MockGameWebsite-VR-TerminalGuidance"
 category = "design"
 image = "/projects/terminal-guidance.svg"
 link_label = "View on GitHub"
+
+[[projects]]
+title = "The Club"
+kind = "Web app"
+description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/the-club"
+link_label = "View the code"
+demos = [
+  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/the-club/" },
+]
+image = "/projects/the-club.jpg"
 
 [[projects]]
 title = "Share Crops"
@@ -105,9 +116,9 @@ image = "/projects/design2code.svg"
 article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274"
 
 [[projects]]
-title = "PreReviewer"
+title = "FirstPass"
 kind = "Agentic AI"
-description = "PreReviewer (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
+description = "FirstPass (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
 url = "https://github.com/gilbertanderson/ai-sdlc-orchestrator"
 demos = [
   { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/ai-sdlc-orchestrator/" },

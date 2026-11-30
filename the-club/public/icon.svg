@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="w" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#C85A62"/><stop offset=".45" stop-color="#8C1D25"/><stop offset="1" stop-color="#511116"/></radialGradient>
+    <radialGradient id="p" cx="58%" cy="62%" r="60%"><stop offset="0" stop-color="#8C1D25"/><stop offset="1" stop-color="#69161C"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0F0D0B"/>
+  <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="#C9A45C" stroke-opacity=".55" stroke-width="4"/>
+  <g transform="translate(56 56) scale(4)">
+    <path d="M94 50 Q93.5 58 89 65 Q86 73 78 78 Q71 84 63 88 Q55 93 47 93 Q38 94 31 89 Q23 85 17 79 Q11 72 8.5 64 Q5.5 56 6.5 48 Q7 39 12 32 Q16 24 23 18 Q31 12 40 8.5 Q49 6 58 8 Q67 9.5 74 15 Q82 20 87 28 Q93 36 93.5 44 Z" fill="url(#w)"/>
+    <circle cx="50" cy="50" r="31" fill="url(#p)"/>
+    <circle cx="50" cy="50" r="31" fill="none" stroke="#511116" stroke-width="1.6"/>
+    <circle cx="50" cy="50" r="27.5" fill="none" stroke="#C85A62" stroke-opacity=".45" stroke-width=".8"/>
+    <text x="50.8" y="62.5" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-weight="700" font-size="38" fill="#C85A62" fill-opacity=".55">C</text>
+    <text x="50" y="61.7" text-anchor="middle" font-family="Didot, 'Bodoni 72', Georgia, serif" font-weight="700" font-size="38" fill="#511116">C</text>
+  </g>
+</svg>

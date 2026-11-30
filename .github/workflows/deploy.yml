@@ -68,6 +68,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           SHARE_CROPS_OUT=../frontend/dist/share-crops npx vite build
+      - name: Build The Club demo into the site at /the-club/
+        working-directory: the-club
+        run: |
+          npm ci --no-audit --no-fund
+          CLUB_OUT=../frontend/dist/the-club npx vite build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
@@ -114,10 +119,36 @@ jobs:
         working-directory: share-crops/tests
         run: npm test
 
+  the-club:
+    name: The Club tests (features, Section 508, security)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: the-club
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: the-club/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check and build
+        run: npm run build
+      - name: Install test browser
+        working-directory: the-club/tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run tests against the production build
+        working-directory: the-club/tests
+        run: npm test
+
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-    needs: [backend, frontend, nutrition-scanner, share-crops]
+    needs: [backend, frontend, nutrition-scanner, share-crops, the-club]
     runs-on: ubuntu-latest
     permissions:
       pages: write
