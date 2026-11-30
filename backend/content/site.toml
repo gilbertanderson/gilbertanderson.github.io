@@ -54,9 +54,9 @@ image = "/projects/nutritionscanner.jpg"
 title = "BucketSeat"
 kind = "WebXR prototype"
 description = "A seat-booking prototype built for PC VR that also runs in the browser: pick one of 2,612 seats in a 3D concert hall, step into it to see your exact view, and watch a live broadcast from the stage before you book. Each seat gets a sightline score with a plain-language reason. Built with React Three Fiber, WebXR and TypeScript."
-url = "https://github.com/gilbertanderson/bucketseat"
+url = "https://github.com/gilbertanderson/sightline-xr"
 demos = [
-  { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/bucketseat/" },
+  { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/sightline-xr/" },
 ]
 image = "/projects/sightline-xr.jpg"
 
@@ -119,9 +119,9 @@ article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-
 title = "FirstPass"
 kind = "Agentic AI"
 description = "FirstPass (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
-url = "https://github.com/gilbertanderson/firstpass"
+url = "https://github.com/gilbertanderson/ai-sdlc-orchestrator"
 demos = [
-  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
+  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/ai-sdlc-orchestrator/" },
 ]
 image = "/projects/ai-sdlc-orchestrator.jpg"
 
