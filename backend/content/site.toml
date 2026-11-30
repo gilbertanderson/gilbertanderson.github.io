@@ -61,9 +61,9 @@ demos = [
 image = "/projects/sightline-xr.jpg"
 
 [[projects]]
-title = "REST API"
+title = "REST API Example"
 kind = "Node.js API"
-description = "An Express and MongoDB Atlas API with full create, read, update and delete for a set of training resources, built for UMGC Advanced JavaScript. A Mongoose model validates each record, every endpoint returns a consistent success or error response with 400s for bad input and 404s for unknown ids, and it deploys to Azure App Service with iisnode."
+description = "An Express and MongoDB Atlas API with full create, read, update and delete for a set of training resources, built for an Advanced JavaScript course at UMGC. A Mongoose model validates each record, every endpoint returns a consistent success or error response with 400s for bad input and 404s for unknown ids, and it deploys to Azure App Service with iisnode."
 url = "https://github.com/gilbertanderson/restful-api"
 image = "/projects/restful-api.jpg"
 
