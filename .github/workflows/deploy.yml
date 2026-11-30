@@ -63,27 +63,27 @@ jobs:
           # Leave unset until the FastAPI backend is hosted; the contact form stays hidden.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npx vite build
-      - name: Build the Share Crops demo into the site at /share-crops/
-        working-directory: share-crops
+      - name: Build the Share Crops demo into the site at /sharecrops/
+        working-directory: sharecrops
         run: |
           npm ci --no-audit --no-fund
-          SHARE_CROPS_OUT=../frontend/dist/share-crops npx vite build
-      - name: Build The Club demo into the site at /the-club/
-        working-directory: the-club
+          SHARE_CROPS_OUT=../frontend/dist/sharecrops npx vite build
+      - name: Build The Club demo into the site at /theclub/
+        working-directory: theclub
         run: |
           npm ci --no-audit --no-fund
-          CLUB_OUT=../frontend/dist/the-club npx vite build
+          CLUB_OUT=../frontend/dist/theclub npx vite build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
 
-  nutrition-scanner:
+  nutritionscanner:
     name: Nutrition Scanner tests (rules, Section 508, security, features)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: nutrition-scanner/tests
+        working-directory: nutritionscanner/tests
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -93,62 +93,62 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm test
 
-  share-crops:
+  sharecrops:
     name: Share Crops tests (features, Section 508, security)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: share-crops
+        working-directory: sharecrops
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: share-crops/package-lock.json
+          cache-dependency-path: sharecrops/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Type-check and build
         run: npm run build
       - name: Install test browser
-        working-directory: share-crops/tests
+        working-directory: sharecrops/tests
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Run tests against the production build
-        working-directory: share-crops/tests
+        working-directory: sharecrops/tests
         run: npm test
 
-  the-club:
+  theclub:
     name: The Club tests (features, Section 508, security)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
       run:
-        working-directory: the-club
+        working-directory: theclub
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: the-club/package-lock.json
+          cache-dependency-path: theclub/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Type-check and build
         run: npm run build
       - name: Install test browser
-        working-directory: the-club/tests
+        working-directory: theclub/tests
         run: |
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
       - name: Run tests against the production build
-        working-directory: the-club/tests
+        working-directory: theclub/tests
         run: npm test
 
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
-    needs: [backend, frontend, nutrition-scanner, share-crops, the-club]
+    needs: [backend, frontend, nutritionscanner, sharecrops, theclub]
     runs-on: ubuntu-latest
     permissions:
       pages: write
