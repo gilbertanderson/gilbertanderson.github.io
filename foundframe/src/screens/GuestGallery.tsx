@@ -1,5 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
+import { mutate } from '@/lib/store';
+import { idbDelete } from '@/lib/idb';
 import { Photo } from '@/components/Photo';
 import { Lightbox, boxStyle } from '@/components/Lightbox';
 import { Icon } from '@/components/Icon';
@@ -58,6 +60,27 @@ function Gallery({ event, guestId, guestName, mine, shared }: GalleryProps) {
   const overlay = overlayFor(event);
   const first = firstName(guestName);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.canShare === 'function';
+  const navigate = useNavigate();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  // Announce photos that arrive while the gallery is open.
+  const seen = useRef(mine.length);
+  useEffect(() => {
+    if (mine.length > seen.current) showToast(`${plural(mine.length - seen.current, 'new photo')} of you`);
+    seen.current = mine.length;
+  }, [mine.length, showToast]);
+
+  async function deleteMe() {
+    let selfieKey: string | undefined;
+    await mutate((d) => {
+      selfieKey = d.guests.find((g) => g.id === guestId)?.selfieKey;
+      d.guests = d.guests.filter((g) => g.id !== guestId);
+      for (const p of d.photos) p.people = p.people.filter((x) => x.guestId !== guestId);
+    });
+    if (selfieKey) await idbDelete('blobs', selfieKey);
+    showToast('Your selfie and gallery were deleted');
+    navigate('/', { replace: true });
+  }
 
   const thumb = (p: PhotoRec) => req(p.key, { resize: { width: 720 }, overlay });
   const full = useCallback((p: PhotoRec) => req(p.key, { resize: { width: 2000 }, overlay }), [overlay]);
@@ -148,6 +171,17 @@ function Gallery({ event, guestId, guestName, mine, shared }: GalleryProps) {
         <p>
           Delivered with <Link to="/">{BRAND}</Link>, a demo. Nothing here leaves your device.
         </p>
+        <div className="reset" role="group" aria-label="Delete my data">
+          {!confirmDelete ? (
+            <button type="button" className="btn btn-quiet" onClick={() => setConfirmDelete(true)}>Delete my selfie and gallery</button>
+          ) : (
+            <>
+              <span>Delete your selfie, your face matches and this gallery link? This can't be undone.</span>
+              <button type="button" className="btn btn-danger" onClick={deleteMe}>Delete</button>
+              <button type="button" className="btn btn-quiet" onClick={() => setConfirmDelete(false)}>Keep them</button>
+            </>
+          )}
+        </div>
       </footer>
 
       {open != null && all[open] && (

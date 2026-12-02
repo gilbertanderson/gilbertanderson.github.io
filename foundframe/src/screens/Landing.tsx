@@ -34,6 +34,7 @@ export default function Landing() {
           <div className="actions">
             <Link className="btn btn-primary" to="/studio">Open the studio</Link>
             {star && <Link className="btn" to={galleryPath(star)}>See {firstName(star.name)}'s gallery</Link>}
+            <Link className="btn" to={`/join/${event.id}`}>Sign up as a guest</Link>
           </div>
           <figure className="hero-sheet">
             <SheetPreview photos={photos} circled={(p) => !!star && isIn(p, star.id)} />
@@ -87,7 +88,7 @@ export default function Landing() {
             Everything runs in your browser. Photos are stored on this device and drawn by a background worker that takes the same request format a cloud image service uses: a storage key plus resize and branding instructions. Nothing is uploaded.
           </p>
           <p>
-            Face matching runs in your browser too. The last frames on the roll are real photos of Gilbert Anderson, used with his permission, and a face model compares each one with his opt-in selfie, so his gallery fills itself in as you watch. It finds the straight-on, mirror and three-quarter shots and misses the side profiles, which is what a photographer's Manual Select is for. The other guests are illustrations, tagged by hand. Next up: the selfie opt-in with your own camera, and live delivery.
+            Face matching runs in your browser too. The last frames on the roll are real photos of Gilbert Anderson, used with his permission, and a face model compares each one with his opt-in selfie, so his gallery fills itself in as you watch. It finds the straight-on, mirror and three-quarter shots and misses the side profiles, which is what a photographer's Manual Select is for. The other guests are illustrations, tagged by hand. You can sign up as a guest yourself with your own camera: your selfie is checked and matched on this device and never uploaded.
           </p>
         </section>
       </main>

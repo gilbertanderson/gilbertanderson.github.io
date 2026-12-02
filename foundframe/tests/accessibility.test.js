@@ -45,6 +45,9 @@ async function sweep(viewport, mode) {
   await page.locator(".g-grid button").first().click(); await page.getByRole("dialog").waitFor();
   await page.getByRole("button", { name: "Show where I am" }).click(); await check(`gallery lightbox ${mode}`);
   await page.keyboard.press("Escape");
+  await page.goto(srv.base + "#/join/ev-moonlight"); await page.getByRole("heading", { name: /Get your photos from/ }).waitFor(); await check(`sign-up ${mode}`);
+  await page.getByRole("button", { name: "Continue" }).click(); await page.getByText("Check the box to continue.", { exact: false }).waitFor(); await check(`sign-up error ${mode}`);
+  await page.getByRole("checkbox").check(); await page.getByRole("button", { name: "Continue" }).click(); await page.getByRole("heading", { name: "Take a selfie." }).waitFor(); await check(`selfie step ${mode}`);
   await page.goto(srv.base + "#/g/ev-moonlight/nope"); await page.getByRole("heading", { name: "This gallery link doesn't work." }).waitFor(); await check("bad link");
   assert.deepEqual(page.errors, []);
   await page.context().close();
@@ -146,7 +149,7 @@ test("every screen reflows at 320px wide with no sideways scrolling", async () =
   const page = await openApp(browser, srv.base, { viewport: { width: 320, height: 640 } });
   const href = await galleryHash(page, srv.base, "Theo Grant");
   const wide = [];
-  for (const hash of ["#/", "#/studio", "#/studio?tab=guests", "#/studio?tab=branding", href, "#/g/x/y"]) {
+  for (const hash of ["#/", "#/studio", "#/studio?tab=guests", "#/studio?tab=branding", href, "#/join/ev-moonlight", "#/g/x/y"]) {
     await page.goto(srv.base + hash);
     await page.waitForTimeout(400);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);

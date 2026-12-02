@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router';
 import { Avatar } from '@/components/Avatar';
+import { QrCode } from '@/components/QrCode';
 import { Icon } from '@/components/Icon';
 import { useToast } from '@/components/Toast';
 import { galleryPath, guestsOf, photosWith, portraitOf } from '@/lib/select';
@@ -23,10 +24,24 @@ export default function StudioGuests({ db }: { db: Db }) {
     }
   }
 
+  const joinUrl = `${location.origin}${location.pathname}#/join/${event.id}`;
   return (
     <>
+      <section className="optin" aria-labelledby="optin-title">
+        <QrCode value={joinUrl} size={150} label={`QR code that opens the sign-up page for ${event.name}`} />
+        <div>
+          <h2 id="optin-title">Guest sign-up</h2>
+          <p className="muted">Print this at the venue. Guests scan it, agree to face matching, take a selfie and say where to send their link.</p>
+          <div className="form-actions">
+            <Link className="btn" to={`/join/${event.id}`}>{Icon.open}<span>Open the sign-up page</span></Link>
+            <button type="button" className="btn btn-quiet" onClick={async () => { try { await navigator.clipboard.writeText(joinUrl); showToast('Copied the sign-up link'); } catch { showToast('Copying is blocked here.'); } }}>
+              {Icon.link}<span>Copy sign-up link</span>
+            </button>
+          </div>
+        </div>
+      </section>
       <p className="hint">
-        Each guest opted in with a selfie and a phone number or email. Their link is a 40-character secret, so only they can open their gallery. The demo never sends anything.
+        Each guest opted in with a selfie and a phone number or email. Their link is a 40-character secret, so only they can open their gallery. The demo never sends anything. The illustrated guests are tagged by hand; guests with a real selfie are found by face matching.
       </p>
       <ul className="guest-list">
         {guests.map((g) => {

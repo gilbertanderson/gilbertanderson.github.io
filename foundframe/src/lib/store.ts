@@ -115,14 +115,21 @@ async function importSeed(): Promise<Db> {
 }
 
 /** Apply a change to the demo database and tell every open view about it. */
-export async function mutate(fn: (db: Db) => void): Promise<Db> {
-  const next = structuredClone(await loadDb());
-  fn(next);
-  await idbPut('kv', DOC, next);
-  cache = next;
-  channel?.postMessage('changed');
-  window.dispatchEvent(new Event(CHANGE_EVENT));
-  return next;
+// Changes run one at a time, so background matching and a guest signing up
+// can't overwrite each other's work.
+let queue: Promise<unknown> = Promise.resolve();
+export function mutate(fn: (db: Db) => void): Promise<Db> {
+  const run = queue.then(async () => {
+    const next = structuredClone(await loadDb());
+    fn(next);
+    await idbPut('kv', DOC, next);
+    cache = next;
+    channel?.postMessage('changed');
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+    return next;
+  });
+  queue = run.catch(() => undefined);
+  return run;
 }
 
 /** Wipe the demo: database, photo files and rendered images. */
