@@ -134,7 +134,7 @@ url = "https://github.com/gilbertanderson/firstpass"
 demos = [
   { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
 ]
-image = "/projects/ai-sdlc-orchestrator.jpg"
+image = "/projects/firstpass.jpg"
 
 [[projects]]
 title = "Stormers: The Two Ships"
