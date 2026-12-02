@@ -444,6 +444,10 @@ main:focus { outline: none; }
 }
 .segmented input:checked + span { background: var(--graphite); border-color: var(--graphite); color: #fff; }
 .segmented input:focus-visible + span { outline: 2px solid var(--graphite); outline-offset: 2px; }
+.match-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; font-size: 0.9375rem; }
+.match-bar progress { width: 140px; height: 6px; accent-color: var(--graphite); }
+.face-box.is-unknown { border-style: dashed; }
+.face-box.is-unknown span { background: rgba(30, 35, 40, 0.75); }
 .hint { margin: 14px 0 18px; max-width: 70ch; color: var(--graphite-2); font-size: 0.9375rem; }
 .status:empty { display: none; }
 .status { margin-bottom: 18px; }

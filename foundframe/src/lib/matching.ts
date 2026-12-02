@@ -1,0 +1,73 @@
+// Runs face matching over the event: reads each guest's selfie, then every real
+// photo that hasn't been checked, and updates who's in it one photo at a time,
+// so open galleries fill up as photos are matched.
+
+import { findFaces, matchPeople } from './faces';
+import { loadDb, mutate } from './store';
+
+export interface MatchStatus {
+  running: boolean;
+  done: number;
+  total: number;
+  error?: string;
+}
+
+let status: MatchStatus = { running: false, done: 0, total: 0 };
+const listeners = new Set<(s: MatchStatus) => void>();
+export function onMatchStatus(fn: (s: MatchStatus) => void) {
+  listeners.add(fn);
+  fn(status);
+  return () => void listeners.delete(fn);
+}
+function set(s: MatchStatus) {
+  status = s;
+  listeners.forEach((fn) => fn(s));
+}
+
+let running: Promise<void> | null = null;
+
+/** Check whatever hasn't been checked yet. With redo, check everything again from scratch. */
+export function runMatching({ redo = false } = {}): Promise<void> {
+  if (running) return running;
+  running = (async () => {
+    const db = await loadDb();
+    const guestJobs = db.guests.filter((g) => g.selfieKey && (redo || !g.embedding));
+    const photoJobs = db.photos.filter((p) => p.checkFaces && (redo || !p.faces));
+    const total = guestJobs.length + photoJobs.length;
+    if (!total) return;
+    let done = 0;
+    set({ running: true, done, total });
+    try {
+      for (const g of guestJobs) {
+        const faces = await findFaces(g.selfieKey!);
+        await mutate((d) => {
+          const x = d.guests.find((y) => y.id === g.id);
+          if (x) x.embedding = faces[0]?.embedding;
+        });
+        set({ running: true, done: ++done, total });
+      }
+      // Guests' selfies may have changed: re-match photos already checked.
+      if (guestJobs.length) {
+        await mutate((d) => {
+          for (const p of d.photos) if (p.faces) p.people = matchPeople(p, d.guests);
+        });
+      }
+      for (const p of photoJobs) {
+        const faces = await findFaces(p.key);
+        await mutate((d) => {
+          const x = d.photos.find((y) => y.id === p.id);
+          if (!x) return;
+          x.faces = faces;
+          x.people = matchPeople(x, d.guests);
+        });
+        set({ running: true, done: ++done, total });
+      }
+      set({ running: false, done, total });
+    } catch (e) {
+      set({ running: false, done, total, error: e instanceof Error ? e.message : String(e) });
+    }
+  })().finally(() => {
+    running = null;
+  });
+  return running;
+}

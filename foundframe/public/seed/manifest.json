@@ -36,6 +36,12 @@
    "id": "g-theo",
    "name": "Theo Grant",
    "contact": "+1 737 555 0119"
+  },
+  {
+   "id": "g-gilbert",
+   "name": "Gilbert Anderson",
+   "contact": "gilbert@example.com",
+   "selfie": "selfie-gilbert.jpg"
   }
  ],
  "photos": [
@@ -798,7 +804,79 @@
    ],
    "highlight": false,
    "takenAt": "2026-11-14T21:27:00-06:00"
+  },
+  {
+   "file": "real-01.jpg",
+   "w": 675,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:29:00-06:00"
+  },
+  {
+   "file": "real-02.jpg",
+   "w": 675,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:35:00-06:00"
+  },
+  {
+   "file": "real-07.jpg",
+   "w": 675,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:37:00-06:00"
+  },
+  {
+   "file": "real-03.jpg",
+   "w": 675,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:42:00-06:00"
+  },
+  {
+   "file": "real-04.jpg",
+   "w": 675,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:46:00-06:00"
+  },
+  {
+   "file": "real-05.jpg",
+   "w": 900,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:51:00-06:00"
+  },
+  {
+   "file": "real-06.jpg",
+   "w": 900,
+   "h": 1200,
+   "people": [],
+   "highlight": false,
+   "checkFaces": true,
+   "takenAt": "2026-11-14T21:55:00-06:00"
+  },
+  {
+   "file": "highlight-night.jpg",
+   "w": 1200,
+   "h": 900,
+   "people": [],
+   "highlight": true,
+   "checkFaces": false,
+   "takenAt": "2026-11-14T21:57:00-06:00"
   }
  ],
- "note": "Placeholder illustrations drawn by scripts/make-placeholders.py."
+ "note": "Frames 1-36 are illustrations drawn by scripts/make-placeholders.py; the rest are real photos of Gilbert Anderson, used with his permission."
 }

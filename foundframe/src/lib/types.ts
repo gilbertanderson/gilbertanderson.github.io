@@ -31,6 +31,9 @@ export interface Guest {
   /** The secret in the guest's private gallery link. */
   token: string;
   consentAt: string;
+  /** The selfie the guest opted in with, and its face description once it's been read. */
+  selfieKey?: string;
+  embedding?: number[];
 }
 
 /** A face box in the original photo's pixels: x, y, width, height. */
@@ -39,6 +42,16 @@ export type Box = [number, number, number, number];
 export interface Person {
   guestId: string;
   face: Box;
+  /** "tag": placed by hand in the demo data. "match": found by face matching, with its similarity. */
+  source?: 'tag' | 'match';
+  score?: number;
+}
+
+/** A face found in a photo, described as an embedding. */
+export interface Face {
+  box: Box;
+  score: number;
+  embedding: number[];
 }
 
 export interface Photo {
@@ -53,13 +66,17 @@ export interface Photo {
   takenAt: string;
   /** Guests found in the photo. Stage 1 reads these from the demo's tags; stage 2 computes them. */
   people: Person[];
+  /** Faces found by the matcher; undefined until the photo has been checked. Illustrations are never checked. */
+  faces?: Face[];
+  /** Whether the matcher should look at this photo (real photos only). */
+  checkFaces?: boolean;
   /** Highlights go to every guest's gallery. */
   highlight: boolean;
   source: 'seed' | 'upload';
 }
 
 export interface Db {
-  version: 1;
+  version: 2;
   events: EventRec[];
   guests: Guest[];
   photos: Photo[];

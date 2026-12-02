@@ -65,7 +65,7 @@ export default function Landing() {
 
         <section className="try" aria-labelledby="try-title">
           <h2 id="try-title">Open a guest's gallery</h2>
-          <p>These six guests opted in at {event.name} on {longDate(event.date)}. Each link is private to that guest.</p>
+          <p>These guests opted in at {event.name} on {longDate(event.date)}. Each link is private to that guest.</p>
           <ul className="guest-picks">
             {guests.map((g) => (
               <li key={g.id}>
@@ -87,7 +87,7 @@ export default function Landing() {
             Everything runs in your browser. Photos are stored on this device and drawn by a background worker that takes the same request format a cloud image service uses: a storage key plus resize and branding instructions. Nothing is uploaded.
           </p>
           <p>
-            This is the first of five stages: galleries, branding and the image pipeline. For now the demo's guests are tagged by hand; face matching in the browser comes next, then the selfie opt-in and live delivery. The people in these photos are illustrations.
+            Face matching runs in your browser too. The last frames on the roll are real photos of Gilbert Anderson, used with his permission, and a face model compares each one with his opt-in selfie, so his gallery fills itself in as you watch. It finds the straight-on, mirror and three-quarter shots and misses the side profiles, which is what a photographer's Manual Select is for. The other guests are illustrations, tagged by hand. Next up: the selfie opt-in with your own camera, and live delivery.
           </p>
         </section>
       </main>
