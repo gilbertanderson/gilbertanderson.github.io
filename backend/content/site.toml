@@ -130,9 +130,9 @@ article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-
 title = "FirstPass"
 kind = "Agentic AI"
 description = "FirstPass (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
-url = "https://github.com/gilbertanderson/ai-sdlc-orchestrator"
+url = "https://github.com/gilbertanderson/firstpass"
 demos = [
-  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/ai-sdlc-orchestrator/" },
+  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
 ]
 image = "/projects/ai-sdlc-orchestrator.jpg"
 
