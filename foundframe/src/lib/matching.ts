@@ -71,3 +71,10 @@ export function runMatching({ redo = false } = {}): Promise<void> {
   });
   return running;
 }
+
+/** Match every checked photo again, e.g. after a guest opts in with a new selfie. */
+export async function rematchAll(): Promise<void> {
+  await mutate((d) => {
+    for (const p of d.photos) if (p.faces) p.people = matchPeople(p, d.guests);
+  });
+}

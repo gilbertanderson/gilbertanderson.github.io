@@ -9,6 +9,7 @@ import { BRAND } from '@/brand';
 const Landing = lazy(() => import('@/screens/Landing'));
 const Studio = lazy(() => import('@/screens/Studio'));
 const GuestGallery = lazy(() => import('@/screens/GuestGallery'));
+const Join = lazy(() => import('@/screens/Join'));
 
 function Waiting({ children }: { children: React.ReactNode }) {
   return (
@@ -69,6 +70,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/studio" element={<Studio />} />
         <Route path="/g/:eventId/:token" element={<GuestGallery />} />
+        <Route path="/join/:eventId" element={<Join />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </Suspense>

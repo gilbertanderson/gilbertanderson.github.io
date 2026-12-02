@@ -27,4 +27,6 @@ npm run build          # type-check + build to dist/
 cd tests && npm install && npx playwright install chromium && npm test
 ```
 
-This is stage 2 of 5. Next: the guest opt-in with a selfie from the visitor's own camera, a QR code and live delivery.
+- **Guest sign-up:** `#/join/<event>` from the studio's QR code. Consent comes first and the camera stays off until asked. The selfie must contain exactly one clear, large face (`src/lib/selfie.ts`), and the guest then sees the message that would be sent with their private link. Galleries can delete the guest's selfie and matches.
+
+This is stage 3 of 5. Next: steadier matching from camera selfies, Manual Select and a review queue.
