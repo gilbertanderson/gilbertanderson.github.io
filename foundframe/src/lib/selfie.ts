@@ -11,6 +11,23 @@ export class SelfieError extends Error {}
 export interface CheckedSelfie {
   key: string;
   embedding: number[];
+  /** Descriptions from extra camera frames, kept as more views of the same face. */
+  extra?: number[][];
+}
+
+/** Describe more frames of the same selfie, keeping only clear single-face ones. Their photos aren't kept. */
+export async function extraViews(eventId: string, files: File[]): Promise<number[][]> {
+  const out: number[][] = [];
+  for (const f of files) {
+    try {
+      const s = await checkSelfie(eventId, f);
+      out.push(s.embedding);
+      await idbDelete('blobs', s.key);
+    } catch {
+      /* a blurry frame is simply skipped */
+    }
+  }
+  return out;
 }
 
 /** From a camera frame or a chosen file. */

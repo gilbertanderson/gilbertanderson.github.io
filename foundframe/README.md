@@ -29,4 +29,4 @@ cd tests && npm install && npx playwright install chromium && npm test
 
 - **Guest sign-up:** `#/join/<event>` from the studio's QR code. Consent comes first and the camera stays off until asked. The selfie must contain exactly one clear, large face (`src/lib/selfie.ts`), and the guest then sees the message that would be sent with their private link. Galleries can delete the guest's selfie and matches.
 
-This is stage 3 of 5. Next: steadier matching from camera selfies, Manual Select and a review queue.
+This is stage 3 of 5. Matching learns extra views of a guest from their strongest matches (similarity 0.75 or more, at most 6, never scoring a photo against a view taken from it), and camera sign-ups take three frames. Next: Manual Select and a review queue.

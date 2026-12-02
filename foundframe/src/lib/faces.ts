@@ -5,6 +5,16 @@ import type { Face, Guest, Person, Photo } from './types';
 
 /** Two faces at or above this similarity are treated as the same person. Tuned on the demo's photos. */
 export const MATCH_THRESHOLD = 0.5;
+/** A match this strong is certain enough to teach the matcher another view of the guest's face. */
+export const LEARN_THRESHOLD = 0.75;
+export const MAX_REFS = 6;
+
+/** How alike a face is to a guest: the best score against any of their reference faces, never counting one learned from this same photo. */
+export function guestScore(g: Guest, embedding: number[], photoId?: string): number {
+  let best = g.embedding ? similarity(g.embedding, embedding) : 0;
+  for (const r of g.refs ?? []) if (!photoId || r.photoId !== photoId) best = Math.max(best, similarity(r.embedding, embedding));
+  return best;
+}
 
 let worker: Worker | null = null;
 let seq = 0;
@@ -62,7 +72,7 @@ export function matchPeople(photo: Photo, guests: Guest[]): Person[] {
   for (const g of guests) {
     if (!g.embedding || tags.some((t) => t.guestId === g.id)) continue;
     for (const face of faces) {
-      const score = similarity(g.embedding, face.embedding);
+      const score = guestScore(g, face.embedding, photo.id);
       if (score >= MATCH_THRESHOLD) pairs.push({ guestId: g.id, face, score });
     }
   }
@@ -77,4 +87,16 @@ export function matchPeople(photo: Photo, guests: Guest[]): Person[] {
     matches.push({ guestId: p.guestId, face: p.face.box, source: 'match', score: Math.round(p.score * 100) / 100 });
   }
   return [...tags, ...matches];
+}
+
+/** Faces from this photo that matched strongly enough to become extra references. */
+export function learnFrom(photo: Photo, guests: Guest[]): void {
+  for (const p of photo.people) {
+    if (p.source !== 'match' || (p.score ?? 0) < LEARN_THRESHOLD) continue;
+    const g = guests.find((x) => x.id === p.guestId);
+    const face = photo.faces?.find((f) => f.box.join() === p.face.join());
+    if (!g || !face) continue;
+    const refs = (g.refs ?? []).filter((r) => r.photoId !== photo.id);
+    g.refs = [...refs, { embedding: face.embedding, photoId: photo.id }].slice(-MAX_REFS);
+  }
 }

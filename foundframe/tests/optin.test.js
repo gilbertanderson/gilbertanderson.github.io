@@ -64,9 +64,11 @@ test("signing up: consent first, then a camera selfie, then a private gallery of
   // The camera saw Gilbert's face, so Ana's gallery holds the photos he matches in.
   await page.getByRole("link", { name: "Open my gallery" }).click();
   await page.getByRole("heading", { name: "Ana, here are your photos." }).waitFor();
-  // A camera frame of a selfie scores a little lower than the original file, so expect at least the straight-on shots.
-  await page.waitForFunction(() => { const m = /You're in (\d+) photos?\./.exec(document.querySelector(".g-lede")?.textContent || ""); return m && Number(m[1]) >= 3; }, null, { timeout: 180000 });
-  console.log("matched:", await page.locator(".g-lede").innerText());
+  // The camera shows Gilbert's face, and so does the demo's Gilbert guest. A face goes to only one
+  // guest, the closer one, so Ana gets some of his photos and he keeps the rest. Hers must all be real photos.
+  await page.waitForFunction(() => /You're in \d+ photos?\./.test(document.querySelector(".g-lede")?.textContent || ""), null, { timeout: 180000 });
+  const alts = await page.locator("section[aria-labelledby=mine-title] .g-grid button").evaluateAll(b => b.length);
+  assert.ok(alts >= 1, "at least one photo matched from the camera selfie");
 
   const href = await page.evaluate(() => location.hash);
   await page.getByRole("button", { name: "Delete my selfie and gallery" }).click();

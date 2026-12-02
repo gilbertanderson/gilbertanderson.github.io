@@ -2,7 +2,7 @@
 // photo that hasn't been checked, and updates who's in it one photo at a time,
 // so open galleries fill up as photos are matched.
 
-import { findFaces, matchPeople } from './faces';
+import { findFaces, learnFrom, matchPeople } from './faces';
 import { loadDb, mutate } from './store';
 
 export interface MatchStatus {
@@ -42,7 +42,10 @@ export function runMatching({ redo = false } = {}): Promise<void> {
         const faces = await findFaces(g.selfieKey!);
         await mutate((d) => {
           const x = d.guests.find((y) => y.id === g.id);
-          if (x) x.embedding = faces[0]?.embedding;
+          if (x) {
+            x.embedding = faces[0]?.embedding;
+            if (redo) x.refs = undefined;
+          }
         });
         set({ running: true, done: ++done, total });
       }
@@ -59,9 +62,12 @@ export function runMatching({ redo = false } = {}): Promise<void> {
           if (!x) return;
           x.faces = faces;
           x.people = matchPeople(x, d.guests);
+          learnFrom(x, d.guests);
         });
         set({ running: true, done: ++done, total });
       }
+      // What was learned along the way can find guests in photos checked earlier.
+      await rematchAll();
       set({ running: false, done, total });
     } catch (e) {
       set({ running: false, done, total, error: e instanceof Error ? e.message : String(e) });
@@ -75,6 +81,8 @@ export function runMatching({ redo = false } = {}): Promise<void> {
 /** Match every checked photo again, e.g. after a guest opts in with a new selfie. */
 export async function rematchAll(): Promise<void> {
   await mutate((d) => {
+    // Two passes: learn from strong matches, then match everything with what was learned.
+    for (const p of d.photos) if (p.faces) { p.people = matchPeople(p, d.guests); learnFrom(p, d.guests); }
     for (const p of d.photos) if (p.faces) p.people = matchPeople(p, d.guests);
   });
 }
