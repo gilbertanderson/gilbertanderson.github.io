@@ -34,6 +34,8 @@ export interface Guest {
   /** The selfie the guest opted in with, and its face description once it's been read. */
   selfieKey?: string;
   embedding?: number[];
+  /** More face descriptions of the guest: extra selfie frames, and faces from photos they matched very strongly. */
+  refs?: { embedding: number[]; photoId?: string }[];
 }
 
 /** A face box in the original photo's pixels: x, y, width, height. */

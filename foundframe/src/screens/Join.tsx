@@ -6,7 +6,7 @@ import { useDb } from '@/lib/useDb';
 import { eventOf, galleryPath, photosWith, highlightsFor, firstName } from '@/lib/select';
 import { longDate, plural } from '@/lib/format';
 import { galleryVars } from '@/lib/galleryTheme';
-import { checkSelfie, SelfieError, type CheckedSelfie } from '@/lib/selfie';
+import { checkSelfie, extraViews, SelfieError, type CheckedSelfie } from '@/lib/selfie';
 import { mutate, newToken, uid } from '@/lib/store';
 import { rematchAll } from '@/lib/matching';
 import { idbGet } from '@/lib/idb';
@@ -153,13 +153,13 @@ function Selfie({ event, onDone, headingRef }: { event: EventRec; onDone: (s: Ch
     }
   }
 
-  async function check(file: File) {
+  async function check(file: File, more: File[] = []) {
     setBusy(true);
     setProblem('');
     try {
       const s = await checkSelfie(event.id, file);
       stop();
-      onDone(s);
+      onDone({ ...s, extra: await extraViews(event.id, more) });
     } catch (e) {
       setProblem(e instanceof SelfieError ? e.message : "That didn't work. Try again.");
     } finally {
@@ -167,21 +167,33 @@ function Selfie({ event, onDone, headingRef }: { event: EventRec; onDone: (s: Ch
     }
   }
 
-  async function capture() {
+  // Three frames a moment apart: the first is the selfie, the others add views of the same face.
+  async function frame(): Promise<File | null> {
     const v = videoRef.current;
-    if (!v || !v.videoWidth) return;
+    if (!v || !v.videoWidth) return null;
     const c = document.createElement('canvas');
     c.width = v.videoWidth;
     c.height = v.videoHeight;
     c.getContext('2d')!.drawImage(v, 0, 0);
     const blob = await new Promise<Blob | null>((r) => c.toBlob(r, 'image/jpeg', 0.92));
-    if (blob) await check(new File([blob], 'selfie.jpg', { type: 'image/jpeg' }));
+    return blob ? new File([blob], 'selfie.jpg', { type: 'image/jpeg' }) : null;
+  }
+  async function capture() {
+    setBusy(true);
+    const frames: File[] = [];
+    for (let i = 0; i < 3; i++) {
+      const f = await frame();
+      if (f) frames.push(f);
+      if (i < 2) await new Promise((r) => setTimeout(r, 350));
+    }
+    if (frames.length) await check(frames[0], frames.slice(1));
+    else setBusy(false);
   }
 
   return (
     <section className="join-step" aria-labelledby="selfie-title">
       <h1 id="selfie-title" className="g-title" tabIndex={-1} ref={headingRef}>Take a selfie.</h1>
-      <p className="g-lede">Look straight at the camera, in good light, with just you in the picture.</p>
+      <p className="g-lede">Look straight at the camera, in good light, with just you in the picture. Hold still for a second: it takes three quick frames.</p>
       <div className={`camera ${camera === 'on' ? 'is-on' : ''}`}>
         {camera === 'on' ? (
           <video ref={videoRef} playsInline muted aria-label="Camera preview" />
@@ -237,6 +249,7 @@ function Details({ event, selfie, onDone, onRetake, headingRef }: { event: Event
       consentAt: new Date().toISOString(),
       selfieKey: selfie.key,
       embedding: selfie.embedding,
+      refs: (selfie.extra ?? []).map((embedding) => ({ embedding })),
     };
     await mutate((d) => void d.guests.push(guest));
     await rematchAll();
