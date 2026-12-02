@@ -72,7 +72,7 @@ test("only real JPEG, PNG or WebP photos can be added", async () => {
   ]);
   await page.getByText("evil.svg isn't a JPEG, PNG or WebP photo.").waitFor();
   await page.getByText("fake.png isn't a JPEG, PNG or WebP photo.").waitFor();
-  await page.getByRole("radio", { name: "All frames (36)" }).waitFor();
+  await page.getByRole("radio", { name: "All frames (44)" }).waitFor();
   await page.context().close();
 });
 
@@ -105,7 +105,7 @@ test("added photos are re-encoded, so location and other metadata never get stor
 test("gallery links carry a 160-bit secret, different for every guest", async () => {
   const page = await openApp(browser, srv.base, { hash: "#/studio?tab=guests" });
   const hrefs = await page.locator(".guest-actions a").evaluateAll(as => as.map(a => a.getAttribute("href")));
-  assert.equal(hrefs.length, 6);
+  assert.equal(hrefs.length, 7);
   const tokens = hrefs.map(h => h.split("/").pop());
   for (const t of tokens) assert.match(t, /^[0-9a-f]{40}$/);
   assert.equal(new Set(tokens).size, tokens.length);

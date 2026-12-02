@@ -328,6 +328,15 @@ def render(index, frame, rnd):
     return {"file": name, "w": W, "h": H, "people": people, "highlight": highlight}
 
 
+# Real photos of Gilbert, used with his permission, with metadata stripped.
+# The matcher finds him in these in the browser; nothing here says who is in them.
+REAL = [
+    ("real-01.jpg", False), ("real-02.jpg", False), ("real-07.jpg", False), ("real-03.jpg", False),
+    ("real-04.jpg", False), ("real-05.jpg", False), ("real-06.jpg", False), ("highlight-night.jpg", True),
+]
+REAL_GUEST = {"id": "g-gilbert", "name": "Gilbert Anderson", "contact": "gilbert@example.com", "selfie": "selfie-gilbert.jpg"}
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for old in OUT.glob("frame-*.jpg"):
@@ -340,9 +349,15 @@ def main():
         minutes = start + i * 4 + rnd.randint(0, 3)
         p["takenAt"] = f"{EVENT['date']}T{minutes // 60:02d}:{minutes % 60:02d}:00-06:00"
         photos.append(p)
-    guests = [{"id": gid, "name": g["name"], "contact": g["contact"]} for gid, g in GUESTS.items()]
+    for name, highlight in REAL:
+        with Image.open(OUT / name) as im:
+            w, h = im.size
+        minutes = start + (len(photos) + 1) * 4 + rnd.randint(0, 3)
+        photos.append({"file": name, "w": w, "h": h, "people": [], "highlight": highlight, "checkFaces": not highlight,
+                       "takenAt": f"{EVENT['date']}T{minutes // 60:02d}:{minutes % 60:02d}:00-06:00"})
+    guests = [{"id": gid, "name": g["name"], "contact": g["contact"]} for gid, g in GUESTS.items()] + [REAL_GUEST]
     manifest = {"version": 1, "event": EVENT, "guests": guests, "photos": photos,
-                "note": "Placeholder illustrations drawn by scripts/make-placeholders.py."}
+                "note": "Frames 1-36 are illustrations drawn by scripts/make-placeholders.py; the rest are real photos of Gilbert Anderson, used with his permission."}
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1))
     counts = {gid: sum(any(p["guestId"] == gid for p in ph["people"]) for ph in photos) for gid in GUESTS}
     print("photos:", len(photos), "per guest:", counts)

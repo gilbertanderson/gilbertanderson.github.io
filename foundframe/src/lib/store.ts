@@ -53,7 +53,7 @@ export function loadDb(): Promise<Db> {
   if (!loading) {
     loading = (async () => {
       const stored = await idbGet<Db>('kv', DOC);
-      cache = stored?.version === 1 ? stored : await importSeed();
+      cache = stored?.version === 2 ? stored : await importSeed();
       return cache;
     })().catch((e) => {
       loading = null;
@@ -65,8 +65,8 @@ export function loadDb(): Promise<Db> {
 
 interface SeedManifest {
   event: { id: string; name: string; date: string; venue: string };
-  guests: { id: string; name: string; contact: string }[];
-  photos: { file: string; w: number; h: number; takenAt: string; highlight: boolean; people: Photo['people'] }[];
+  guests: { id: string; name: string; contact: string; selfie?: string }[];
+  photos: { file: string; w: number; h: number; takenAt: string; highlight: boolean; people: Photo['people']; checkFaces?: boolean }[];
 }
 
 export const DEFAULT_BRAND: Brand = { accent: '#2F6F63', mode: 'light', frame: 'band', mark: 'MM' };
@@ -89,16 +89,27 @@ async function importSeed(): Promise<Db> {
       const r = await fetch(base + p.file);
       if (!r.ok) throw new Error(`Couldn't load ${p.file}`);
       await idbPut('blobs', key, await r.blob());
-      photos[i] = { id: `ph-${String(i + 1).padStart(2, '0')}`, eventId: m.event.id, key, n: i + 1, w: p.w, h: p.h, takenAt: p.takenAt, people: p.people, highlight: p.highlight, source: 'seed' };
+      photos[i] = {
+        id: `ph-${String(i + 1).padStart(2, '0')}`, eventId: m.event.id, key, n: i + 1, w: p.w, h: p.h, takenAt: p.takenAt,
+        people: p.people.map((x) => ({ ...x, source: 'tag' as const })), highlight: p.highlight, source: 'seed', checkFaces: p.checkFaces,
+      };
       report({ done: ++done, total });
     }
   }
   await Promise.all([worker(), worker(), worker(), worker()]);
+  for (const g of m.guests) {
+    if (!g.selfie) continue;
+    const r = await fetch(base + g.selfie);
+    if (!r.ok) throw new Error(`Couldn't load ${g.selfie}`);
+    await idbPut('blobs', `events/${m.event.id}/selfies/${g.selfie}`, await r.blob());
+  }
 
   const event: EventRec = { ...m.event, brand: { ...DEFAULT_BRAND } };
   const consentAt = `${m.event.date}T18:52:00-06:00`;
-  const guests: Guest[] = m.guests.map((g) => ({ ...g, eventId: event.id, token: newToken(), consentAt }));
-  const db: Db = { version: 1, events: [event], guests, photos };
+  const guests: Guest[] = m.guests.map(({ selfie, ...g }) => ({
+    ...g, eventId: event.id, token: newToken(), consentAt, ...(selfie ? { selfieKey: `events/${event.id}/selfies/${selfie}` } : {}),
+  }));
+  const db: Db = { version: 2, events: [event], guests, photos };
   await idbPut('kv', DOC, db);
   return db;
 }

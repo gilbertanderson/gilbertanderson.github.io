@@ -37,7 +37,7 @@ async function openGallery(page, name) {
 
 test("each guest's gallery holds exactly their photos plus the highlights, and no one else's name", async () => {
   const page = await openApp(browser, srv.base);
-  for (const g of manifest.guests) {
+  for (const g of manifest.guests.filter(g => !g.selfie)) {
     await openGallery(page, g.name);
     const first = g.name.split(" ")[0];
     await page.getByRole("heading", { name: `${first}, here are your photos.` }).waitFor();
@@ -66,7 +66,7 @@ test("the lightbox moves with the arrow keys, closes with Escape and shows where
   assert.match(await dialog.getAttribute("aria-label"), /^Your photo 2 of 7/);
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
-  assert.match(await dialog.getAttribute("aria-label"), /^Highlight 4 of 4/);
+  assert.match(await dialog.getAttribute("aria-label"), new RegExp(`^Highlight ${highlightCount} of ${highlightCount}`));
   await page.keyboard.press("ArrowRight");
   const finder = page.getByRole("button", { name: "Show where I am" });
   assert.equal(await finder.getAttribute("aria-pressed"), "false");
@@ -204,6 +204,29 @@ test("a gallery open in one tab updates when the studio changes something in ano
   await studio.getByRole("button", { name: "Highlight frame 34", exact: true }).click();
   await guest.waitForFunction(n => document.querySelectorAll("section[aria-labelledby=shared-title] .g-grid li").length === n, highlightCount + 1);
   await studio.context().close();
+});
+
+test("face matching finds Gilbert in his real photos by comparing them with his selfie", async () => {
+  const page = await openApp(browser, srv.base, { hash: "#/studio" });
+  await page.locator(".match-bar", { hasText: "Real photos are checked" }).waitFor({ timeout: 180000 });
+  const real = manifest.photos.map((p, i) => ({ ...p, n: i + 1 })).filter(p => p.checkFaces);
+  const names = await page.locator(".sheet .frame").evaluateAll(els => els.map(e => e.querySelector(".frame-open img")?.alt || ""));
+  // Straight-on, three-quarter and mirror shots match; the two side profiles don't.
+  const found = real.filter(p => /Gilbert Anderson/.test(names[p.n - 1]));
+  assert.deepEqual(found.map(p => p.file).sort(), ["real-01.jpg", "real-02.jpg", "real-04.jpg", "real-05.jpg", "real-06.jpg"]);
+  // Illustrations are never sent to the matcher, so he can't turn up in them.
+  for (let i = 0; i < 36; i++) assert.doesNotMatch(names[i], /Gilbert/);
+  await page.getByRole("button", { name: `Open frame ${found[0].n}`, exact: true }).click();
+  await page.getByRole("dialog").locator(".face-box", { hasText: /Gilbert Anderson, \d+% match/ }).waitFor();
+  await page.getByText("Found by face matching.").waitFor();
+  await page.keyboard.press("Escape");
+  await openGallery(page, "Gilbert Anderson");
+  await page.getByText("You're in 5 photos.").waitFor();
+  await page.locator(".g-grid button").first().click();
+  await page.getByRole("button", { name: "Show where I am" }).click();
+  assert.equal(await page.locator(".finder").count(), 1);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
 });
 
 test("a broken or guessed gallery link explains what to do", async () => {

@@ -41,7 +41,7 @@ url = "https://www.linkedin.com/in/gilbertanderson"
 [[projects]]
 title = "FoundFrame"
 kind = "Web app"
-description = "Event photos that find the people in them. The photographer's studio shows the night as a contact sheet, where circling a frame in grease pencil sends it to every guest as a highlight, and each guest gets a private, unguessable gallery link holding only the photos they're in, branded in the event's colors. Photos are drawn by a Web Worker that takes the same base64 JSON requests as the AWS Serverless Image Handler, face-aware crops included, and caches them the way a CDN would. Runs entirely in the browser and is covered by 28 automated feature, Section 508 and security tests. In-browser face matching is next."
+description = "Event photos that find the people in them. The photographer's studio shows the night as a contact sheet, where circling a frame in grease pencil sends it to every guest as a highlight, and each guest gets a private, unguessable gallery link holding only the photos they're in. Face matching runs in the browser: a TensorFlow.js model in a Web Worker compares real photos with each guest's opt-in selfie, and their gallery fills in as the photos are checked. Photos are drawn by a second worker that takes the same base64 JSON requests as the AWS Serverless Image Handler and caches them the way a CDN would. Covered by 29 automated feature, Section 508 and security tests."
 url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/foundframe"
 link_label = "View the code"
 demos = [

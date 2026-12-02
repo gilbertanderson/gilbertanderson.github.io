@@ -11,6 +11,7 @@ import { useDb } from '@/lib/useDb';
 import { guestsOf, photosOf } from '@/lib/select';
 import { clockTime, longDate, plural } from '@/lib/format';
 import { mutate, uid } from '@/lib/store';
+import { onMatchStatus, runMatching, type MatchStatus } from '@/lib/matching';
 import { idbPut } from '@/lib/idb';
 import { req } from '@/lib/img';
 import { prepareUpload, UploadError } from '@/lib/upload';
@@ -138,14 +139,15 @@ function SheetPanel({ db, photos }: { db: Db; photos: Photo[] }) {
         const { blob, w, h } = await prepareUpload(list[i]);
         const key = `events/${event.id}/photos/original/${uid()}.jpg`;
         await idbPut('blobs', key, blob);
-        added.push({ id: uid(), eventId: event.id, key, n: ++n, w, h, takenAt: new Date().toISOString(), people: [], highlight: false, source: 'upload' });
+        added.push({ id: uid(), eventId: event.id, key, n: ++n, w, h, takenAt: new Date().toISOString(), people: [], highlight: false, source: 'upload', checkFaces: true });
       } catch (e) {
         problems.push(e instanceof UploadError ? e.message : `${list[i].name} couldn't be added.`);
       }
     }
     if (added.length) await mutate((d) => void d.photos.push(...added));
     setErrors(problems);
-    setStatus(added.length ? `Added ${plural(added.length, 'photo')}. No one is matched to new photos yet: circle one to send it to every guest as a highlight.` : '');
+    setStatus(added.length ? `Added ${plural(added.length, 'photo')}. Checking ${added.length === 1 ? 'it' : 'them'} for guests' faces now.` : '');
+    if (added.length) void runMatching();
     if (fileRef.current) fileRef.current.value = '';
   }
 
@@ -172,6 +174,7 @@ function SheetPanel({ db, photos }: { db: Db; photos: Photo[] }) {
           {Icon.plus} Add photos
         </button>
       </div>
+      <MatchBar />
       <p className="hint">Circle a frame to make it a highlight: it goes to every guest's gallery, including guests who weren't found in any photo.</p>
       <div aria-live="polite" className="status">
         {status && <p>{status}</p>}
@@ -194,18 +197,31 @@ function SheetPanel({ db, photos }: { db: Db; photos: Photo[] }) {
           onClose={() => setOpen(null)}
           label={(p) => `Frame ${p.n}`}
           request={(p) => req(p.key, { resize: { width: 1600 } })}
-          layer={(p) =>
-            p.people.map((x) => (
-              <span key={x.guestId} className="face-box" style={boxStyle(p, x.face, 0.12)}>
-                <span>{names.get(x.guestId)}</span>
-              </span>
-            ))
-          }
+          layer={(p) => (
+            <>
+              {p.people.map((x) => (
+                <span key={x.guestId} className="face-box" style={boxStyle(p, x.face, 0.12)}>
+                  <span>
+                    {names.get(x.guestId)}
+                    {x.source === 'match' && x.score != null ? `, ${Math.round(x.score * 100)}% match` : ''}
+                  </span>
+                </span>
+              ))}
+              {(p.faces ?? [])
+                .filter((f) => !p.people.some((x) => x.face.join() === f.box.join()))
+                .map((f) => (
+                  <span key={f.box.join()} className="face-box is-unknown" style={boxStyle(p, f.box, 0.12)}>
+                    <span>Face, no match</span>
+                  </span>
+                ))}
+            </>
+          )}
           caption={(p) => (
             <p>
               Frame {p.n}
               {p.source === 'seed' ? `, ${clockTime(p.takenAt)}` : ', added by you'}.{' '}
-              {p.people.length ? `In it: ${p.people.map((x) => names.get(x.guestId)).join(', ')}.` : 'No one found in it yet.'}
+              {p.people.length ? `In it: ${p.people.map((x) => names.get(x.guestId)).join(', ')}.` : p.checkFaces && !p.faces ? 'Not checked for faces yet.' : 'No guests found in it.'}
+              {p.people.some((x) => x.source === 'match') ? ' Found by face matching.' : p.people.length ? ' Tagged by hand in the demo data.' : ''}
             </p>
           )}
           actions={(p) => (
@@ -216,5 +232,28 @@ function SheetPanel({ db, photos }: { db: Db; photos: Photo[] }) {
         />
       )}
     </>
+  );
+}
+
+/** What face matching is doing, and a way to run it again from scratch. */
+function MatchBar() {
+  const [s, setS] = useState<MatchStatus>({ running: false, done: 0, total: 0 });
+  useEffect(() => onMatchStatus(setS), []);
+  return (
+    <div className="match-bar" role="status">
+      {s.running ? (
+        <>
+          <progress max={s.total} value={s.done} aria-label="Photos checked" />
+          <span>Finding guests' faces: {s.done} of {s.total} checked…</span>
+        </>
+      ) : s.error ? (
+        <span className="errors">Face matching stopped: {s.error}</span>
+      ) : (
+        <span className="muted">Real photos are checked against each guest's opt-in selfie, in your browser.</span>
+      )}
+      <button type="button" className="btn btn-quiet" disabled={s.running} onClick={() => void runMatching({ redo: true })}>
+        Check all photos again
+      </button>
+    </div>
   );
 }
