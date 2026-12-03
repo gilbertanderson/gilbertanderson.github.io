@@ -9,6 +9,7 @@ import { useSendContactMutation, type ContactSection, type Link } from '../clien
 import { mono } from '../theme';
 import { ArrowRight } from './Icons';
 import Wrap from './Wrap';
+import { FinishedWall } from './BlocksBackground';
 
 /** The contact band is dark in both color schemes, so it uses fixed colors. */
 export const INV = { bg: '#101113', bgDark: '#17191D', fg: '#F4F4F1', mut: '#A9AAA4', line: '#3A3D44', acc: '#6CB2FF' } as const;
@@ -113,7 +114,14 @@ export default function Contact({ contact, links, formEnabled }: Props) {
             ))}
           </Stack>
         </Stack>
-        {formEnabled ? <ContactForm /> : null}
+        {formEnabled ? (
+          <ContactForm />
+        ) : (
+          // The wall the background built while you scrolled, finished, with the monogram lit.
+          <Box sx={{ display: { xs: 'none', md: 'block' }, ml: 'auto', alignSelf: 'flex-end' }}>
+            <FinishedWall accent={INV.acc} cell={14} />
+          </Box>
+        )}
       </Wrap>
     </Box>
   );
