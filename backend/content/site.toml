@@ -115,6 +115,9 @@ title = "Disaster Drive"
 kind = "Unity game"
 description = "An endless-driving game built with Unity 6 and C#. Procedural generation creates infinite, unique track segments, object recycling sustains 60+ FPS on mid-range hardware, and an MCP-based AI pipeline automates unit testing and editor scripting."
 url = "https://github.com/gilbertanderson/Disaster-Drive-Game"
+demos = [
+  { label = "Play it", hint = "In your browser on Unity Play", url = "https://play.unity.com/en/games/27810141-6ec4-4380-9ae4-667e9f9207da/disaster-drive" },
+]
 image = "/projects/disaster-drive.svg"
 
 [[projects]]
