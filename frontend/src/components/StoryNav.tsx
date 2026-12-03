@@ -122,7 +122,7 @@ export function StoryScrubber({ progress, active }: Props) {
                 e.preventDefault();
                 goToChapter(c.id);
               }}
-              sx={{ position: 'absolute', top: 0, left: `${(i / last) * 100}%`, transform: 'translateX(-50%)', width: 24, height: 24, borderRadius: '50%' }}
+              sx={{ position: 'absolute', top: -10, left: `${(i / last) * 100}%`, transform: 'translateX(-50%)', width: 44, height: 44, borderRadius: '50%' }}
             >
               <Box
                 component="span"

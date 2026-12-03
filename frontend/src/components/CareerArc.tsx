@@ -211,7 +211,7 @@ export default function CareerArc({ acts, roles }: Props) {
               component="li"
               key={act.title}
               ref={stepRef(i)}
-              sx={{ minHeight: { xs: '95svh', md: '90svh' }, display: 'flex', alignItems: { xs: 'flex-end', md: 'center' }, pb: { xs: 6, md: 0 } }}
+              sx={{ minHeight: { xs: '75svh', md: '90svh' }, display: 'flex', alignItems: { xs: 'flex-end', md: 'center' }, pb: { xs: 6, md: 0 } }}
             >
               <Wrap sx={{ width: 1 }}>
                 <Box sx={{ width: { md: '36%' }, transform: i === active ? 'none' : 'scale(0.96)', filter: i === active ? 'none' : 'saturate(0.4)', transformOrigin: 'left center', transition: 'transform 500ms cubic-bezier(.2,.8,.2,1), filter 400ms ease' }}>

@@ -79,7 +79,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
       </Typography>
       <Box
         component="ul"
-        sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: list ? '36px' : '56px 40px', gridTemplateColumns: list ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}
+        sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: { xs: '28px', sm: list ? '36px' : '56px 40px' }, gridTemplateColumns: list ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}
       >
         {items.map(({ project: p, n }, i) => (
           <Reveal
@@ -91,11 +91,12 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
             sx={{
               minWidth: 0,
               display: 'grid',
-              gap: list ? { xs: 2.25, sm: 3 } : 2.25,
-              gridTemplateColumns: list ? { xs: '1fr', sm: '220px 1fr' } : '1fr',
+              gap: { xs: 2, sm: list ? 3 : 2.25 },
+              // Phones get a compact row in both layouts: a small thumbnail beside the text.
+              gridTemplateColumns: list ? { xs: '96px minmax(0, 1fr)', sm: '220px 1fr' } : { xs: '96px minmax(0, 1fr)', sm: '1fr' },
               alignItems: 'start',
-              pb: list ? 4.5 : 0,
-              borderBottom: list ? 1 : 0,
+              pb: { xs: 3.5, sm: list ? 4.5 : 0 },
+              borderBottom: { xs: 1, sm: list ? 1 : 0 },
               borderColor: 'divider',
             }}
           >
@@ -105,8 +106,8 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
                 <Box component="span" sx={{ color: 'primary.main' }}>{p.kind}</Box>
                 <Box component="span" sx={{ color: 'text.secondary' }}>{n}</Box>
               </Stack>
-              <Typography variant="h4" component="h4">{p.title}</Typography>
-              <Typography color="text.secondary" sx={{ textWrap: 'pretty', ...(list ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } : {}) }}>
+              <Typography variant="h4" component="h4" sx={{ fontSize: { xs: 22, sm: '2rem' } }}>{p.title}</Typography>
+              <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 15, sm: '1.0625rem' }, ...(list ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } : {}) }}>
                 {p.summary ?? p.description}
               </Typography>
               <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px' }}>
