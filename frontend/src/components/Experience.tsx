@@ -9,7 +9,6 @@ import { mono } from '../theme';
 import ResumeMenu from './ResumeMenu';
 import Section from './Section';
 import SkillPicker, { matchRoles } from './SkillPicker';
-import Stats from './Stats';
 import Timeline from './Timeline';
 
 type Row = { title: string; meta: string; highlights: string[] };
@@ -83,7 +82,7 @@ function RoleList({ roles, continued, offset = 0 }: { roles: Role[]; continued?:
 
 type Props = { roles: Role[]; stats?: Stat[]; tracks?: SkillTrack[]; resume?: string | null; resumePdf?: string | null };
 
-export default function Experience({ roles, stats = [], tracks = [], resume, resumePdf }: Props) {
+export default function Experience({ roles, tracks = [], resume, resumePdf }: Props) {
   const [showAll, setShowAll] = useState(false);
   const [skill, setSkill] = useState<string | null>(null);
   const track = tracks.find((t) => t.name === skill);
@@ -101,12 +100,11 @@ export default function Experience({ roles, stats = [], tracks = [], resume, res
     <Section
       id="experience"
       title="Experience"
-      n="03"
+      n="Chapter 04"
       action={
         resume || resumePdf ? <ResumeMenu pdf={resumePdf} docx={resume} label="Full resume" fontSize={15} /> : undefined
       }
     >
-      {stats.length ? <Stats stats={stats} /> : null}
       {tracks.length ? <SkillPicker roles={roles} tracks={tracks} selected={skill} onChange={setSkill} /> : null}
       <Timeline roles={roles} onSelect={select} highlight={highlight} />
       <RoleList roles={roles.slice(0, RECENT)} />

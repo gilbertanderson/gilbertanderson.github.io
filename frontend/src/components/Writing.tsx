@@ -7,7 +7,7 @@ import TextLink from './TextLink';
 
 export default function Writing({ articles }: { articles: Article[] }) {
   return (
-    <Section id="writing" title="Writing" n="04">
+    <Section id="writing" title="Writing" n="Interlude">
       <Stack spacing={5} sx={{ maxWidth: 820 }}>
         {articles.map((a) => (
           <Stack key={a.url} spacing={1.75} sx={{ borderTop: 1, borderColor: 'divider', pt: 3.5, '&:first-of-type': { borderTop: 0, pt: 0 } }}>

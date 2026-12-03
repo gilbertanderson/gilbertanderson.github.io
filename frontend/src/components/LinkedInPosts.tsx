@@ -12,7 +12,7 @@ import TextLink from './TextLink';
  */
 export default function LinkedInPosts({ posts, profile }: { posts: LinkedInPost[]; profile?: string }) {
   return (
-    <Section id="linkedin" title="From LinkedIn" n="08">
+    <Section id="linkedin" title="From LinkedIn" n="Interlude">
       <Stack spacing={4} sx={{ maxWidth: 820 }}>
         {posts.map((p) => (
           <Box
