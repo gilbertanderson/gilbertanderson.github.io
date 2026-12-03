@@ -583,16 +583,12 @@ value = "15+"
 label = "dashboards for data analytics deployed for gov stakeholders"
 
 [[stats]]
-value = "100+"
-label = "non-technical users on self-service analytics portals"
-
-[[stats]]
-value = "200+"
-label = "users supported on a deployed SaaS platform"
+value = "1000+"
+label = "users supported on deployed SaaS platforms"
 
 [[stats]]
 value = "50+"
-label = "developers and analysts trained"
+label = "developers, designers, and analysts trained"
 
 [[stats]]
 value = "TS/SCI"

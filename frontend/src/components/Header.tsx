@@ -72,7 +72,7 @@ export default function Header({ name, progress, active }: Props) {
               e.preventDefault();
               goToChapter('top');
             }}
-            sx={{ mr: 'auto', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
           >
             {name}
           </Typography>
