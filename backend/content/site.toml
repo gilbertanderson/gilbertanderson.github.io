@@ -278,47 +278,60 @@ heading = "Try it"
 body = "The playground on this site runs the same rules as the controllers in your browser, including duplicate keys, missing fields, malformed ids and unknown records, and an OpenAPI 3.1 spec describes each endpoint."
 
 [[projects]]
-title = "Terminal Guidance"
-kind = "VR game site"
-description = "A VR flight simulation game website with a career path from military aviation to space exploration, inspired by Victor Glover, who piloted NASA's Orion spacecraft on the Artemis II mission around the Moon. It uses a dark aerospace theme with blue and orange accents."
-url = "https://github.com/gilbertanderson/MockGameWebsite-VR-TerminalGuidance"
+title = "FirstPass: Agentic AI Workflow Dashboard"
+kind = "Agentic AI"
+description = "FirstPass (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
+url = "https://github.com/gilbertanderson/firstpass"
 demos = [
-  { label = "Open it", hint = "The full site, hosted here", url = "https://gilbertanderson.com/terminalguidance/" },
-  { label = "Figma Sites version", hint = "Published straight from Figma", url = "https://terminalguidance.figma.site" },
+  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
 ]
 category = "design"
-image = "/projects/terminal-guidance.jpg"
-link_label = "View on GitHub"
-slug = "terminalguidance"
-summary = "A website for a VR flight simulator that follows a pilot from carrier launches to lunar orbit, inspired by Artemis II."
+image = "/projects/firstpass.jpg"
+slug = "firstpass"
+summary = "Agents prepare the pull request (summary, tests and security scan) and a person approves it. LangGraph on Claude."
 
 [projects.case_study]
-lede = "A marketing site for a VR flight simulator game that follows a pilot's career from carrier launches and Test Pilot School to the Astronaut Corps. It was inspired by Victor Glover, who piloted NASA's Orion spacecraft on Artemis II."
+lede = "FirstPass prepares a pull request before a person reviews it. A planner agent reads the diff and hands work to agents that write the description, generate and run tests, and scan for security issues, and then everything waits for a human to approve."
 facts = [
-    { value = "10", label = "pages, from Home and Features to Roadmap and FAQ" },
-    { value = "Figma → React", label = "designed in Figma, built with Figma Make" },
+    { value = "3", label = "tries for the test agent to fix its own failing tests" },
+    { value = "12", label = "deterministic security rules before the model weighs in" },
+    { value = "2", label = "Claude providers, the Claude API and AWS Bedrock, with failover" },
 ]
 stack = [
-    "Figma",
-    "Figma Make",
+    "Python",
+    "LangGraph",
+    "Claude API",
+    "AWS Bedrock",
+    "FastAPI",
+    "WebSockets",
     "React",
-    "React Router",
-    "MUI",
-    "Tailwind CSS",
-    "Vite",
+    "TypeScript",
+    "pytest",
 ]
 
 [[projects.case_study.sections]]
-heading = "The idea"
-body = "The site is built around a career path as the story: naval launches first, then Test Pilot School, then the Astronaut Corps and ISS support. A dark aerospace theme with blue and orange accents carries it from page to page."
+heading = "The problem"
+body = "A lot of PR preparation is the same every time: writing the description, adding tests for what changed, and checking for the obvious security mistakes. Reviewers end up spending their attention on things a tool could have caught first. I wanted agents to take that first pass while a person stays firmly in charge of what actually ships."
 
 [[projects.case_study.sections]]
-heading = "Design"
-body = "I designed the pages in Figma: Home, Features, Gallery, Roadmap, Requirements, Demo, Community, Pricing, FAQ and Contact. The site map, the wireframes and a link to the design file are all in the repository."
+heading = "How the agents work"
+body = "The workflow is a LangGraph graph. The planner reads the diff, the commit messages and the changed symbols, decides which agents the change needs, and fans out to them in parallel."
+bullets = [
+    "The PR summary agent writes the title, description, risk level, testing notes and a reviewer checklist.",
+    "The test agent finds the Python functions the diff touched, writes tests and runs them with pytest against a clean checkout. When a test fails, it reads the output and rewrites it, up to three times, and if the failure points at a bug in the code rather than the test, it keeps the test as an expected failure and reports the suspected bug.",
+    "The security agent runs twelve deterministic rules over the added lines (secrets, shell and SQL injection, unsafe deserialization, disabled TLS checks and more), then the model confirms or dismisses each hit in context and looks for issues the rules can't catch.",
+]
 
 [[projects.case_study.sections]]
-heading = "From design to a hosted site"
-body = "The pages were exported from Figma Make as a React app. To host it on this site, I made the router take its base path from the build and had the build write a copy of the page into each route's folder, so every page loads directly on GitHub Pages."
+heading = "A human in the loop, for real"
+body = "The review step waits for every branch, including the test retry loop, and then pauses the graph. The reviewer can edit the title, dismiss false positives, keep or drop the generated tests and add a note, and nothing is written until they approve. Any open critical or high finding raises the PR's risk to high. A live WebSocket dashboard shows each agent's reasoning as it happens, so the reviewer can see why it did what it did."
+
+[[projects.case_study.sections]]
+heading = "A demo that never runs untrusted code"
+body = """
+The real server runs tests that a model wrote, so it shouldn't be exposed to the internet. Instead, I record real runs, saving every message the server sends with its timing, and the dashboard on this site replays them through the same components the live version uses. When you approve, a TypeScript port of the output step builds the PR description, tests and security report in your browser, and its tests compare it byte for byte with what the Python version writes, so the two can't drift apart.
+
+The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 instead of the documented 10, plus a hardcoded API key, a shell=True call, string-built SQL and disabled TLS verification. You can watch the test agent fail, retry and flag the bug, and the security agent report all four issues."""
 
 [[projects]]
 title = "The Club"
@@ -478,59 +491,46 @@ heading = "Try it"
 body = "The converter on this site runs the theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS."
 
 [[projects]]
-title = "FirstPass: Agentic AI Workflow Dashboard"
-kind = "Agentic AI"
-description = "FirstPass (formerly AI-Native SDLC Orchestrator) is an agentic workflow system that automates the software development lifecycle with LLMs: PR summaries, unit test generation and security scanning. Multi-agent plan-observe-execute loops built with LangGraph cut down on manual PR preparation, and a real-time WebSocket dashboard gives human-in-the-loop visibility into the agents' reasoning. It runs Claude through either the Claude API or AWS Bedrock, and switches to the other automatically if one is unavailable. The demo replays recorded runs in your browser, where you review the agents' work and approve the PR yourself."
-url = "https://github.com/gilbertanderson/firstpass"
+title = "Terminal Guidance"
+kind = "VR game site"
+description = "A VR flight simulation game website with a career path from military aviation to space exploration, inspired by Victor Glover, who piloted NASA's Orion spacecraft on the Artemis II mission around the Moon. It uses a dark aerospace theme with blue and orange accents."
+url = "https://github.com/gilbertanderson/MockGameWebsite-VR-TerminalGuidance"
 demos = [
-  { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
+  { label = "Open it", hint = "The full site, hosted here", url = "https://gilbertanderson.com/terminalguidance/" },
+  { label = "Figma Sites version", hint = "Published straight from Figma", url = "https://terminalguidance.figma.site" },
 ]
-image = "/projects/firstpass.jpg"
-slug = "firstpass"
-summary = "Agents prepare the pull request (summary, tests and security scan) and a person approves it. LangGraph on Claude."
+image = "/projects/terminal-guidance.jpg"
+link_label = "View on GitHub"
+slug = "terminalguidance"
+summary = "A website for a VR flight simulator that follows a pilot from carrier launches to lunar orbit, inspired by Artemis II."
 
 [projects.case_study]
-lede = "FirstPass prepares a pull request before a person reviews it. A planner agent reads the diff and hands work to agents that write the description, generate and run tests, and scan for security issues, and then everything waits for a human to approve."
+lede = "A marketing site for a VR flight simulator game that follows a pilot's career from carrier launches and Test Pilot School to the Astronaut Corps. It was inspired by Victor Glover, who piloted NASA's Orion spacecraft on Artemis II."
 facts = [
-    { value = "3", label = "tries for the test agent to fix its own failing tests" },
-    { value = "12", label = "deterministic security rules before the model weighs in" },
-    { value = "2", label = "Claude providers, the Claude API and AWS Bedrock, with failover" },
+    { value = "10", label = "pages, from Home and Features to Roadmap and FAQ" },
+    { value = "Figma → React", label = "designed in Figma, built with Figma Make" },
 ]
 stack = [
-    "Python",
-    "LangGraph",
-    "Claude API",
-    "AWS Bedrock",
-    "FastAPI",
-    "WebSockets",
+    "Figma",
+    "Figma Make",
     "React",
-    "TypeScript",
-    "pytest",
+    "React Router",
+    "MUI",
+    "Tailwind CSS",
+    "Vite",
 ]
 
 [[projects.case_study.sections]]
-heading = "The problem"
-body = "A lot of PR preparation is the same every time: writing the description, adding tests for what changed, and checking for the obvious security mistakes. Reviewers end up spending their attention on things a tool could have caught first. I wanted agents to take that first pass while a person stays firmly in charge of what actually ships."
+heading = "The idea"
+body = "The site is built around a career path as the story: naval launches first, then Test Pilot School, then the Astronaut Corps and ISS support. A dark aerospace theme with blue and orange accents carries it from page to page."
 
 [[projects.case_study.sections]]
-heading = "How the agents work"
-body = "The workflow is a LangGraph graph. The planner reads the diff, the commit messages and the changed symbols, decides which agents the change needs, and fans out to them in parallel."
-bullets = [
-    "The PR summary agent writes the title, description, risk level, testing notes and a reviewer checklist.",
-    "The test agent finds the Python functions the diff touched, writes tests and runs them with pytest against a clean checkout. When a test fails, it reads the output and rewrites it, up to three times, and if the failure points at a bug in the code rather than the test, it keeps the test as an expected failure and reports the suspected bug.",
-    "The security agent runs twelve deterministic rules over the added lines (secrets, shell and SQL injection, unsafe deserialization, disabled TLS checks and more), then the model confirms or dismisses each hit in context and looks for issues the rules can't catch.",
-]
+heading = "Design"
+body = "I designed the pages in Figma: Home, Features, Gallery, Roadmap, Requirements, Demo, Community, Pricing, FAQ and Contact. The site map, the wireframes and a link to the design file are all in the repository."
 
 [[projects.case_study.sections]]
-heading = "A human in the loop, for real"
-body = "The review step waits for every branch, including the test retry loop, and then pauses the graph. The reviewer can edit the title, dismiss false positives, keep or drop the generated tests and add a note, and nothing is written until they approve. Any open critical or high finding raises the PR's risk to high. A live WebSocket dashboard shows each agent's reasoning as it happens, so the reviewer can see why it did what it did."
-
-[[projects.case_study.sections]]
-heading = "A demo that never runs untrusted code"
-body = """
-The real server runs tests that a model wrote, so it shouldn't be exposed to the internet. Instead, I record real runs, saving every message the server sends with its timing, and the dashboard on this site replays them through the same components the live version uses. When you approve, a TypeScript port of the output step builds the PR description, tests and security report in your browser, and its tests compare it byte for byte with what the Python version writes, so the two can't drift apart.
-
-The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 instead of the documented 10, plus a hardcoded API key, a shell=True call, string-built SQL and disabled TLS verification. You can watch the test agent fail, retry and flag the bug, and the security agent report all four issues."""
+heading = "From design to a hosted site"
+body = "The pages were exported from Figma Make as a React app. To host it on this site, I made the router take its base path from the build and had the build write a copy of the page into each route's folder, so every page loads directly on GitHub Pages."
 
 [[projects]]
 title = "Stormers: The Two Ships"
