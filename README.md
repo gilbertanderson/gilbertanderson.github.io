@@ -86,6 +86,14 @@ To use a screenshot for a project, put the image in
 `frontend/public/projects/` and add `image = "/projects/<file>"` to it.
 A typo or a missing field fails the build with a clear error.
 
+Give a project a `slug`, a one-line `summary` for its card and a `[projects.case_study]` table, and
+the export writes a static case-study page to `/work/<slug>/` (with its own meta tags and JSON-LD)
+and adds it to `sitemap.xml`. For a JPEG screenshot, add WebP copies next to it
+(`<name>.webp` at 1600 px and `<name>-800.webp`); the cards and case studies serve those first.
+
+Small demos that are plain HTML live in `frontend/public/` (`restfulapi/`, `design2code/`). The
+deploy also builds BucketSeat and Terminal Guidance from their own repositories.
+
 ## Change the API
 
 Change `backend/app/schemas.py` or a router, then run `npm run gen` in
@@ -104,6 +112,9 @@ cd frontend && npm test
 **Frontend (GitHub Pages).** One-time: repository Settings › Pages › Source:
 **GitHub Actions**. Every push to `master` then runs both test suites, builds
 and deploys.
+
+**Contact form on Supabase.** See [supabase/README.md](supabase/README.md) for an edge function
+that stands in for the FastAPI route.
 
 **Backend + database (when you want the contact form live).**
 

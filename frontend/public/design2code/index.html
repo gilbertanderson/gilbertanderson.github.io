@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>design2code theme converter | Gilbert Anderson</title>
+<meta name="description" content="Try design2code's theme converter in your browser: paste a MUI Figma plugin theme and get design tokens, a MUI theme, Tailwind config, SCSS and CSS variables, with a live preview." />
+<link rel="canonical" href="https://gilbertanderson.com/design2code/" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" />
+<style>
+  :root { --bg:#FAFAF7; --panel:#fff; --fg:#111214; --mut:#5A5B55; --line:#DBDAD3; --acc:#0B63CE; --err:#B42318; --code:#F3F2EE; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101113; --panel:#1A1B1E; --fg:#ECECEA; --mut:#A9A9A3; --line:#2B2D31; --acc:#6CB2FF; --err:#FF8A80; --code:#141518; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Inter, system-ui, sans-serif; }
+  a { color:var(--acc); }
+  .wrap { max-width:1240px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:28px; }
+  header a.home { font:700 18px "Space Grotesk", sans-serif; color:var(--fg); text-decoration:none; }
+  nav.links { display:flex; flex-wrap:wrap; gap:6px 20px; font-weight:500; }
+  .kicker { font:500 13px "IBM Plex Mono", monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--acc); margin:0 0 8px; }
+  h1 { font:600 clamp(32px,5vw,56px)/1.02 "Space Grotesk", sans-serif; letter-spacing:-.03em; margin:0 0 14px; }
+  .lede { color:var(--mut); max-width:70ch; margin:0 0 28px; }
+  .grid { display:grid; gap:20px; grid-template-columns:minmax(0,5fr) minmax(0,7fr); }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0; }
+  .card h2 { font:600 15px Inter, sans-serif; margin:0 0 12px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .chip { font:500 13px Inter, sans-serif; padding:7px 12px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; min-height:36px; }
+  .chip[aria-pressed="true"], .chip[aria-selected="true"] { border-color:var(--acc); color:var(--acc); }
+  textarea { width:100%; min-height:420px; resize:vertical; font:13px/1.5 "IBM Plex Mono", monospace; color:var(--fg); background:var(--code); border:1px solid var(--line); border-radius:6px; padding:12px; }
+  pre { margin:0; background:var(--code); border:1px solid var(--line); border-radius:6px; padding:12px; font:13px/1.5 "IBM Plex Mono", monospace; overflow:auto; max-height:420px; white-space:pre; }
+  .err { color:var(--err); font-size:14px; min-height:20px; margin:8px 0 0; }
+  .meta { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font:13px "IBM Plex Mono", monospace; color:var(--mut); }
+  .copy { font:500 13px Inter, sans-serif; background:transparent; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; min-height:36px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  .preview { margin-top:20px; border-radius:8px; padding:20px; border:1px solid var(--line); }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(118px, 1fr)); gap:10px; margin-bottom:18px; }
+  .sw { border-radius:6px; overflow:hidden; border:1px solid rgba(0,0,0,.08); font-size:12px; }
+  .sw .c { height:44px; display:flex; align-items:flex-end; padding:4px 8px; font-weight:500; }
+  .sw .n { padding:6px 8px; line-height:1.4; font-family:"IBM Plex Mono", monospace; background:var(--panel); color:var(--fg); }
+  .btns { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+  .btns span { padding:8px 18px; border-radius:4px; font-weight:700; font-size:19px; letter-spacing:.02857em; text-transform:uppercase; }
+  .note { font-size:14px; color:var(--mut); margin-top:28px; max-width:78ch; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="/">Gilbert Anderson</a>
+    <nav class="links" aria-label="Project links">
+      <a href="https://github.com/gilbertanderson/design2code">View the code</a>
+      <a href="https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274">Read the write-up</a>
+      <a href="/#work">All projects</a>
+    </nav>
+  </header>
+  <main>
+    <p class="kicker">design2code · theme-convert</p>
+    <h1>From a Figma theme to code</h1>
+    <p class="lede">design2code is a Claude Code skill that turns a Figma file into a design system. This page runs its theme-convert step in your browser. Paste a theme exported by the MUI Figma plugin, or start from one of the examples, and see it as design tokens, a MUI theme, a Tailwind config, Sass variables and CSS custom properties, with a live preview.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="in-h">
+        <h2 id="in-h">Input: MUI Figma plugin theme (.json)</h2>
+        <div class="bar" role="group" aria-label="Examples">
+          <button class="chip" type="button" data-ex="custom-theme1.json" aria-pressed="true">Custom theme</button>
+          <button class="chip" type="button" data-ex="light-theme.json" aria-pressed="false">Light theme</button>
+        </div>
+        <label class="sr" for="src">Theme JSON</label>
+        <textarea id="src" spellcheck="false" aria-describedby="err"></textarea>
+        <p class="err" id="err" role="alert"></p>
+      </section>
+
+      <section class="card" aria-labelledby="out-h">
+        <h2 id="out-h">Output</h2>
+        <div class="bar" role="tablist" aria-label="Formats" id="tabs"></div>
+        <div class="meta"><span id="fname"></span><button class="copy" id="copy" type="button">Copy</button></div>
+        <pre id="out" tabindex="0" role="tabpanel" aria-labelledby="out-h"></pre>
+        <div class="preview" id="preview" aria-label="Live preview"></div>
+      </section>
+    </div>
+
+    <p class="note">The converters on this page follow the rules in the skill's <a href="https://github.com/gilbertanderson/design2code/blob/main/skill/theme-convert/SKILL.md">theme-convert SKILL.md</a>: palette groups and typography variants follow the MUI Figma plugin's contract, <code>contrastText</code> becomes <code>contrast</code> in the tokens, <code>rem</code> sizes are converted with <code>htmlFontSize</code>, and nothing that isn't in the source is invented (no default spacing scale). In the skill, Claude also extracts these tokens from the Figma file itself, builds React icon components and writes Storybook stories.</p>
+  </main>
+</div>
+<script>
+(function () {
+  const PALETTE_GROUPS = ['primary', 'secondary', 'error', 'warning', 'info', 'success'];
+  const PALETTE_KEYS = [...PALETTE_GROUPS, 'common', 'grey', 'text', 'divider', 'background', 'action'];
+  const VARIANTS = ['h1','h2','h3','h4','h5','h6','subtitle1','subtitle2','body1','body2','button','caption','overline'];
+  const WEIGHT_NAMES = { Thin:100, ExtraLight:200, Light:300, Regular:400, Medium:500, SemiBold:600, Bold:700, ExtraBold:800, Black:900 };
+
+  function toPx(value, htmlFontSize = 16) {
+    if (typeof value === 'number') return `${value}px`;
+    if (typeof value !== 'string') return undefined;
+    if (value.endsWith('px')) return value;
+    if (value.endsWith('rem')) return `${parseFloat(value) * htmlFontSize}px`;
+    return undefined;
+  }
+  function toLetterSpacing(value, fontSizePx) {
+    if (typeof value !== 'string') return undefined;
+    if (value.endsWith('px') || value.endsWith('%')) return value;
+    if (value.endsWith('rem')) return `${parseFloat(value) * 16}px`;
+    if (value.endsWith('em') && fontSizePx) return `${+(parseFloat(value) * parseFloat(fontSizePx)).toFixed(3)}px`;
+    return undefined;
+  }
+  // Plugin export -> token shape (the skill's fromMuiJson).
+  function fromMuiJson(json) {
+    const colors = {};
+    for (const [g, v] of Object.entries(json.palette ?? {})) {
+      if (!PALETTE_KEYS.includes(g)) continue;
+      if (typeof v === 'string') { colors[g] = v; continue; }
+      colors[g] = Object.fromEntries(Object.entries(v).map(([k, c]) => [k === 'contrastText' ? 'contrast' : k, c]));
+    }
+    const typography = { variants: {} };
+    for (const [k, v] of Object.entries(json.typography ?? {})) {
+      if (VARIANTS.includes(k)) typography.variants[k] = v; else typography[k] = v;
+    }
+    if (!Object.keys(typography.variants).length) delete typography.variants;
+    return { colors, typography };
+  }
+  function toMuiPalette(colors) {
+    const palette = {};
+    for (const [group, value] of Object.entries(colors)) {
+      if (!PALETTE_KEYS.includes(group)) continue;
+      if (typeof value === 'string') { palette[group] = value; continue; }
+      const out = {};
+      for (const [field, color] of Object.entries(value)) {
+        if (field === 'states') continue;
+        if (typeof color !== 'string' && typeof color !== 'number') continue;
+        out[field === 'contrast' ? 'contrastText' : field] = color;
+      }
+      palette[group] = out;
+    }
+    return palette;
+  }
+  function toMuiTypography(typography = {}) {
+    const { variants = {}, fontFamily, htmlFontSize = 16 } = typography;
+    const out = {};
+    if (fontFamily) out.fontFamily = fontFamily;
+    for (const k of ['htmlFontSize','fontSize','fontWeightLight','fontWeightRegular','fontWeightMedium','fontWeightBold']) {
+      if (typeof typography[k] === 'number') out[k] = typography[k];
+    }
+    for (const key of VARIANTS) {
+      const v = variants[key];
+      if (!v) continue;
+      const fontSize = toPx(v.fontSize, htmlFontSize);
+      const weight = typeof v.fontWeight === 'string' ? WEIGHT_NAMES[v.fontWeight] ?? Number(v.fontWeight) : v.fontWeight;
+      const entry = {
+        fontFamily: v.fontFamily,
+        fontSize,
+        fontWeight: Number.isFinite(weight) ? weight : undefined,
+        lineHeight: typeof v.lineHeight === 'string' && !isNaN(Number(v.lineHeight)) ? Number(v.lineHeight) : v.lineHeight,
+        letterSpacing: toLetterSpacing(v.letterSpacing, fontSize),
+      };
+      out[key] = Object.fromEntries(Object.entries(entry).filter(([, x]) => x !== undefined));
+    }
+    return out;
+  }
+  const kebab = (s) => String(s).replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+  const flatColors = (colors) => Object.entries(colors).flatMap(([g, v]) => typeof v === 'object' ? Object.entries(v).map(([k, c]) => [`${g}-${kebab(k)}`, c]) : [[g, v]]);
+  const fontStack = (f) => f ? String(f).split(',').map((s) => s.trim().replace(/^["']|["']$/g, '')) : [];
+
+  const FORMATS = {
+    tokens: { file: 'theme.ts', make: (t) => `// theme.ts - design tokens (figma-extract shape)\nexport const colors = ${JSON.stringify(t.colors, null, 2)};\n\nexport const typography = ${JSON.stringify(t.typography, null, 2)};\n` },
+    mui: { file: 'theme.mui.ts', make: (t) => `// theme.mui.ts - generated from theme.ts\nimport { createTheme, ThemeOptions } from '@mui/material/styles';\n\nexport const themeOptions: ThemeOptions = ${JSON.stringify({ palette: toMuiPalette(t.colors), typography: toMuiTypography(t.typography) }, null, 2)};\n\nexport const theme = createTheme(themeOptions);\nexport default theme;\n` },
+    tailwind: { file: 'tailwind.config.js', make: (t) => {
+      const colors = {};
+      for (const [g, v] of Object.entries(t.colors)) {
+        if (typeof v !== 'object') { colors[g] = v; continue; }
+        colors[g] = Object.fromEntries(Object.entries(v).filter(([, c]) => typeof c === 'string').map(([k, c]) => [k === 'main' ? 'DEFAULT' : k, c]));
+      }
+      const ext = { colors };
+      const sans = fontStack(t.typography?.fontFamily);
+      if (sans.length) ext.fontFamily = { sans };
+      return `// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: ${JSON.stringify(ext, null, 2).replace(/\n/g, '\n    ')},\n  },\n  plugins: [],\n};\n`;
+    } },
+    scss: { file: 'theme.scss', make: (t) => {
+      let s = '// theme.scss - Sass variables\n\n// Colors\n';
+      for (const [k, v] of flatColors(t.colors)) s += `$${k}: ${v};\n`;
+      if (t.typography?.fontFamily) s += `\n// Typography\n$font-family: ${t.typography.fontFamily};\n`;
+      for (const [k, v] of Object.entries(toMuiTypography(t.typography))) if (typeof v === 'object' && v.fontSize) s += `$${k}-font-size: ${v.fontSize};\n`;
+      return s;
+    } },
+    css: { file: 'theme.css', make: (t) => {
+      let s = '/* theme.css - CSS custom properties */\n:root {\n  /* Colors */\n';
+      for (const [k, v] of flatColors(t.colors)) s += `  --color-${k}: ${v};\n`;
+      if (t.typography?.fontFamily) s += `\n  /* Typography */\n  --font-family: ${t.typography.fontFamily};\n`;
+      for (const [k, v] of Object.entries(toMuiTypography(t.typography))) if (typeof v === 'object' && v.fontSize) s += `  --font-size-${k}: ${v.fontSize};\n`;
+      return s + '}\n';
+    } },
+    plugin: { file: 'theme.mui-plugin.json', make: (t) => JSON.stringify({ palette: toMuiPalette(t.colors), typography: toMuiTypography(t.typography) }, null, 2) + '\n' },
+  };
+  const LABELS = { tokens: 'Tokens', mui: 'MUI', tailwind: 'Tailwind', scss: 'SCSS', css: 'CSS', plugin: 'Round-trip' };
+
+  const $ = (id) => document.getElementById(id);
+  let current = 'mui', tokens = null;
+  const tabs = $('tabs');
+  Object.keys(FORMATS).forEach((k) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.role = 'tab'; b.textContent = LABELS[k];
+    b.setAttribute('aria-selected', String(k === current));
+    b.addEventListener('click', () => { current = k; tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); render(); });
+    tabs.appendChild(b);
+  });
+
+  function render() {
+    if (!tokens) return;
+    $('fname').textContent = FORMATS[current].file;
+    $('out').textContent = FORMATS[current].make(tokens);
+    preview(tokens);
+  }
+  function preview(t) {
+    const p = toMuiPalette(t.colors), ty = toMuiTypography(t.typography);
+    const el = $('preview');
+    const bg = (p.background && (p.background.default || p.background.paper)) || '#fff';
+    const fg = (p.text && p.text.primary) || '#000';
+    el.style.background = bg; el.style.color = fg; el.style.fontFamily = ty.fontFamily || 'Roboto, sans-serif';
+    const sw = [];
+    for (const g of PALETTE_GROUPS) if (p[g] && p[g].main) sw.push([g, p[g].main, p[g].contrastText || '#fff']);
+    const h = (v, tag, text) => { const s = ty[v] || {}; return `<${tag} style="margin:0 0 6px;font-size:${s.fontSize || 'inherit'};font-weight:${s.fontWeight || 400};line-height:${s.lineHeight || 1.3};letter-spacing:${s.letterSpacing || 'normal'};${s.fontFamily ? 'font-family:' + s.fontFamily : ''}">${text}</${tag}>`; };
+    el.innerHTML =
+      `<div class="swatches">${sw.map(([g, c]) => `<div class="sw"><div class="c" style="background:${c}" aria-hidden="true"></div><div class="n"><b>${g}</b><br>${c}</div></div>`).join('')}</div>` +
+      h('h4', 'p', 'Design tokens, three ways') +
+      h('body1', 'p', 'Every heading, button and swatch here is drawn from the theme on the left.') +
+      `<div class="btns">${sw.slice(0, 4).map(([g, c, ct]) => `<span style="background:${c};color:${ct}">${g}</span>`).join('')}</div>` +
+      h('caption', 'p', 'Caption · ' + (ty.fontFamily || 'default font'));
+  }
+  function parse() {
+    try {
+      const json = JSON.parse($('src').value);
+      if (!json.palette) throw new Error('The theme needs a "palette" object.');
+      tokens = fromMuiJson(json); $('err').textContent = ''; render();
+    } catch (e) { $('err').textContent = e.message; }
+  }
+  let timer; $('src').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(parse, 250); });
+  async function load(file) { $('src').value = await (await fetch(file)).text(); parse(); }
+  document.querySelectorAll('[data-ex]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-ex]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); load(b.dataset.ex);
+  }));
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('out').textContent); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select and copy'; }
+    setTimeout(() => ($('copy').textContent = 'Copy'), 1600);
+  });
+  load('custom-theme1.json');
+})();
+</script>
+</body>
+</html>

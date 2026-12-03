@@ -60,6 +60,23 @@ export type Demo = {
   /** Short note shown next to the label in the menu. */
   hint?: string | null;
 };
+export type Fact = {
+  value: string;
+  label: string;
+};
+export type CaseSection = {
+  heading: string;
+  /** Paragraphs separated by a blank line. */
+  body?: string;
+  bullets?: string[];
+};
+export type CaseStudy = {
+  /** One or two sentences under the title. */
+  lede: string;
+  facts?: Fact[];
+  sections: CaseSection[];
+  stack?: string[];
+};
 export type Project = {
   title: string;
   /** Short category tag, e.g. 'React'. */
@@ -75,6 +92,11 @@ export type Project = {
   article_url?: string | null;
   /** Path under frontend/public, e.g. /projects/dive-log.png. */
   image?: string | null;
+  /** Lowercase, no hyphens; the case study lives at /work/<slug>/. */
+  slug?: string | null;
+  /** One line for the card; the full description moves to the case study. */
+  summary?: string | null;
+  case_study?: CaseStudy | null;
 };
 export type Position = {
   title: string;

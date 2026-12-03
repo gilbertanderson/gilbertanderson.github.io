@@ -1,0 +1,86 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Training Resources API",
+    "version": "1.0.0",
+    "description": "Express, Mongoose and MongoDB Atlas API for training resources (UMGC WDDE 480 Project 4). Every response is a JSON envelope with `success` and either `data` or `error`.",
+    "license": { "name": "MIT", "identifier": "MIT" }
+  },
+  "servers": [{ "url": "http://localhost:8000", "description": "Local (npm run dev)" }],
+  "paths": {
+    "/api/resources": {
+      "get": {
+        "summary": "List every resource",
+        "operationId": "getResources",
+        "responses": {
+          "200": { "description": "All resources", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ListEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "post": {
+        "summary": "Create a resource",
+        "operationId": "createResource",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ResourceInput" } } } },
+        "responses": {
+          "200": { "description": "The new resource, with its _id", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ItemEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/resources/{id}": {
+      "parameters": [{ "name": "id", "in": "path", "required": true, "description": "A 24-character MongoDB ObjectId", "schema": { "type": "string", "pattern": "^[0-9a-fA-F]{24}$" } }],
+      "get": {
+        "summary": "Get one resource",
+        "operationId": "getSingleResource",
+        "responses": {
+          "200": { "description": "The resource", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ItemEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "put": {
+        "summary": "Update a resource",
+        "description": "Runs the model's validators on the update and returns the updated record.",
+        "operationId": "updateResource",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ResourceInput" } } } },
+        "responses": {
+          "200": { "description": "The updated resource", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ItemEnvelope" } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      },
+      "delete": {
+        "summary": "Delete a resource",
+        "operationId": "deleteResource",
+        "responses": {
+          "200": { "description": "Deleted", "content": { "application/json": { "schema": { "type": "object", "properties": { "success": { "const": true }, "data": { "type": "object", "maxProperties": 0 } } } } } },
+          "400": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/NotFound" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResourceInput": {
+        "type": "object",
+        "required": ["name", "provider", "url"],
+        "properties": {
+          "name": { "type": "string", "description": "Unique. Missing: \"Please add a resource name\"" },
+          "provider": { "type": "string", "description": "Unique. Missing: \"Please add a provider\"" },
+          "url": { "type": "string", "description": "Unique. Missing: \"Please add a url\"" }
+        }
+      },
+      "Resource": {
+        "allOf": [{ "$ref": "#/components/schemas/ResourceInput" }, { "type": "object", "properties": { "_id": { "type": "string" }, "__v": { "type": "integer" } } }]
+      },
+      "ListEnvelope": { "type": "object", "properties": { "success": { "const": true }, "data": { "type": "array", "items": { "$ref": "#/components/schemas/Resource" } } } },
+      "ItemEnvelope": { "type": "object", "properties": { "success": { "const": true }, "data": { "$ref": "#/components/schemas/Resource" } } },
+      "ErrorEnvelope": { "type": "object", "properties": { "success": { "const": false }, "error": { "type": "string" } } }
+    },
+    "responses": {
+      "Error": { "description": "Validation error, duplicate key or malformed id", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } } } },
+      "NotFound": { "description": "No resource with that id", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" }, "example": { "success": false, "error": "Resource not found" } } } }
+    }
+  }
+}

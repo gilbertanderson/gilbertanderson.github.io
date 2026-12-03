@@ -48,6 +48,66 @@ demos = [
   { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/foundframe/" },
 ]
 image = "/projects/foundframe.jpg"
+slug = "foundframe"
+summary = "Event photos that find the people in them: private guest galleries, filled by face matching that runs on the guest's own device."
+
+[projects.case_study]
+lede = "A photographer shoots the night, guests opt in with a selfie, and each guest gets a private gallery of only the photos they're in. I built it to find out how much of an event-photo service could run safely on the guest's own device."
+facts = [
+    { value = "32", label = "automated feature, Section 508 and security tests" },
+    { value = "160-bit", label = "secret in every private gallery link" },
+    { value = "On device", label = "selfie checks and face matching, in a Web Worker" },
+]
+stack = [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Web Workers",
+    "TensorFlow.js (Human)",
+    "OffscreenCanvas",
+    "IndexedDB",
+    "Cache Storage",
+    "Playwright",
+    "axe-core",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = """
+After an event, the photographer usually hands over hundreds of frames, and every guest ends up scrolling through all of them to find the few they're actually in. The usual fix is to send everyone's face to a server and let it sort things out, which feels like a lot to ask of someone who just came to a party.
+
+So I set myself two rules: a guest should only ever see their own photos plus the highlights, and their face should be matched without leaving their device."""
+
+[[projects.case_study.sections]]
+heading = "Consent first, then the camera"
+body = """
+Guests join from a QR code at the event. The first screen asks for consent, and only after they agree does the app open their own camera for a selfie, which is checked and matched in the browser.
+
+Each guest's gallery is a private link holding a 160-bit secret. It shows only that guest's photos and the shared highlights, never anyone else's name, and any photo the studio adds is re-encoded so its location data never gets stored."""
+
+[[projects.case_study.sections]]
+heading = "Face matching in a worker"
+body = "Matching runs in a Web Worker so the page stays responsive while it works. I used Human, a TensorFlow.js library, with only its face detector and face description models loaded, running on WebGL with a CPU fallback."
+bullets = [
+    "Every selfie and every real photo becomes a 1,024-number face description.",
+    "Descriptions are compared by cosine similarity with a threshold of 0.5, and each face goes to its closest match.",
+    "A guest's gallery fills in as the photos are checked, so there's no long wait up front.",
+]
+
+[[projects.case_study.sections]]
+heading = "A studio that feels like a contact sheet"
+body = """
+The photographer's side shows the night as a contact sheet. Circling a frame in grease pencil turns it into a highlight for every guest, and opening a frame shows who's in it.
+
+Branding covers the event name, date, color, a light or dark gallery and a mark printed on every delivered photo, with a live preview. Every color passes through one helper that keeps text at WCAG AA contrast whatever color is picked."""
+
+[[projects.case_study.sections]]
+heading = "Built to move onto AWS"
+body = "Images are requested the way the AWS Serverless Image Handler takes them: base64 JSON naming a bucket, a key and Sharp-style edits such as resize, face-aware crop and overlay. In the demo, a second worker draws each request with OffscreenCanvas and caches it under the request path in Cache Storage, the way a CDN would. Pointing the image helper at a real CloudFront distribution is the only change a hosted version needs."
+
+[[projects.case_study.sections]]
+heading = "Testing"
+body = "32 Playwright and axe-core tests run against the production build and cover the features, Section 508 and security. The site's deploy workflow won't publish if any of them fail."
 
 [[projects]]
 title = "Nutrition Scanner"
@@ -60,6 +120,8 @@ demos = [
 ]
 article_url = "https://gilbertanderson.com/nutritionscanner/case-study.html"
 image = "/projects/nutritionscanner.jpg"
+slug = "nutritionscanner"
+summary = "Scan a grocery barcode and see whether it fits your diet, with every flag traced to its source. Works offline, on phones and in VR."
 
 [[projects]]
 title = "BucketSeat"
@@ -70,22 +132,136 @@ demos = [
   { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/bucketseat/" },
 ]
 image = "/projects/sightline-xr.jpg"
+slug = "bucketseat"
+summary = "Step into any seat before you book it: a WebXR seat-booking prototype for PC VR and the browser."
+
+[projects.case_study]
+lede = "BucketSeat lets you pick a seat in a 3D venue, step into it to see your exact view, and watch a live broadcast on the big screen while you decide. It's built for PC VR first, and it also runs in Quest's browser and in any ordinary browser."
+facts = [
+    { value = "2,612", label = "seats in 12 sections of the concert hall" },
+    { value = "3", label = "venues: concert hall, basketball arena and football stadium" },
+    { value = "0–100", label = "sightline score for every seat, with a plain-language reason" },
+]
+stack = [
+    "React Three Fiber",
+    "three.js",
+    "WebXR",
+    "TypeScript",
+    "Vite",
+    "Web Audio",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = "Seat maps tell you where a seat is, but not what you'll actually see from it. I wanted to close that gap by letting people sit in the seat before they pay for it."
+
+[[projects.case_study.sections]]
+heading = "What it does"
+body = "There are three fictional venues: Larkspur Hall for concerts, Caprock Arena for basketball and Pecan Grove Stadium for football. The checkout takes no payment and issues a ticket marked as a demo."
+bullets = [
+    "Step into a seat: on desktop the camera glides to seated eye height, and in VR the view fades and you're sitting there at true scale.",
+    "The sightline score combines distance to the performers, how far off center the seat is, neck tilt, and how much of the stage is blocked by speaker stacks, the balcony rail or the overhang.",
+    "Virtual cameras inside the hall render a live broadcast (Wide, Close-up, Crowd and Your section), so there are no video files or stream rights to worry about.",
+    "Best available finds side-by-side seats for groups of two to six, and you can compare up to three pinned seats by flipping between their views.",
+    "Holds count down from ten minutes before a demo checkout.",
+]
+
+[[projects.case_study.sections]]
+heading = "Built for every kind of visitor"
+body = "The same booking flow works with a mouse, with touch on a phone, where the panel becomes a bottom sheet, and with VR controllers or hands. Hide UI clears every panel so the hall fills the screen. The seats are generated from a seeded script, so every build is identical, and the controller and hand models ship with the app instead of loading from a CDN."
 
 [[projects]]
 title = "REST API Example"
 kind = "Node.js API"
 description = "An Express and MongoDB Atlas API with full create, read, update and delete for a set of training resources, built for an Advanced JavaScript course at UMGC. A Mongoose model validates each record, every endpoint returns a consistent success or error response with 400s for bad input and 404s for unknown ids, and it deploys to Azure App Service with iisnode."
 url = "https://github.com/gilbertanderson/restful-api"
+demos = [
+  { label = "Try the API", hint = "A playground that runs in your browser", url = "https://gilbertanderson.com/restfulapi/" },
+]
 image = "/projects/restful-api.jpg"
+slug = "restfulapi"
+summary = "An Express and MongoDB Atlas API with full CRUD, consistent errors and an Azure deployment. Try every endpoint in the browser."
+
+[projects.case_study]
+lede = "An Express API that reads and writes training resources in MongoDB Atlas, built for UMGC's Advanced JavaScript course. It was the payoff for the course's first three projects, and I took it a few steps past the assignment."
+facts = [
+    { value = "5", label = "endpoints with full create, read, update and delete" },
+    { value = "400 / 404", label = "consistent errors for bad input and unknown ids" },
+    { value = "OpenAPI 3.1", label = "spec describing every endpoint" },
+]
+stack = [
+    "Node.js",
+    "Express",
+    "Mongoose",
+    "MongoDB Atlas",
+    "Azure App Service",
+    "iisnode",
+    "OpenAPI",
+]
+
+[[projects.case_study.sections]]
+heading = "What I built"
+body = "The starter already had the routes and the database connection, so the work lived in two places. A Mongoose model makes name, provider and url required, unique strings, each with its own validation message, and the controller implements list, get one, create, update and delete. Every response is the same envelope, with success set to true and the data, or false and the error."
+
+[[projects.case_study.sections]]
+heading = "Going past the assignment"
+bullets = [
+    "Unknown ids return a 404 instead of an empty 200.",
+    "Updates run the model's validators, so an edit can't sneak past the rules.",
+    "The server listens on the PORT the host assigns, so Azure can run it.",
+    "The require paths match the files' capitalization, because the starter's lowercase paths worked on Windows and Mac but crashed on Linux.",
+]
+
+[[projects.case_study.sections]]
+heading = "Deploying to Azure without the portal"
+body = "The lab's App Service ran Windows with iisnode, and my lab account couldn't change any app settings, so the deployment had to carry everything it needed. A web.config sends every request to the app and hides the config folder so the connection string can never be downloaded, and an iisnode.yml points at the Node version already installed on the server."
+
+[[projects.case_study.sections]]
+heading = "Try it"
+body = "The playground on this site runs the same rules as the controllers in your browser, including duplicate keys, missing fields, malformed ids and unknown records, and an OpenAPI 3.1 spec describes each endpoint."
 
 [[projects]]
 title = "Terminal Guidance"
 kind = "VR game site"
 description = "A VR flight simulation game website with a career path from military aviation to space exploration, inspired by Victor Glover, who piloted NASA's Orion spacecraft on the Artemis II mission around the Moon. It uses a dark aerospace theme with blue and orange accents."
 url = "https://github.com/gilbertanderson/MockGameWebsite-VR-TerminalGuidance"
+demos = [
+  { label = "Open it", hint = "The full site, hosted here", url = "https://gilbertanderson.com/terminalguidance/" },
+  { label = "Figma Sites version", hint = "Published straight from Figma", url = "https://terminalguidance.figma.site" },
+]
 category = "design"
-image = "/projects/terminal-guidance.svg"
+image = "/projects/terminal-guidance.jpg"
 link_label = "View on GitHub"
+slug = "terminalguidance"
+summary = "A website for a VR flight simulator that follows a pilot from carrier launches to lunar orbit, inspired by Artemis II."
+
+[projects.case_study]
+lede = "A marketing site for a VR flight simulator game that follows a pilot's career from carrier launches and Test Pilot School to the Astronaut Corps. It was inspired by Victor Glover, who piloted NASA's Orion spacecraft on Artemis II."
+facts = [
+    { value = "10", label = "pages, from Home and Features to Roadmap and FAQ" },
+    { value = "Figma → React", label = "designed in Figma, built with Figma Make" },
+]
+stack = [
+    "Figma",
+    "Figma Make",
+    "React",
+    "React Router",
+    "MUI",
+    "Tailwind CSS",
+    "Vite",
+]
+
+[[projects.case_study.sections]]
+heading = "The idea"
+body = "The site is built around a career path as the story: naval launches first, then Test Pilot School, then the Astronaut Corps and ISS support. A dark aerospace theme with blue and orange accents carries it from page to page."
+
+[[projects.case_study.sections]]
+heading = "Design"
+body = "I designed the pages in Figma: Home, Features, Gallery, Roadmap, Requirements, Demo, Community, Pricing, FAQ and Contact. The site map, the wireframes and a link to the design file are all in the repository."
+
+[[projects.case_study.sections]]
+heading = "From design to a hosted site"
+body = "The pages were exported from Figma Make as a React app. To host it on this site, I made the router take its base path from the build and had the build write a copy of the page into each route's folder, so every page loads directly on GitHub Pages."
 
 [[projects]]
 title = "The Club"
@@ -97,6 +273,44 @@ demos = [
   { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
 ]
 image = "/projects/theclub.jpg"
+slug = "theclub"
+summary = "Eventbrite meets Instagram, with memberships: clubs, tiered member cards, ticketed events and a social feed, fully themeable."
+
+[projects.case_study]
+lede = "The Club puts a club's memberships, events and social life in one app. I rebuilt it from Share Crops to see how far the same architecture could stretch, and it runs entirely in the browser with simulated members."
+facts = [
+    { value = "31", label = "automated feature, Section 508 and security tests" },
+    { value = "6", label = "themes, plus any accent color and per-club colors" },
+    { value = "10 min", label = "checkout hold on tickets, with an automatic waitlist" },
+]
+stack = [
+    "React",
+    "TypeScript",
+    "React Query",
+    "Vite",
+    "Playwright",
+    "axe-core",
+]
+
+[[projects.case_study.sections]]
+heading = "The idea"
+body = "My hunch was that most clubs juggle a ticketing site, a social account and a spreadsheet of members, so I wanted to see what it looks like when those are one product, so a membership changes what you pay for a ticket and the photos from last night land in the same place you bought it."
+
+[[projects.case_study.sections]]
+heading = "What's in it"
+bullets = [
+    "Clubs and memberships: wax-seal emblems in each club's colors, tiers with dues, perks and guest passes, open or by-application joining, and numbered member cards in a wallet.",
+    "Events and tickets: ticket types with member pricing, members-only events, capacity with an automatic waitlist, a ten-minute checkout hold borrowed from BucketSeat, and scannable QR door codes.",
+    "Social: a photo feed with likes, comments and follows, club posts and notices, direct messages and club chats, with simulated members who answer within seconds.",
+]
+
+[[projects.case_study.sections]]
+heading = "A theme engine with a contrast guard"
+body = "There are six themes (Black Tie, Invitation, Night Game, Riviera, Billiard Room and High Contrast), any accent color, three headline faces, corner styles and text sizes, and club pages take on each club's colors. Every color passes through one module that keeps text at WCAG AA, so no combination a visitor or a club picks can make the text unreadable."
+
+[[projects.case_study.sections]]
+heading = "Same code, no server"
+body = "Like Share Crops, every screen talks to one API module. Here it's backed by a database in the browser that enforces the same rules a server would, which is why the demo can run on GitHub Pages. 31 Playwright and axe-core tests run against the production build, and the site won't deploy if they fail."
 
 [[projects]]
 title = "Share Crops"
@@ -109,6 +323,8 @@ demos = [
 ]
 article_url = "https://gilbertanderson.com/sharecrops/case-study.html"
 image = "/projects/sharecrops.jpg"
+slug = "sharecrops"
+summary = "A neighborhood produce swap: list what you grow, propose trades, message and rate. Full stack on Hono and Supabase, demo in the browser."
 
 [[projects]]
 title = "Disaster Drive"
@@ -118,16 +334,91 @@ url = "https://github.com/gilbertanderson/Disaster-Drive-Game"
 demos = [
   { label = "Play it", hint = "In your browser on Unity Play", url = "https://play.unity.com/en/games/27810141-6ec4-4380-9ae4-667e9f9207da/disaster-drive" },
 ]
-image = "/projects/disaster-drive.svg"
+image = "/projects/disaster-drive.jpg"
+slug = "disasterdrive"
+summary = "An endless Unity 6 driving game: dodge rocks in waves, solo or with a second player, on a keyboard or a touch screen."
+
+[projects.case_study]
+lede = "An arcade driving game: steer down an endless road, dodge rocks and survive the clock. I built it in Unity 6 with C#, and it plays in the browser on Unity Play."
+facts = [
+    { value = "156", label = "automated tests in the Unity Test Framework" },
+    { value = "1–2", label = "players on the same road, each with their own clock" },
+    { value = "3", label = "vehicles to pick from: a jeep, an off-road truck and a tank" },
+]
+stack = [
+    "Unity 6",
+    "C#",
+    "Unity Input System",
+    "URP",
+    "Unity Test Framework",
+    "GitHub Actions",
+    "Unity Build Automation",
+    "MCP",
+]
+
+[[projects.case_study.sections]]
+heading = "The game"
+body = "You pick a vehicle, then drive a road that never ends while rocks come at you in waves. The timer counts down, your best times go on a leaderboard, and a second player can join on the same road with their own clock. It plays with WASD or the arrow keys, and on a touch screen with an on-screen stick."
+
+[[projects.case_study.sections]]
+heading = "An endless road that stays light"
+body = "The road and the stone walls beside it are an endless belt: each lane holds a pair of long tiles, and when one leaves the screen it jumps straight behind its partner, the same trick classic endless runners use. Reusing a handful of objects instead of creating new ones keeps the work per frame small and steady."
+
+[[projects.case_study.sections]]
+heading = "Testing and shipping"
+body = "GitHub Actions runs the test suite and builds CI artifacts on every push, and Unity Build Automation publishes the WebGL build to Unity Play. I also used an MCP-based AI pipeline in the Unity editor to help write unit tests and editor scripts, which kept the test suite growing alongside the game."
 
 [[projects]]
 title = "design2code"
 kind = "Claude Code skill"
 description = "Turns Figma design tokens into MUI, Tailwind, SCSS or CSS, with icons, Storybook stories and a MUI Figma plugin round-trip."
 url = "https://github.com/gilbertanderson/design2code"
+demos = [
+  { label = "Try the converter", hint = "Paste a Figma theme, get MUI, Tailwind and CSS", url = "https://gilbertanderson.com/design2code/" },
+]
 category = "design"
 image = "/projects/design2code.svg"
 article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274"
+slug = "design2code"
+summary = "A Claude Code skill that turns a Figma file into a design system: tokens, MUI, Tailwind, SCSS, CSS, icons and Storybook."
+
+[projects.case_study]
+lede = "design2code is a set of Claude Code skills that take a Figma file to working code: design tokens, a theme in the format your project uses, React icon components and Storybook stories."
+facts = [
+    { value = "4", label = "skills: extract, icons, convert and stories" },
+    { value = "6", label = "output formats, from MUI to CSS custom properties" },
+    { value = "Round-trip", label = "with the MUI Figma plugin, checked byte for byte" },
+]
+stack = [
+    "Claude Code",
+    "Figma",
+    "MUI",
+    "Tailwind CSS",
+    "Sass",
+    "Storybook",
+    "TypeScript",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = "Design tokens usually get copied out of Figma by hand, one hex value at a time, and they drift the moment the design changes. I wanted Claude Code to do that step reliably and in whatever format a project already uses."
+
+[[projects.case_study.sections]]
+heading = "How it works"
+bullets = [
+    "figma-extract reads the Figma file and writes the tokens as a typed theme file.",
+    "theme-convert turns those tokens into a MUI theme, a MUI Figma plugin theme, a Tailwind config, Sass variables, CSS custom properties or a styled-components theme, picking formats from the project's dependencies.",
+    "figma-icons turns icons into React components.",
+    "theme-stories writes Storybook stories so the system can be browsed.",
+]
+
+[[projects.case_study.sections]]
+heading = "Rules that keep it honest"
+body = "The MUI converter follows the MUI Figma plugin's contract exactly: it emits only the values that are in the design, never invents defaults such as a spacing scale, converts rem sizes with the theme's base font size, and reports anything it can't convert instead of guessing. A round-trip check runs after every conversion, and the outputs for the plugin's own sample themes all pass createTheme() and a TypeScript check."
+
+[[projects.case_study.sections]]
+heading = "Try it"
+body = "The converter on this site runs the theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS."
 
 [[projects]]
 title = "FirstPass: Agentic AI Workflow Dashboard"
@@ -138,6 +429,51 @@ demos = [
   { label = "Watch a run", hint = "Replays in your browser", url = "https://gilbertanderson.com/firstpass/" },
 ]
 image = "/projects/firstpass.jpg"
+slug = "firstpass"
+summary = "Agents prepare the pull request (summary, tests and security scan) and a person approves it. LangGraph on Claude."
+
+[projects.case_study]
+lede = "FirstPass prepares a pull request before a person reviews it. A planner agent reads the diff and hands work to agents that write the description, generate and run tests, and scan for security issues, and then everything waits for a human to approve."
+facts = [
+    { value = "3", label = "tries for the test agent to fix its own failing tests" },
+    { value = "12", label = "deterministic security rules before the model weighs in" },
+    { value = "2", label = "Claude providers, the Claude API and AWS Bedrock, with failover" },
+]
+stack = [
+    "Python",
+    "LangGraph",
+    "Claude API",
+    "AWS Bedrock",
+    "FastAPI",
+    "WebSockets",
+    "React",
+    "TypeScript",
+    "pytest",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = "A lot of PR preparation is the same every time: writing the description, adding tests for what changed, and checking for the obvious security mistakes. Reviewers end up spending their attention on things a tool could have caught first. I wanted agents to take that first pass while a person stays firmly in charge of what actually ships."
+
+[[projects.case_study.sections]]
+heading = "How the agents work"
+body = "The workflow is a LangGraph graph. The planner reads the diff, the commit messages and the changed symbols, decides which agents the change needs, and fans out to them in parallel."
+bullets = [
+    "The PR summary agent writes the title, description, risk level, testing notes and a reviewer checklist.",
+    "The test agent finds the Python functions the diff touched, writes tests and runs them with pytest against a clean checkout. When a test fails, it reads the output and rewrites it, up to three times, and if the failure points at a bug in the code rather than the test, it keeps the test as an expected failure and reports the suspected bug.",
+    "The security agent runs twelve deterministic rules over the added lines (secrets, shell and SQL injection, unsafe deserialization, disabled TLS checks and more), then the model confirms or dismisses each hit in context and looks for issues the rules can't catch.",
+]
+
+[[projects.case_study.sections]]
+heading = "A human in the loop, for real"
+body = "The review step waits for every branch, including the test retry loop, and then pauses the graph. The reviewer can edit the title, dismiss false positives, keep or drop the generated tests and add a note, and nothing is written until they approve. Any open critical or high finding raises the PR's risk to high. A live WebSocket dashboard shows each agent's reasoning as it happens, so the reviewer can see why it did what it did."
+
+[[projects.case_study.sections]]
+heading = "A demo that never runs untrusted code"
+body = """
+The real server runs tests that a model wrote, so it shouldn't be exposed to the internet. Instead, I record real runs, saving every message the server sends with its timing, and the dashboard on this site replays them through the same components the live version uses. When you approve, a TypeScript port of the output step builds the PR description, tests and security report in your browser, and its tests compare it byte for byte with what the Python version writes, so the two can't drift apart.
+
+The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 instead of the documented 10, plus a hardcoded API key, a shell=True call, string-built SQL and disabled TLS verification. You can watch the test agent fail, retry and flag the bug, and the security agent report all four issues."""
 
 [[projects]]
 title = "Stormers: The Two Ships"
@@ -151,6 +487,36 @@ demos = [
 image = "/projects/stormers-mvp.jpg"
 
 # Headline figures shown above the career timeline. Keep them to numbers already on the resume.
+slug = "stormers"
+summary = "A playable slice of a tactical boarding game: plan your raiders' routes, press Space and watch the plan work or fall apart."
+
+[projects.case_study]
+lede = "Stormers is a top-down tactical game I'm developing in Unity. This is a playable slice of one mission, The Two Ships, rebuilt for the browser so anyone can play it without a download."
+facts = [
+    { value = "2", label = "browser builds: three.js and a lighter Canvas 2D" },
+    { value = "44 × 22", label = "deck plan ported cell for cell from the Unity prototype" },
+]
+stack = [
+    "JavaScript",
+    "three.js",
+    "Canvas 2D",
+    "Unity (prototype)",
+]
+
+[[projects.case_study.sections]]
+heading = "How it plays"
+body = """
+You're the Pirates, boarding the Vikings across three planks, and you win by carrying their chest back to your own or by leaving none of them standing. The game runs in two phases. While you plan, nothing moves: you pick a raider and click the deck to lay a route, and paths are routed around bulkheads. Press Space and the raiders walk their plans, and you can pause back into planning at any time.
+
+Combat is automatic and happens on both sides at once, so walking a crew down the open deck puts everyone in view of everyone. Stars reward keeping your crew alive, not speed."""
+
+[[projects.case_study.sections]]
+heading = "Same mission, not a port"
+body = "The browser builds aren't a port of the engine. They use the same map, the same spawns and the same class numbers as the Unity prototype, reimplemented in plain JavaScript, so the mission plays the same way. A headless simulation script checks the rules outside the browser."
+
+[[projects.case_study.sections]]
+heading = "Playable by everyone"
+body = "Every action has an on-screen button as well as a key, so the slice plays with a mouse, a keyboard or touch alone. Tab moves between the controls like any page, and game messages, such as who is down or who has the chest, are read out by screen readers."
 [[stats]]
 value = "10+"
 label = "years building software for DoD and the Intelligence Community"
@@ -748,6 +1114,18 @@ items = ["Scrum Alliance: Certified ScrumMaster (CSM), Certified Scrum Developer
 [[credentials]]
 group = "Honors"
 items = ["Entertainment Software Association Foundation: Video Game Design and Development Scholarship (2009)"]
+
+[[writing]]
+title = "Event photos that find the people in them"
+summary = "How FoundFrame matches guests to their photos with face matching that runs on their own device, and why their faces never need to leave it."
+url = "https://gilbertanderson.com/work/foundframe/"
+source = "Case study"
+
+[[writing]]
+title = "Letting agents take the first pass at a pull request"
+summary = "How FirstPass uses LangGraph and Claude to prepare a PR's summary, tests and security scan, and keeps a person in charge of what ships."
+url = "https://gilbertanderson.com/work/firstpass/"
+source = "Case study"
 
 [[writing]]
 title = "I Taught Claude Code to Turn a Figma File Into a Design System"

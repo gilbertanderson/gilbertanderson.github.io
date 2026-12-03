@@ -6,6 +6,7 @@ runtime the frontend is built from these exports:
   frontend/openapi.json       -> TypeScript types (npm run gen:client)
   frontend/src/content.json   -> validated site content, bundled into the page
   frontend/public/sitemap.xml and robots.txt
+  frontend/public/work/<slug>/index.html   -> one static case-study page per project
 
 Run from backend/:  python -m scripts.export
 """
@@ -13,8 +14,11 @@ Run from backend/:  python -m scripts.export
 import json
 from pathlib import Path
 
+import shutil
+
 from app.content import load_content
 from app.main import app
+from scripts.pages import case_study_pages, sitemap_xml
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
@@ -31,13 +35,11 @@ def main() -> None:
 
     write(FRONTEND / "openapi.json", json.dumps(app.openapi(), indent=2) + "\n")
     write(FRONTEND / "src" / "content.json", content.model_dump_json(indent=2) + "\n")
-    write(
-        FRONTEND / "public" / "sitemap.xml",
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        f"  <url><loc>{base}/</loc></url>\n"
-        "</urlset>\n",
-    )
+    write(FRONTEND / "public" / "sitemap.xml", sitemap_xml(content))
+    work = FRONTEND / "public" / "work"
+    shutil.rmtree(work, ignore_errors=True)  # drop pages for projects that no longer have a case study
+    for slug, html in case_study_pages(content).items():
+        write(work / slug / "index.html", html)
     write(FRONTEND / "public" / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
 

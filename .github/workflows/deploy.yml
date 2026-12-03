@@ -90,6 +90,16 @@ jobs:
           npm test
           node scripts/copy-xr-profiles.mjs
           npx vite build --base /bucketseat/ --outDir ../frontend/dist/bucketseat --emptyOutDir
+      - name: Get the Terminal Guidance source
+        uses: actions/checkout@v4
+        with:
+          repository: gilbertanderson/MockGameWebsite-VR-TerminalGuidance
+          path: terminalguidance-src
+      - name: Build Terminal Guidance into the site at /terminalguidance/
+        working-directory: terminalguidance-src
+        run: |
+          npm ci --no-audit --no-fund
+          npx vite build --base /terminalguidance/ --outDir ../frontend/dist/terminalguidance --emptyOutDir
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist
