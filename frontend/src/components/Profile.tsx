@@ -51,6 +51,18 @@ function Headline({ text, highlights }: { text: string; highlights: string[] }) 
   );
 }
 
+/** On a phone, a label like "active clearance with CI polygraph" breaks before "with" instead of wherever it runs out of room. */
+function BreakBeforeWith({ text }: { text: string }) {
+  const i = text.indexOf(' with ');
+  if (i < 0) return <Box component="span">{text}</Box>;
+  return (
+    <Box component="span">
+      {text.slice(0, i)}
+      <Box component="span" sx={{ display: { xs: 'block', sm: 'inline' } }}>{' '}{text.slice(i + 1)}</Box>
+    </Box>
+  );
+}
+
 /** A slowly turning ring of text with an arrow in the middle, inviting the visitor to scroll. */
 function ScrollCue() {
   const label = 'Scroll to read the story · Scroll to read the story · ';
@@ -106,7 +118,7 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
             {credentials.map((c) => (
               <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: 99, fontSize: 13, color: 'text.secondary' }}>
                 <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
-                {c.label}
+                <BreakBeforeWith text={c.label} />
               </Box>
             ))}
           </Box>
