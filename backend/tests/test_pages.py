@@ -1,0 +1,98 @@
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from app.content import load_content
+from app.schemas import Project
+from scripts.pages import case_study_pages, sitemap_urls, sitemap_xml
+
+DOCX = Path(__file__).resolve().parents[2] / "frontend" / "public" / "Gilbert_Anderson_Resume.docx"
+
+
+class _Collect(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags, self.ld, self._in_ld, self.text = [], [], False, []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        self._in_ld = tag == "script" and a.get("type") == "application/ld+json"
+
+    def handle_endtag(self, tag):
+        self._in_ld = False
+
+    def handle_data(self, data):
+        (self.ld if self._in_ld else self.text).append(data)
+
+
+@pytest.fixture(scope="module")
+def content():
+    return load_content()
+
+
+def test_every_case_study_gets_a_page(content):
+    pages = case_study_pages(content)
+    expected = {p.slug for p in content.projects if p.case_study}
+    assert set(pages) == expected and expected
+
+
+def test_case_study_pages_carry_seo_and_structured_data(content):
+    for slug, html in case_study_pages(content).items():
+        page = _Collect()
+        page.feed(html)
+        project = next(p for p in content.projects if p.slug == slug)
+        h1 = [t for t, _ in page.tags if t == "h1"]
+        assert len(h1) == 1, slug
+        metas = {a.get("name") or a.get("property"): a.get("content") for t, a in page.tags if t == "meta"}
+        assert metas["description"] and metas["og:title"].startswith(project.title)
+        canonical = [a["href"] for t, a in page.tags if t == "link" and a.get("rel") == "canonical"]
+        assert canonical == [f"https://gilbertanderson.com/work/{slug}/"]
+        graph = json.loads("".join(page.ld))["@graph"]
+        assert graph[0]["name"] == project.title and graph[0]["author"]["name"] == content.site.name
+        assert graph[1]["@type"] == "BreadcrumbList"
+
+
+def test_case_study_text_is_escaped(content):
+    project = next(p for p in content.projects if p.case_study).model_copy(deep=True)
+    project.case_study.lede = '<script>alert("x")</script>'
+    content = content.model_copy(update={"projects": [project]})
+    html = next(iter(case_study_pages(content).values()))
+    assert '<script>alert("x")</script>' not in html and "&lt;script&gt;" in html
+
+
+def test_sitemap_lists_home_case_studies_and_hosted_demos(content):
+    urls = sitemap_urls(content)
+    assert urls[0] == "https://gilbertanderson.com/"
+    assert len(urls) == len(set(urls))
+    for p in content.projects:
+        if p.case_study:
+            assert f"https://gilbertanderson.com/work/{p.slug}/" in urls
+        for d in p.demos:
+            if str(d.url).startswith("https://gilbertanderson.com/"):
+                assert str(d.url) in urls
+    assert not any("github.com" in u or "unity.com" in u for u in urls)
+    assert sitemap_xml(content).count("<loc>") == len(urls)
+
+
+def test_case_study_needs_a_slug():
+    with pytest.raises(ValidationError, match="needs a slug"):
+        Project(title="X", kind="Y", description="Z", case_study={"lede": "L", "sections": [{"heading": "H", "body": "B"}]})
+
+
+def test_slug_has_no_hyphens():
+    with pytest.raises(ValidationError):
+        Project(title="X", kind="Y", description="Z", slug="found-frame")
+
+
+def test_resume_has_no_embedded_fonts():
+    # Embedded copies of standard Office fonts made the file 3.7 MB; Word already has them.
+    import zipfile
+
+    with zipfile.ZipFile(DOCX) as z:
+        assert not [n for n in z.namelist() if re.match(r"word/fonts/", n)]
+    assert DOCX.stat().st_size < 500_000

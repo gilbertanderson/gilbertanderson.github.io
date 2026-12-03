@@ -19,11 +19,28 @@ export function thumbHref(project: Project): string | undefined {
   return project.demos?.[0]?.url ?? project.url ?? undefined;
 }
 
+const OWN_SITE = 'https://gilbertanderson.com/';
+
+/** The project's own case study: its /work/ page, or an older case study hosted with the app itself. */
+export function caseStudyHref(project: Project): string | undefined {
+  if (project.case_study && project.slug) return `/work/${project.slug}/`;
+  if (project.article_url?.startsWith(OWN_SITE) && /case-study/.test(project.article_url)) return project.article_url;
+  return undefined;
+}
+
+/** A JPEG's WebP twin (made alongside it in public/projects), optionally a smaller size. */
+const webp = (src: string, size = '') => src.replace(/\.jpe?g$/, `${size}.webp`);
+
 function Thumb({ project }: { project: Project }) {
   const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: '6px', overflow: 'hidden' } as const;
   const picture = project.image ? (
     <Box sx={frame}>
-      <Box component="img" src={project.image} alt="" loading="lazy" sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+      <picture>
+        {/\.jpe?g$/.test(project.image) ? (
+          <source type="image/webp" srcSet={`${webp(project.image, '-800')} 800w, ${webp(project.image)} 1600w`} sizes="(min-width: 900px) 560px, 100vw" />
+        ) : null}
+        <Box component="img" src={project.image} alt="" loading="lazy" decoding="async" width={1600} height={1000} sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+      </picture>
     </Box>
   ) : (
     <Box sx={{ ...frame, display: 'grid', placeItems: 'center', p: 2, fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText' }}>
@@ -90,14 +107,15 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
               </Stack>
               <Typography variant="h4" component="h4">{p.title}</Typography>
               <Typography color="text.secondary" sx={{ textWrap: 'pretty', ...(list ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } : {}) }}>
-                {p.description}
+                {p.summary ?? p.description}
               </Typography>
               <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px' }}>
                 {p.url ? <TextLink href={p.url} external>{p.link_label ?? 'View on GitHub'}</TextLink> : null}
                 {p.demos?.length ? (
                   <ChoiceMenu label="Try it" choices={p.demos.map((d) => ({ label: d.label, hint: d.hint ?? undefined, href: d.url, external: true }))} />
                 ) : null}
-                {p.article_url ? <TextLink href={p.article_url} external>Read the write-up</TextLink> : null}
+                {caseStudyHref(p) ? <TextLink href={caseStudyHref(p)!}>Read the case study</TextLink> : null}
+                {p.article_url && p.article_url !== caseStudyHref(p) ? <TextLink href={p.article_url} external>Read the write-up</TextLink> : null}
               </Stack>
             </Stack>
           </Reveal>

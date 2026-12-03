@@ -90,6 +90,22 @@ jobs:
           npm test
           node scripts/copy-xr-profiles.mjs
           npx vite build --base /bucketseat/ --outDir ../frontend/dist/bucketseat --emptyOutDir
+      - name: Get the Terminal Guidance source
+        uses: actions/checkout@v4
+        with:
+          repository: gilbertanderson/MockGameWebsite-VR-TerminalGuidance
+          path: terminalguidance-src
+      - name: Build Terminal Guidance into the site at /terminalguidance/
+        working-directory: terminalguidance-src
+        run: |
+          # The router only works under /terminalguidance/ once that repo has the sub-path support
+          # (its route-copies build step). Until then, skip it rather than publish a broken copy.
+          if ! grep -q routeCopies vite.config.ts || [ ! -f package-lock.json ]; then
+            echo "::warning::Terminal Guidance's main branch can't be built under /terminalguidance/ yet; skipping it."
+            exit 0
+          fi
+          npm ci --no-audit --no-fund
+          npx vite build --base /terminalguidance/ --outDir ../frontend/dist/terminalguidance --emptyOutDir
       - uses: actions/upload-pages-artifact@v3
         with:
           path: frontend/dist

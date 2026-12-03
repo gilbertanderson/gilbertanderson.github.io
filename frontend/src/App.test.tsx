@@ -4,6 +4,7 @@ import { http, HttpResponse } from 'msw';
 import { Provider } from 'react-redux';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
+import { caseStudyHref } from './components/Projects';
 import { content } from './content';
 import { makeStore } from './store/store';
 import { API, received, server } from './test/server';
@@ -63,9 +64,11 @@ describe('App', () => {
   it('lists writing with a link to each article', () => {
     renderApp();
     const writing = screen.getByRole('region', { name: 'Writing' });
+    const hrefs = within(writing).getAllByRole('link').map((l) => l.getAttribute('href'));
     for (const a of content.writing ?? []) {
       expect(within(writing).getByRole('heading', { level: 3, name: a.title })).toBeInTheDocument();
-      expect(within(writing).getByRole('link', { name: /read on/i })).toHaveAttribute('href', a.url);
+      // Case studies on this site link by path; articles elsewhere keep their full URL.
+      expect(hrefs).toContain(a.url.replace(/^https:\/\/gilbertanderson\.com/, ''));
     }
   });
 
@@ -116,7 +119,9 @@ describe('App', () => {
     const withDemos = content.projects.find((p) => (p.demos ?? []).length > 1);
     if (!withDemos) return;
     const work = screen.getByRole('region', { name: 'Projects' });
-    await user.click(within(work).getByRole('button', { name: /try it/i }));
+    // Several projects can have more than one build, so open the menu on this project's own card.
+    const card = within(work).getByRole('heading', { level: 4, name: withDemos.title }).closest('li') as HTMLElement;
+    await user.click(within(card).getByRole('button', { name: /try it/i }));
     const menu = await screen.findByRole('menu');
     expect(within(menu).getAllByRole('menuitem').map((m) => m.getAttribute('href'))).toEqual((withDemos.demos ?? []).map((d) => d.url));
   });
@@ -125,7 +130,15 @@ describe('App', () => {
     renderApp();
     const work = screen.getByRole('region', { name: 'Projects' });
     const hrefs = within(work).getAllByRole('link').map((a) => a.getAttribute('href'));
-    const expected = content.projects.flatMap((p) => [...(p.url ? [p.url] : []), ...((p.demos ?? []).length === 1 ? [p.demos![0].url] : []), ...(p.article_url ? [p.article_url] : [])]);
+    const expected = content.projects.flatMap((p) => {
+      const study = caseStudyHref(p);
+      return [
+        ...(p.url ? [p.url] : []),
+        ...((p.demos ?? []).length === 1 ? [p.demos![0].url] : []),
+        ...(study ? [study] : []),
+        ...(p.article_url && p.article_url !== study ? [p.article_url] : []),
+      ];
+    });
     expect([...hrefs].sort()).toEqual(expected.sort());
   });
 

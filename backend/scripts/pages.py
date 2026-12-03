@@ -1,0 +1,216 @@
+"""Static case-study pages and the sitemap, rendered from the validated content.
+
+Each project with a case study gets frontend/public/work/<slug>/index.html: plain HTML with its own
+title, description, Open Graph tags and JSON-LD, so search engines and link previews read it without
+running any JavaScript. The pages share the portfolio's fonts and colors and follow its light or dark
+choice.
+"""
+
+import json
+import re
+from html import escape
+
+from app.schemas import Project, SiteContent
+
+E = lambda s: escape(str(s), quote=True)
+
+STYLE = """
+:root{--bg:#FAFAF7;--panel:#fff;--fg:#111214;--mut:#5A5B55;--line:#DBDAD3;--acc:#0B63CE;--chip:#EFEEE9;color-scheme:light}
+html[data-mui-color-scheme=dark]{--bg:#101113;--panel:#1A1B1E;--fg:#ECECEA;--mut:#A9A9A3;--line:#2B2D31;--acc:#6CB2FF;--chip:#1F2024;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:8px;top:-48px;background:var(--panel);padding:8px;border-radius:4px}.skip:focus{top:8px}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+header .home{font:700 18px "Space Grotesk",sans-serif;color:var(--fg);text-decoration:none}
+header nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+.kicker{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:28px 0 10px;display:flex;align-items:center;gap:8px}
+.kicker:before{content:"";width:24px;height:1.5px;background:var(--acc)}
+h1{font:600 clamp(40px,7vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance}
+.lede{font:500 clamp(20px,2.4vw,24px)/1.45 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--fg);margin:0 0 26px;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--fg);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none}
+.ctas a:not(.btn){font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+figure{margin:0 0 34px}
+figure img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;background:var(--chip)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;list-style:none;margin:0 0 18px;padding:0}
+.facts li{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:10px;padding:16px 18px}
+.facts strong{display:block;font:600 34px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin-bottom:4px}
+.facts span{font-size:15px;color:var(--mut);line-height:1.45;display:block}
+h2{font:600 28px/1.15 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:46px 0 12px}
+p{margin:0 0 16px}
+ul.points{padding-left:22px;margin:0 0 16px}ul.points li{margin-bottom:8px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.stack li{font:500 14px "IBM Plex Mono",monospace;background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.next{margin:56px 0 0;padding:26px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.next a{text-decoration:none;color:var(--fg)}
+.next small{display:block;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+.next b{font:600 24px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.next a:hover b{color:var(--acc)}
+footer{padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:no-preference){main>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
+"""
+
+THEME_SCRIPT = """(function(){try{var s=localStorage.getItem('ga-color-mode');var l=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.setAttribute('data-mui-color-scheme',s==='dark'||(s!=='light'&&!l)?'dark':'light')}catch(e){}})();"""
+
+
+def _paragraphs(body: str) -> str:
+    return "".join(f"<p>{E(p.strip())}</p>" for p in body.split("\n\n") if p.strip())
+
+
+def _abs(base: str, path: str | None) -> str | None:
+    if not path:
+        return None
+    return path if path.startswith("http") else base + path
+
+
+def render_case_study(content: SiteContent, project: Project, next_project: Project | None) -> str:
+    site, cs = content.site, project.case_study
+    assert cs and project.slug
+    base = str(site.url).rstrip("/")
+    url = f"{base}/work/{project.slug}/"
+    description = project.summary or cs.lede
+    image = _abs(base, project.image)
+    title = f"{project.title}: case study | {site.name}"
+
+    ctas = []
+    for i, d in enumerate(project.demos):
+        cls = ' class="btn"' if i == 0 else ""
+        ctas.append(f'<a{cls} href="{E(d.url)}">{E(d.label)}</a>')
+    if project.url:
+        ctas.append(f'<a href="{E(project.url)}">{E(project.link_label)} ↗</a>')
+    if project.article_url:
+        ctas.append(f'<a href="{E(project.article_url)}">Read the write-up ↗</a>')
+
+    sections = "".join(
+        f"<section><h2>{E(s.heading)}</h2>{_paragraphs(s.body)}"
+        + (f'<ul class="points">{"".join(f"<li>{E(b)}</li>" for b in s.bullets)}</ul>' if s.bullets else "")
+        + "</section>"
+        for s in cs.sections
+    )
+    facts = (
+        '<ul class="facts" aria-label="Key facts">' + "".join(f"<li><strong>{E(f.value)}</strong><span>{E(f.label)}</span></li>" for f in cs.facts) + "</ul>"
+        if cs.facts
+        else ""
+    )
+    stack = (
+        '<section><h2>Built with</h2><ul class="stack">' + "".join(f"<li>{E(t)}</li>" for t in cs.stack) + "</ul></section>"
+        if cs.stack
+        else ""
+    )
+    nxt = (
+        f'<nav class="next" aria-label="More work"><a href="/#work"><small>Back to</small><b>All projects</b></a>'
+        f'<a href="/work/{E(next_project.slug)}/" style="text-align:right"><small>Next case study</small><b>{E(next_project.title)} →</b></a></nav>'
+        if next_project
+        else '<nav class="next" aria-label="More work"><a href="/#work"><small>Back to</small><b>All projects</b></a></nav>'
+    )
+
+    person = {"@type": "Person", "name": site.name, "url": base + "/"}
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CreativeWork",
+                "name": project.title,
+                "headline": f"{project.title}: case study",
+                "description": description,
+                "url": url,
+                "author": person,
+                "genre": project.kind,
+                "keywords": ", ".join(cs.stack),
+                **({"image": image} if image else {}),
+                **({"codeRepository": str(project.url)} if project.url and "github.com" in str(project.url) else {}),
+                **({"workExample": [{"@type": "WebApplication", "name": project.title, "url": str(d.url)} for d in project.demos]} if project.demos else {}),
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": site.name, "item": base + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "Projects", "item": base + "/#work"},
+                    {"@type": "ListItem", "position": 3, "name": project.title, "item": url},
+                ],
+            },
+        ],
+    }
+    og_image = f'<meta property="og:image" content="{E(image)}" /><meta name="twitter:image" content="{E(image)}" />' if image else ""
+    hero = ""
+    if project.image:
+        img = f'<img src="{E(project.image)}" alt="" width="1600" height="1000" />'
+        if re.search(r"\.jpe?g$", project.image):  # public/projects keeps a WebP twin of every JPEG
+            webp = re.sub(r"\.jpe?g$", "", project.image)
+            img = f'<picture><source type="image/webp" srcset="{E(webp)}-800.webp 800w, {E(webp)}.webp 1600w" sizes="(min-width: 860px) 780px, 100vw" />{img}</picture>'
+        hero = f"<figure>{img}</figure>"
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{E(title)}</title>
+<meta name="description" content="{E(description)}" />
+<link rel="canonical" href="{E(url)}" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="{E(site.name)}" />
+<meta property="og:title" content="{E(project.title)}: case study" />
+<meta property="og:description" content="{E(description)}" />
+<meta property="og:url" content="{E(url)}" />
+<meta name="twitter:card" content="summary_large_image" />
+{og_image}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>{THEME_SCRIPT}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<style>{STYLE}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="home" href="/">{E(site.name)}</a>
+  <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#experience">Story</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <p class="kicker">Case study · {E(project.kind)}</p>
+  <h1>{E(project.title)}</h1>
+  <p class="lede">{E(cs.lede)}</p>
+  <div class="ctas">{"".join(ctas)}</div>
+  {hero}
+  {facts}
+  {sections}
+  {stack}
+  {nxt}
+</main>
+<footer>© {E(site.name)}. More work at <a href="/">{E(base.removeprefix("https://"))}</a>.</footer>
+</body>
+</html>
+"""
+
+
+def case_study_pages(content: SiteContent) -> dict[str, str]:
+    """slug -> HTML for every project with a case study, each linking to the next one."""
+    projects = [p for p in content.projects if p.case_study and p.slug]
+    return {p.slug: render_case_study(content, p, projects[(i + 1) % len(projects)] if len(projects) > 1 else None) for i, p in enumerate(projects)}
+
+
+def sitemap_urls(content: SiteContent) -> list[str]:
+    """The home page, every case study, and every demo or write-up hosted on this site."""
+    base = str(content.site.url).rstrip("/")
+    urls = [base + "/"]
+    for p in content.projects:
+        if p.case_study and p.slug:
+            urls.append(f"{base}/work/{p.slug}/")
+    for p in content.projects:
+        for link in [*(str(d.url) for d in p.demos), str(p.article_url) if p.article_url else None]:
+            if link and link.startswith(base + "/") and link not in urls:
+                urls.append(link)
+    return urls
+
+
+def sitemap_xml(content: SiteContent) -> str:
+    rows = "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in sitemap_urls(content))
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"

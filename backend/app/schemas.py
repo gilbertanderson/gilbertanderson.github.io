@@ -43,6 +43,34 @@ class Demo(Strict):
     hint: str | None = Field(default=None, description="Short note shown next to the label in the menu.")
 
 
+class Fact(Strict):
+    """A headline figure on a case study, e.g. '32' / 'automated tests'."""
+
+    value: str = Field(min_length=1)
+    label: str = Field(min_length=1)
+
+
+class CaseSection(Strict):
+    heading: str = Field(min_length=1)
+    body: str = Field(default="", description="Paragraphs separated by a blank line.")
+    bullets: list[str] = Field(default=[])
+
+    @model_validator(mode="after")
+    def _has_content(self) -> "CaseSection":
+        if not self.body.strip() and not self.bullets:
+            raise ValueError(f"section '{self.heading}' needs a body or bullets")
+        return self
+
+
+class CaseStudy(Strict):
+    """A project's own page at /work/<slug>/: the problem, what was built and how it was checked."""
+
+    lede: str = Field(min_length=1, description="One or two sentences under the title.")
+    facts: list[Fact] = Field(default=[], max_length=4)
+    sections: list[CaseSection] = Field(min_length=1)
+    stack: list[str] = Field(default=[])
+
+
 class Project(Strict):
     title: str = Field(min_length=1)
     kind: str = Field(min_length=1, description="Short category tag, e.g. 'React'.")
@@ -53,6 +81,15 @@ class Project(Strict):
     demos: list[Demo] = Field(default=[], description="Playable or live versions; two or more appear as a Try it menu.")
     article_url: HttpUrl | None = Field(default=None, description="Optional write-up, e.g. a blog post about the project.")
     image: str | None = Field(default=None, description="Path under frontend/public, e.g. /projects/dive-log.png.")
+    slug: str | None = Field(default=None, pattern=r"^[a-z0-9]+$", description="Lowercase, no hyphens; the case study lives at /work/<slug>/.")
+    summary: str | None = Field(default=None, max_length=200, description="One line for the card; the full description moves to the case study.")
+    case_study: CaseStudy | None = None
+
+    @model_validator(mode="after")
+    def _case_study_needs_slug(self) -> "Project":
+        if self.case_study and not self.slug:
+            raise ValueError(f"{self.title}: a case study needs a slug for its URL")
+        return self
 
 
 class ToolGroup(Strict):
@@ -159,6 +196,14 @@ class SiteContent(Strict):
     linkedin_posts: list[LinkedInPost] = []
     how_built: HowBuilt | None = None
     contact: ContactSection
+
+    @model_validator(mode="after")
+    def _unique_slugs(self) -> "SiteContent":
+        slugs = [p.slug for p in self.projects if p.slug]
+        dupes = sorted({s for s in slugs if slugs.count(s) > 1})
+        if dupes:
+            raise ValueError(f"project slugs must be unique: {', '.join(dupes)}")
+        return self
 
 
 class ContactMessage(Strict):

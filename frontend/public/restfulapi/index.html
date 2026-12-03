@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Training Resources API playground | Gilbert Anderson</title>
+<meta name="description" content="Try the Express and MongoDB training resources API in your browser: list, create, update and delete records and see the real status codes and validation errors." />
+<link rel="canonical" href="https://gilbertanderson.com/restfulapi/" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<style>
+  :root { --bg:#FAFAF7; --panel:#fff; --fg:#111214; --mut:#5A5B55; --line:#DBDAD3; --acc:#0B63CE; --ok:#0F7B53; --err:#B42318; --code:#F3F2EE; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#101113; --panel:#1A1B1E; --fg:#ECECEA; --mut:#A9A9A3; --line:#2B2D31; --acc:#6CB2FF; --ok:#4ADE9A; --err:#FF8A80; --code:#141518; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.55 Inter, system-ui, sans-serif; }
+  a { color:var(--acc); }
+  .wrap { max-width:1180px; margin:0 auto; padding:24px 20px 64px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:28px; }
+  header a.home { font:700 18px "Space Grotesk", sans-serif; color:var(--fg); text-decoration:none; }
+  nav.links { display:flex; flex-wrap:wrap; gap:6px 20px; font-weight:500; }
+  .kicker { font:500 13px "IBM Plex Mono", monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--acc); margin:0 0 8px; }
+  h1 { font:600 clamp(32px,5vw,56px)/1.02 "Space Grotesk", sans-serif; letter-spacing:-.03em; margin:0 0 14px; }
+  .lede { color:var(--mut); max-width:68ch; margin:0 0 28px; }
+  .grid { display:grid; gap:20px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; min-width:0; }
+  .card h2 { font:600 15px Inter, sans-serif; margin:0 0 12px; }
+  .presets { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .presets button { font:500 13px Inter, sans-serif; padding:7px 11px; border-radius:99px; border:1px solid var(--line); background:transparent; color:var(--fg); cursor:pointer; min-height:36px; }
+  .presets button[aria-pressed="true"] { border-color:var(--acc); color:var(--acc); }
+  .req { display:flex; gap:8px; margin-bottom:12px; }
+  select, input, textarea { font:14px "IBM Plex Mono", monospace; color:var(--fg); background:var(--code); border:1px solid var(--line); border-radius:6px; padding:9px 10px; }
+  select { font-weight:500; }
+  input { flex:1; min-width:0; }
+  textarea { width:100%; min-height:150px; resize:vertical; }
+  label { display:block; font-size:13px; color:var(--mut); margin:0 0 6px; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+  .send { font:600 15px Inter, sans-serif; background:var(--fg); color:var(--bg); border:0; border-radius:6px; padding:11px 22px; cursor:pointer; min-height:44px; }
+  .ghost { font:500 14px Inter, sans-serif; background:transparent; color:var(--mut); border:1px solid var(--line); border-radius:6px; padding:10px 14px; cursor:pointer; min-height:44px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  .status { font:500 14px "IBM Plex Mono", monospace; display:flex; gap:16px; margin-bottom:10px; }
+  .status .code.ok { color:var(--ok); } .status .code.bad { color:var(--err); }
+  pre { margin:0; background:var(--code); border:1px solid var(--line); border-radius:6px; padding:12px; font:13px/1.5 "IBM Plex Mono", monospace; overflow:auto; max-height:460px; white-space:pre-wrap; word-break:break-word; }
+  .log { margin-top:20px; }
+  .log pre { max-height:180px; color:var(--mut); }
+  .note { font-size:14px; color:var(--mut); margin-top:28px; max-width:75ch; }
+  .hint { font-size:13px; color:var(--mut); margin:6px 0 0; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="/">Gilbert Anderson</a>
+    <nav class="links" aria-label="Project links">
+      <a href="https://github.com/gilbertanderson/restful-api">View the code</a>
+      <a href="/restfulapi/openapi.json">OpenAPI spec</a>
+      <a href="/#work">All projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="kicker">REST API playground</p>
+    <h1>Training Resources API</h1>
+    <p class="lede">An Express, Mongoose and MongoDB Atlas API I built for UMGC's Advanced JavaScript course. Pick a request, change it if you like, and send it. You get back the same status codes, JSON envelopes and validation messages the real server returns, including duplicate keys, missing fields, malformed ids and unknown records.</p>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="req-h">
+        <h2 id="req-h">Request</h2>
+        <div class="presets" role="group" aria-label="Example requests" id="presets"></div>
+        <div class="req">
+          <label class="sr" for="method">Method</label>
+          <select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+          <label class="sr" for="path">Path</label>
+          <input id="path" value="/api/resources" spellcheck="false" autocomplete="off" />
+        </div>
+        <label for="body">JSON body <span id="body-note">(POST and PUT only)</span></label>
+        <textarea id="body" spellcheck="false"></textarea>
+        <p class="hint">Tip: send a GET first, then copy an <code>_id</code> into the path.</p>
+        <div class="row">
+          <button class="send" id="send">Send request</button>
+          <button class="ghost" id="reset">Reset the data</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="res-h">
+        <h2 id="res-h">Response</h2>
+        <div class="status" aria-live="polite"><span class="code" id="code">Not sent yet</span><span id="time"></span></div>
+        <pre id="out" tabindex="0" aria-label="Response body">Send a request to see the JSON here.</pre>
+        <div class="log">
+          <h2>Server log</h2>
+          <pre id="log" tabindex="0" aria-label="Server log">[nodemon] starting `node index.js`
+Server started at http://localhost:8000</pre>
+        </div>
+      </section>
+    </div>
+
+    <p class="note">This playground runs in your browser against an in-memory copy of the data, so nothing you send leaves this page and a reload starts fresh. It follows the controller code in the repository rule for rule: required and unique <code>name</code>, <code>provider</code> and <code>url</code>; 404 for an id that isn't there; 400 for a malformed id; and validators that also run on updates. To run the real thing against MongoDB Atlas, follow the steps in the <a href="https://github.com/gilbertanderson/restful-api#running-it">README</a>.</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  const SEED = [
+    { name: 'MDN Web Docs', provider: 'Mozilla', url: 'https://developer.mozilla.org' },
+    { name: 'freeCodeCamp', provider: 'freeCodeCamp.org', url: 'https://www.freecodecamp.org' },
+    { name: 'The Odin Project', provider: 'Odin', url: 'https://www.theodinproject.com' },
+    { name: 'JavaScript.info', provider: 'Ilya Kantor', url: 'https://javascript.info' },
+  ];
+  let db = [];
+  let counter = 0;
+  const hex = (n, w) => n.toString(16).padStart(w, '0');
+  const objectId = () => hex(Math.floor(Date.now() / 1000), 8) + '36fbfbcf' + hex(++counter + 0x4909f0, 8);
+  const reset = () => { counter = 0; db = SEED.map((r) => ({ _id: objectId(), ...r, __v: 0 })); };
+  reset();
+
+  const FIELDS = { name: 'Please add a resource name', provider: 'Please add a provider', url: 'Please add a url' };
+  const isId = (s) => /^[0-9a-fA-F]{24}$/.test(s);
+  const castError = (id) => `Cast to ObjectId failed for value "${id}" (type string) at path "_id" for model "Resource"`;
+  function validate(doc) {
+    const missing = Object.keys(FIELDS).filter((k) => doc[k] === undefined || doc[k] === null || String(doc[k]).trim() === '');
+    if (missing.length) return 'Resource validation failed: ' + missing.map((k) => `${k}: ${FIELDS[k]}`).join(', ');
+    for (const k of Object.keys(FIELDS)) {
+      const clash = db.find((r) => r[k] === doc[k] && r._id !== doc._id);
+      if (clash) return `E11000 duplicate key error collection: wdde480.resources index: ${k}_1 dup key: { ${k}: "${doc[k]}" }`;
+    }
+    return null;
+  }
+  const pick = (body) => Object.fromEntries(Object.keys(FIELDS).filter((k) => k in body).map((k) => [k, String(body[k])]));
+
+  // The five controller functions, in the same order and with the same responses as ResourceController.js.
+  function handle(method, path, body) {
+    const m = path.replace(/\/+$/, '').match(/^\/api\/resources(?:\/([^/]+))?$/);
+    if (!m) return [404, `Cannot ${method} ${path}`, 'text'];
+    const id = m[1] && decodeURIComponent(m[1]);
+    if (!id && method === 'GET') return [200, { success: true, data: db }];
+    if (!id && method === 'POST') {
+      const doc = { _id: objectId(), ...pick(body), __v: 0 };
+      const err = validate(doc);
+      if (err) return [400, { success: false, error: err }];
+      db.push(doc);
+      return [200, { success: true, data: doc }];
+    }
+    if (id) {
+      if (!['GET', 'PUT', 'DELETE'].includes(method)) return [404, `Cannot ${method} ${path}`, 'text'];
+      if (!isId(id)) return [400, { success: false, error: castError(id) }];
+      const i = db.findIndex((r) => r._id === id);
+      if (i < 0) return [404, { success: false, error: 'Resource not found' }];
+      if (method === 'GET') return [200, { success: true, data: db[i] }];
+      if (method === 'DELETE') { db.splice(i, 1); return [200, { success: true, data: {} }]; }
+      const next = { ...db[i], ...pick(body) };
+      const err = validate(next);
+      if (err) return [400, { success: false, error: err }];
+      db[i] = next;
+      return [200, { success: true, data: next }];
+    }
+    return [404, `Cannot ${method} ${path}`, 'text'];
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const firstId = () => (db[0] ? db[0]._id : '000000000000000000000000');
+  const PRESETS = [
+    ['List all', () => ['GET', '/api/resources', '']],
+    ['Create one', () => ['POST', '/api/resources', { name: 'web.dev', provider: 'Google', url: 'https://web.dev' }]],
+    ['Get one', () => ['GET', '/api/resources/' + firstId(), '']],
+    ['Update one', () => ['PUT', '/api/resources/' + firstId(), { provider: 'Mozilla Foundation' }]],
+    ['Delete one', () => ['DELETE', '/api/resources/' + firstId(), '']],
+    ['Duplicate name (400)', () => ['POST', '/api/resources', { name: 'MDN Web Docs', provider: 'Someone else', url: 'https://example.com' }]],
+    ['Missing field (400)', () => ['POST', '/api/resources', { name: 'No provider here' }]],
+    ['Bad id (400)', () => ['GET', '/api/resources/abc123', '']],
+    ['Unknown id (404)', () => ['GET', '/api/resources/000000000000000000000000', '']],
+  ];
+  const group = $('presets');
+  PRESETS.forEach(([label, make], n) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', n === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => {
+      group.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      const [method, path, body] = make();
+      $('method').value = method; $('path').value = path;
+      $('body').value = body ? JSON.stringify(body, null, 2) : '';
+      syncBody();
+    });
+    group.appendChild(b);
+  });
+  function syncBody() {
+    const on = ['POST', 'PUT'].includes($('method').value);
+    $('body').disabled = !on; $('body').style.opacity = on ? 1 : 0.55;
+  }
+  $('method').addEventListener('change', syncBody); syncBody();
+
+  function log(line) { const el = $('log'); el.textContent += '\n' + line; el.scrollTop = el.scrollHeight; }
+  $('send').addEventListener('click', () => {
+    const method = $('method').value, path = $('path').value.trim();
+    let body = {};
+    if (['POST', 'PUT'].includes(method) && $('body').value.trim()) {
+      try { body = JSON.parse($('body').value); } catch (e) {
+        $('code').textContent = '400 Bad Request'; $('code').className = 'code bad'; $('time').textContent = '';
+        $('out').textContent = 'SyntaxError: ' + e.message + '\n\n(express.json() rejects a body that is not valid JSON.)';
+        log(`${method} ${path} 400 - invalid JSON`); return;
+      }
+    }
+    const t0 = performance.now();
+    const [status, payload, kind] = handle(method, path, body);
+    const ms = (performance.now() - t0 + 2 + Math.random() * 6).toFixed(3);
+    const text = kind === 'text' ? payload : JSON.stringify(payload, null, 2);
+    $('code').textContent = status + (status === 200 ? ' OK' : status === 404 ? ' Not Found' : ' Bad Request');
+    $('code').className = 'code ' + (status === 200 ? 'ok' : 'bad');
+    $('time').textContent = ms + ' ms';
+    $('out').textContent = text;
+    log(`${method} ${path} ${status} ${ms} ms - ${new Blob([text]).size}`);
+  });
+  $('reset').addEventListener('click', () => { reset(); log('-- data reset to the seed records --'); $('out').textContent = 'Data reset. Send a request to see the JSON here.'; $('code').textContent = 'Not sent yet'; $('code').className = 'code'; $('time').textContent = ''; });
+})();
+</script>
+</body>
+</html>

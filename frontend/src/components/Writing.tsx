@@ -5,6 +5,8 @@ import { mono } from '../theme';
 import Section from './Section';
 import TextLink from './TextLink';
 
+const OWN_SITE = 'https://gilbertanderson.com/';
+
 export default function Writing({ articles }: { articles: Article[] }) {
   return (
     <Section id="writing" title="Writing" n="Interlude">
@@ -18,7 +20,11 @@ export default function Writing({ articles }: { articles: Article[] }) {
               {a.title}
             </Typography>
             {a.summary ? <Typography color="text.secondary" sx={{ maxWidth: '62ch', textWrap: 'pretty' }}>{a.summary}</Typography> : null}
-            <TextLink href={a.url} external sx={{ alignSelf: 'flex-start' }}>Read on {a.source || 'the web'}</TextLink>
+            {a.url.startsWith(OWN_SITE) ? (
+              <TextLink href={a.url.slice(OWN_SITE.length - 1)} sx={{ alignSelf: 'flex-start' }}>Read the case study</TextLink>
+            ) : (
+              <TextLink href={a.url} external sx={{ alignSelf: 'flex-start' }}>Read on {a.source || 'the web'}</TextLink>
+            )}
           </Stack>
         ))}
       </Stack>
