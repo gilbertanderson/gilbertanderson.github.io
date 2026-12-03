@@ -126,17 +126,34 @@ describe('App', () => {
     expect(within(menu).getAllByRole('menuitem').map((m) => m.getAttribute('href'))).toEqual((withDemos.demos ?? []).map((d) => d.url));
   });
 
+  it('puts the case study and the write-up in one Read more menu', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    const both = content.projects.find((p) => {
+      const study = caseStudyHref(p);
+      return study && p.article_url && p.article_url !== study;
+    });
+    if (!both) return;
+    const work = screen.getByRole('region', { name: 'Projects' });
+    const card = within(work).getByRole('heading', { level: 4, name: both.title }).closest('li') as HTMLElement;
+    await user.click(within(card).getByRole('button', { name: /read more/i }));
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getAllByRole('menuitem').map((m) => m.getAttribute('href'))).toEqual([caseStudyHref(both), both.article_url]);
+  });
+
   it('links each project to its repository', () => {
     renderApp();
     const work = screen.getByRole('region', { name: 'Projects' });
     const hrefs = within(work).getAllByRole('link').map((a) => a.getAttribute('href'));
     const expected = content.projects.flatMap((p) => {
       const study = caseStudyHref(p);
+      const article = p.article_url && p.article_url !== study ? p.article_url : null;
+      // With both a case study and a write-up, they sit behind the "Read more" menu instead.
+      const reads = study && article ? [] : [...(study ? [study] : []), ...(article ? [article] : [])];
       return [
         ...(p.url ? [p.url] : []),
         ...((p.demos ?? []).length === 1 ? [p.demos![0].url] : []),
-        ...(study ? [study] : []),
-        ...(p.article_url && p.article_url !== study ? [p.article_url] : []),
+        ...reads,
       ];
     });
     expect([...hrefs].sort()).toEqual(expected.sort());
