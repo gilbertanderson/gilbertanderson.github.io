@@ -96,3 +96,16 @@ def test_resume_has_no_embedded_fonts():
     with zipfile.ZipFile(DOCX) as z:
         assert not [n for n in z.namelist() if re.match(r"word/fonts/", n)]
     assert DOCX.stat().st_size < 500_000
+
+
+def test_every_role_belongs_to_a_story_act(content):
+    # The career arc lights up roles by matching their company; a new role with no act would never light up.
+    acts = content.story_acts
+    assert acts
+    orphans = [r.company for r in content.experience if not any(re.search(m, r.company) for a in acts for m in a.match)]
+    assert orphans == []
+
+
+def test_story_acts_run_in_order(content):
+    starts = [a.start for a in content.story_acts]
+    assert starts == sorted(starts)

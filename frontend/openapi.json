@@ -856,6 +856,14 @@
             "title": "Skill Tracks",
             "default": []
           },
+          "story_acts": {
+            "items": {
+              "$ref": "#/components/schemas/StoryAct"
+            },
+            "type": "array",
+            "title": "Story Acts",
+            "default": []
+          },
           "tools": {
             "items": {
               "$ref": "#/components/schemas/ToolGroup"
@@ -991,6 +999,67 @@
         ],
         "title": "Stat",
         "description": "A headline figure shown in the By the numbers strip; use only figures already on the resume."
+      },
+      "StoryAct": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Title"
+          },
+          "years": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Years",
+            "description": "Display text, e.g. '2016 to 2019'."
+          },
+          "start": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 1990.0,
+            "title": "Start",
+            "description": "First year the camera frames."
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1990.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End",
+            "description": "Last year framed; leave out for 'to today'."
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Body"
+          },
+          "match": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Match",
+            "description": "Regular expressions tested against each role's company; matching roles light up."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "title",
+          "years",
+          "start",
+          "body",
+          "match"
+        ],
+        "title": "StoryAct",
+        "description": "One act of the career arc: the timeline zooms to these years and lights up the matching roles."
       },
       "ToolGroup": {
         "properties": {

@@ -17,7 +17,7 @@ const DOT_ROOM = 6;
 type Sector = NonNullable<Role['sector']>;
 
 /** Three validated categorical hues (light / dark steps), one per sector, in a fixed order. */
-const SECTORS: Array<{ key: Sector; label: string; light: string; dark: string }> = [
+export const SECTORS: Array<{ key: Sector; label: string; light: string; dark: string }> = [
   { key: 'defense', label: 'Defense & military', light: '#2a78d6', dark: '#3987e5' },
   { key: 'intelligence', label: 'Intelligence & federal agencies', light: '#eb6834', dark: '#d95926' },
   { key: 'commercial', label: 'Commercial & other', light: '#1baf7a', dark: '#199e70' },
