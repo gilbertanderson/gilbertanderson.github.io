@@ -1190,6 +1190,10 @@ name = "Python"
 level = 80
 
 [[core_skills]]
+name = "Java"
+level = 80
+
+[[core_skills]]
 name = "AWS"
 level = 80
 
