@@ -16,6 +16,7 @@ import HowBuilt from './components/HowBuilt';
 import LinkedInPosts from './components/LinkedInPosts';
 import Profile from './components/Profile';
 import Projects from './components/Projects';
+import BlocksBackground from './components/BlocksBackground';
 import Stats, { isFigure } from './components/Stats';
 import { ChapterRail, StoryScrubber } from './components/StoryNav';
 import Tools from './components/Tools';
@@ -53,6 +54,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
         Skip to content
       </Box>
       <ChapterTint active={active} />
+      <BlocksBackground />
       <Header name={site.name} progress={progress} active={active} />
       <ChapterRail active={active} />
       <StoryScrubber progress={progress} active={active} />
