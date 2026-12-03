@@ -110,6 +110,63 @@ heading = "Testing"
 body = "32 Playwright and axe-core tests run against the production build and cover the features, Section 508 and security. The site's deploy workflow won't publish if any of them fail."
 
 [[projects]]
+title = "Reign Property Holdings"
+kind = "Business website"
+description = "The live website for a family-run rental company in New Orleans, on Cloudflare Pages with serverless functions for rental applications, a resident portal, availability calendars built from Airbnb and VRBO feeds, and a contact form. Checked by 34 automated tests on every pull request."
+url = "https://github.com/gilbertanderson/reignpropertyholdings"
+demos = [
+  { label = "Visit the site", hint = "Live at reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
+]
+link_label = "View the code"
+image = "/projects/reignpropertyholdings.jpg"
+slug = "reignpropertyholdings"
+summary = "The live site for a New Orleans rental company: applications, a resident portal and availability calendars, on Cloudflare Pages."
+
+[projects.case_study]
+lede = "The live website for Reign Property Holdings, a family-run rental company in New Orleans. It's a fast static site on Cloudflare Pages, with a handful of serverless functions doing the work a small rental business actually needs."
+facts = [
+    { value = "34", label = "automated tests in 7 suites, run on every pull request" },
+    { value = "0", label = "secrets in the repository; tokens live only in Cloudflare" },
+    { value = "Live", label = "in production at reignpropertyholdings.com" },
+]
+stack = [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Cloudflare Pages",
+    "Pages Functions",
+    "SendGrid",
+    "TurboTenant",
+    "iCal",
+    "GitHub Actions",
+]
+
+[[projects.case_study.sections]]
+heading = "The brief"
+body = "A small rental company needs a site that looks trustworthy, shows its homes, and plugs into the tools it already runs on: TurboTenant for applications, screening and the resident portal, and Airbnb and VRBO for furnished stays between leases. I wanted all of that without a CMS or a server to maintain, so the pages are plain HTML, CSS and JavaScript, and the few things that need a server run as Cloudflare Pages Functions."
+
+[[projects.case_study.sections]]
+heading = "Apply buttons that can't break"
+body = "Every home has its own apply route, and a function decides where it goes. It checks the home's own setting first, then the link recorded in the code, then an account-wide fallback, so a listing can be pointed somewhere new from the Cloudflare dashboard without a deploy."
+bullets = [
+    "A home marked unavailable only ever uses its own link, so it never falls through to a generic application.",
+    "Only HTTPS links on TurboTenant's own domains are accepted, so a mistyped setting can't turn the route into an open redirect.",
+    "When a link is missing or rejected, the visitor lands on the contact form with the property already filled in, instead of a dead page.",
+]
+
+[[projects.case_study.sections]]
+heading = "Availability without an API"
+body = "TurboTenant has no public API, and Airbnb and VRBO don't send the headers a browser would need to read their calendars directly. So a function fetches each platform's calendar export on the server, parses it and returns the busy dates, and the property pages draw a month-grid calendar from that one response.\n\nIt's deliberately a calendar to look at, not a booking engine: the city restricts short-term rentals in residential areas, so stays have a 30-night minimum and the booking still happens on Airbnb or VRBO. Booked days are struck through as well as tinted, so the state doesn't rely on color alone, and if no calendar data is available the calendar hides itself rather than showing every day as open."
+
+[[projects.case_study.sections]]
+heading = "Secrets stay out of the code"
+body = "The calendar feeds carry access tokens and the contact form needs a SendGrid key, so both live only in Cloudflare's settings and are never written to the repository. A status endpoint reports which settings are configured as simple yes or no values, never the values themselves, and the analytics beacon is added to pages by middleware only when its token is set."
+
+[[projects.case_study.sections]]
+heading = "Testing"
+body = "34 dependency-free Node tests in seven suites run on every pull request. They cover calendar parsing and date math (including end dates, leap years and month rollovers), listing status and link resolution, the analytics injection, the configuration report, the theme, and a house rule that every property card carries at least two tags, each backed by something the home's own page actually says."
+
+[[projects]]
 title = "Nutrition Scanner"
 kind = "Web app · PWA"
 description = "Scan a grocery barcode and see whether it fits your diet, with every flag traced to its source, down to the cookbook page. Built in diets are the Best Bet Diet, Vegan and Diabetic, and you can add your own from any cookbook. It catches shared-equipment warnings, works offline, installs to a home screen, and has views for phones, Meta Quest, Meta Ray-Ban Display glasses and a full VR mode for Quest and PC VR that works with controllers or your bare hands. Tested to Section 508 and for security with 49 automated tests."
