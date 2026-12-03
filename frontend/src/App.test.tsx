@@ -210,6 +210,21 @@ describe('Story navigation', () => {
   });
 });
 
+describe('Projects layout on a phone', () => {
+  it('starts in the list when the screen is phone width', () => {
+    const original = window.matchMedia;
+    window.matchMedia = (query: string) =>
+      ({ matches: query.includes('max-width: 599'), media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }) as MediaQueryList;
+    try {
+      renderApp();
+      const work = screen.getByRole('region', { name: 'Projects' });
+      expect(within(work).getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
+    } finally {
+      window.matchMedia = original;
+    }
+  });
+});
+
 describe('Scrollytelling', () => {
   it('tells the career as acts, each with its years and story', () => {
     renderApp();
