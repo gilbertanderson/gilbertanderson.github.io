@@ -146,8 +146,13 @@ function ReadLinks({ project: p }: { project: Project }) {
   return null;
 }
 
+/** On a phone the grid is one column, so it looks the same as the list but with pictures; start in the list. */
+export function defaultLayout(): Layout {
+  return typeof window !== 'undefined' && window.matchMedia?.('(max-width: 599.95px)').matches ? 'list' : 'grid';
+}
+
 export default function Projects({ projects }: { projects: Project[] }) {
-  const [layout, setLayout] = useState<Layout>('grid');
+  const [layout, setLayout] = useState<Layout>(defaultLayout);
   const numbered = projects.map((project, i) => ({ project, n: String(i + 1).padStart(2, '0') }));
   const toggle = (
     <ToggleButtonGroup
