@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 import Box from '@mui/material/Box';
+import { CHAPTERS, EASE, useStory } from './motion';
 import CssBaseline from '@mui/material/CssBaseline';
+import GlobalStyles from '@mui/material/GlobalStyles';
 import { ThemeProvider } from '@mui/material/styles';
 import type { SiteContent } from './client/siteApi';
 import { CONTACT_ENABLED } from './config';
@@ -13,6 +15,8 @@ import HowBuilt from './components/HowBuilt';
 import LinkedInPosts from './components/LinkedInPosts';
 import Profile from './components/Profile';
 import Projects from './components/Projects';
+import Stats from './components/Stats';
+import { ChapterRail, StoryScrubber } from './components/StoryNav';
 import Tools from './components/Tools';
 import Writing from './components/Writing';
 import { makeTheme } from './theme';
@@ -26,6 +30,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
   // Follow the visitor's browser theme; browsers that report no preference get dark.
+  const { progress, active } = useStory();
   const defaultMode = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'system' : 'dark';
 
   return (
@@ -37,6 +42,8 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
       colorSchemeStorageKey="ga-color-scheme"
     >
       <CssBaseline />
+      {/* The page color lives on <html> so the chapter glow can sit between it and the content. */}
+      <GlobalStyles styles={{ body: { backgroundColor: 'transparent' } }} />
       <Box
         component="a"
         href="#main"
@@ -44,12 +51,16 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
       >
         Skip to content
       </Box>
-      <Header name={site.name} />
+      <ChapterTint active={active} />
+      <Header name={site.name} progress={progress} active={active} />
+      <ChapterRail active={active} />
+      <StoryScrubber progress={progress} active={active} />
       <Box component="main" id="main">
         <Profile site={site} links={links} />
         <Projects projects={projects} />
         {site.bio ? <About bio={site.bio} /> : null}
-        {experience?.length ? <Experience roles={experience} stats={stats} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} /> : null}
+        {stats?.length ? <Stats stats={stats} /> : null}
+        {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} /> : null}
         {writing?.length ? <Writing articles={writing} /> : null}
         <Tools groups={tools} skills={core_skills} credentials={credentials} />
         {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}
@@ -58,5 +69,28 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
       </Box>
       <Footer name={site.name} />
     </ThemeProvider>
+  );
+}
+
+/**
+ * A soft glow behind the page that takes each chapter's color. One layer per chapter, cross-faded,
+ * because CSS cannot animate between two gradients directly.
+ */
+function ChapterTint({ active }: { active: number }) {
+  return (
+    <Box aria-hidden="true" sx={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none' }}>
+      {CHAPTERS.map((c, i) => (
+        <Box
+          key={c.id}
+          sx={{
+            position: 'absolute',
+            inset: 0,
+            opacity: i === active ? 1 : 0,
+            transition: `opacity 1200ms ${EASE}`,
+            background: `radial-gradient(60vmax 50vmax at ${i % 2 ? '8%' : '92%'} 12%, color-mix(in srgb, ${c.hue} 13%, transparent), transparent 70%)`,
+          }}
+        />
+      ))}
+    </Box>
   );
 }

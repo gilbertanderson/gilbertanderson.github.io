@@ -1,65 +1,166 @@
-import AppBar from '@mui/material/AppBar';
+import { useLayoutEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Toolbar from '@mui/material/Toolbar';
+import ButtonBase from '@mui/material/ButtonBase';
+import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import { CHAPTERS, EASE, goToChapter } from '../motion';
+import ChapterMenu from './ChapterMenu';
+import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
 
-const links = [
-  ['Projects', '#work'],
-  ['About', '#about'],
-  ['Experience', '#experience'],
-  ['Skills', '#tools'],
-  ['Contact', '#contact'],
-] as const;
+type Props = { name: string; progress: number; active: number };
 
-export default function Header({ name }: { name: string }) {
+/** Chapters shown as tabs in the bar: every chapter after the intro. */
+const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top');
+
+/**
+ * The sticky top bar. On wider screens a pill glides to the chapter being read; on every screen a
+ * thin line along the bottom fills as the story is read, and the menu button opens the chapter menu.
+ */
+export default function Header({ name, progress, active }: Props) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const tabRefs = useRef<(HTMLElement | null)[]>([]);
+  const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
+  const scrolled = progress > 0.005;
+
+  // Measure the active tab so the pill can slide to it. Re-measured on resize and when fonts load.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const tab = tabRefs.current[TABS.findIndex((t) => t.i === active)];
+      setPill(tab ? { left: tab.offsetLeft, width: tab.offsetWidth } : null);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    document.fonts?.ready.then(measure).catch(() => {});
+    return () => window.removeEventListener('resize', measure);
+  }, [active]);
+
   return (
-    <AppBar position="sticky" color="inherit" elevation={0} sx={{ bgcolor: 'background.default', borderBottom: 1, borderColor: 'divider' }}>
+    <Box
+      component="header"
+      sx={(theme) => ({
+        position: 'sticky',
+        top: 0,
+        zIndex: 1100,
+        bgcolor: 'rgba(250,250,247,0.82)',
+        backdropFilter: 'saturate(1.4) blur(14px)',
+        WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
+        borderBottom: 1,
+        borderColor: scrolled ? 'divider' : 'transparent',
+        transition: `border-color 300ms ${EASE}`,
+        ...theme.applyStyles('dark', { bgcolor: 'rgba(16,17,19,0.78)' }),
+      })}
+    >
       <Wrap sx={{ width: 1 }}>
-        <Toolbar
+        <Box
           component="nav"
           aria-label="Main"
-          disableGutters
-          sx={{ minHeight: { xs: 'auto !important', sm: '72px !important' }, py: { xs: 1, sm: 0 }, columnGap: 2, rowGap: 0.5, flexWrap: { xs: 'wrap', sm: 'nowrap' } }}
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 2,
+            height: { xs: 60, md: scrolled ? 60 : 76 },
+            transition: `height 400ms ${EASE}`,
+            '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+          }}
         >
           <Typography
             component="a"
             href="#top"
-            sx={{ order: 1, mr: 'auto', flex: '0 0 auto', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            onClick={(e: React.MouseEvent) => {
+              e.preventDefault();
+              goToChapter('top');
+            }}
+            sx={{ mr: 'auto', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
           >
             {name}
           </Typography>
-          {/*
-            On phones the links get their own full-width row under the name and scroll sideways;
-            the fade on the right edge shows there is more to swipe to. On wider screens they sit
-            in one line to the right of the name.
-          */}
-          <Box
-            sx={{
-              order: { xs: 3, sm: 2 },
-              flexBasis: { xs: '100%', sm: 'auto' },
-              mx: { xs: -1.5, sm: 0 },
-              display: 'flex',
-              gap: 0.5,
-              minWidth: 0,
-              overflowX: 'auto',
-              overscrollBehaviorX: 'contain',
-              WebkitOverflowScrolling: 'touch',
-              touchAction: 'pan-x',
-              scrollbarWidth: 'none',
-              '&::-webkit-scrollbar': { display: 'none' },
-              maskImage: { xs: 'linear-gradient(to right, #000 82%, transparent)', sm: 'none' },
-            }}
-          >
-            {links.map(([label, href]) => (
-              <Button key={href} href={href} color="inherit" sx={{ color: 'text.secondary', px: 1.5, flexShrink: 0, whiteSpace: 'nowrap', fontWeight: 500 }}>
-                {label}
-              </Button>
+
+          <Box sx={{ position: 'relative', display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.25 }}>
+            <Box
+              aria-hidden="true"
+              sx={{
+                position: 'absolute',
+                top: 0,
+                bottom: 0,
+                left: 0,
+                width: pill?.width ?? 0,
+                transform: `translateX(${pill?.left ?? 0}px)`,
+                opacity: pill ? 1 : 0,
+                borderRadius: 99,
+                bgcolor: 'action.selected',
+                transition: `transform 500ms ${EASE}, width 500ms ${EASE}, opacity 300ms ease`,
+                '@media (prefers-reduced-motion: reduce)': { transition: 'opacity 150ms' },
+              }}
+            />
+            {TABS.map((t, n) => (
+              <ButtonBase
+                key={t.id}
+                ref={(el) => {
+                  tabRefs.current[n] = el;
+                }}
+                component="a"
+                href={`#${t.id}`}
+                aria-current={active === t.i ? 'location' : undefined}
+                onClick={(e: React.MouseEvent) => {
+                  e.preventDefault();
+                  goToChapter(t.id);
+                }}
+                sx={{
+                  position: 'relative',
+                  px: 1.75,
+                  height: 38,
+                  borderRadius: 99,
+                  fontSize: 15,
+                  fontWeight: 500,
+                  color: active === t.i ? 'text.primary' : 'text.secondary',
+                  transition: 'color 250ms ease',
+                  '&:hover': { color: 'text.primary' },
+                  '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
+                }}
+              >
+                {t.label}
+              </ButtonBase>
             ))}
           </Box>
-        </Toolbar>
+
+          <ThemeToggle sx={{ borderColor: 'divider' }} />
+          <IconButton
+            ref={menuButton}
+            aria-label="Open the chapter menu"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(true)}
+            sx={{ width: 44, height: 44, border: 1, borderColor: 'divider', color: 'text.primary' }}
+          >
+            <MenuGlyph />
+          </IconButton>
+        </Box>
       </Wrap>
-    </AppBar>
+
+      {/* Reading progress along the bottom edge of the bar. */}
+      <Box
+        aria-hidden="true"
+        sx={{ position: 'absolute', left: 0, right: 0, bottom: -1, height: 2, transformOrigin: 'left', transform: `scaleX(${progress})`, bgcolor: 'primary.main' }}
+      />
+
+      <ChapterMenu
+        open={menuOpen}
+        active={active}
+        onClose={() => {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }}
+      />
+    </Box>
+  );
+}
+
+function MenuGlyph() {
+  return (
+    <Box component="svg" viewBox="0 0 24 24" width={20} height={20} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+      <path d="M4 8h16M4 16h10" />
+    </Box>
   );
 }

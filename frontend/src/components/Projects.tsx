@@ -1,13 +1,18 @@
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
+import ToggleButton from '@mui/material/ToggleButton';
+import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import type { Project } from '../client/siteApi';
 import { mono } from '../theme';
 import ChoiceMenu from './ChoiceMenu';
+import Reveal from './Reveal';
 import Section from './Section';
 import TextLink from './TextLink';
 
 type Numbered = { project: Project; n: string };
+type Layout = 'grid' | 'list';
 
 /** Where a click on the picture goes: the first "Try it" demo, or the project link if there's no demo. */
 export function thumbHref(project: Project): string | undefined {
@@ -18,7 +23,7 @@ function Thumb({ project }: { project: Project }) {
   const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: '6px', overflow: 'hidden' } as const;
   const picture = project.image ? (
     <Box sx={frame}>
-      <Box component="img" src={project.image} alt="" loading="lazy" sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 300ms ease', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+      <Box component="img" src={project.image} alt="" loading="lazy" sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
     </Box>
   ) : (
     <Box sx={{ ...frame, display: 'grid', placeItems: 'center', p: 2, fontWeight: 700, bgcolor: 'primary.main', color: 'primary.contrastText' }}>
@@ -36,17 +41,18 @@ function Thumb({ project }: { project: Project }) {
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden="true"
-      sx={{ display: 'block', borderRadius: '6px', '&:hover img': { transform: 'scale(1.03)' } }}
+      sx={{ display: 'block', borderRadius: '6px', '&:hover img': { transform: 'scale(1.06)' } }}
     >
       {picture}
     </Box>
   );
 }
 
-function Group({ label, items }: { label: string; items: Numbered[] }) {
+function Group({ label, items, layout }: { label: string; items: Numbered[]; layout: Layout }) {
   if (!items.length) return null;
+  const list = layout === 'list';
   return (
-    <Box sx={{ '& + &': { mt: 7 } }}>
+    <Box sx={{ '& + &': { mt: 8 } }}>
       <Typography
         variant="h3"
         component="h3"
@@ -54,9 +60,28 @@ function Group({ label, items }: { label: string; items: Numbered[] }) {
       >
         {label}
       </Typography>
-      <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: '48px 40px', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}>
-        {items.map(({ project: p, n }) => (
-          <Stack key={p.title} component="li" spacing={2.25} sx={{ minWidth: 0 }}>
+      <Box
+        component="ul"
+        sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: list ? '36px' : '56px 40px', gridTemplateColumns: list ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))' }}
+      >
+        {items.map(({ project: p, n }, i) => (
+          <Reveal
+            key={p.title}
+            component="li"
+            y={48}
+            scale={0.94}
+            delay={list ? 0 : (i % 2) * 120}
+            sx={{
+              minWidth: 0,
+              display: 'grid',
+              gap: list ? { xs: 2.25, sm: 3 } : 2.25,
+              gridTemplateColumns: list ? { xs: '1fr', sm: '220px 1fr' } : '1fr',
+              alignItems: 'start',
+              pb: list ? 4.5 : 0,
+              borderBottom: list ? 1 : 0,
+              borderColor: 'divider',
+            }}
+          >
             <Thumb project={p} />
             <Stack spacing={1.25}>
               <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
@@ -64,7 +89,9 @@ function Group({ label, items }: { label: string; items: Numbered[] }) {
                 <Box component="span" sx={{ color: 'text.secondary' }}>{n}</Box>
               </Stack>
               <Typography variant="h4" component="h4">{p.title}</Typography>
-              <Typography color="text.secondary" sx={{ textWrap: 'pretty' }}>{p.description}</Typography>
+              <Typography color="text.secondary" sx={{ textWrap: 'pretty', ...(list ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } : {}) }}>
+                {p.description}
+              </Typography>
               <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px' }}>
                 {p.url ? <TextLink href={p.url} external>{p.link_label ?? 'View on GitHub'}</TextLink> : null}
                 {p.demos?.length ? (
@@ -73,7 +100,7 @@ function Group({ label, items }: { label: string; items: Numbered[] }) {
                 {p.article_url ? <TextLink href={p.article_url} external>Read the write-up</TextLink> : null}
               </Stack>
             </Stack>
-          </Stack>
+          </Reveal>
         ))}
       </Box>
     </Box>
@@ -81,11 +108,25 @@ function Group({ label, items }: { label: string; items: Numbered[] }) {
 }
 
 export default function Projects({ projects }: { projects: Project[] }) {
+  const [layout, setLayout] = useState<Layout>('grid');
   const numbered = projects.map((project, i) => ({ project, n: String(i + 1).padStart(2, '0') }));
+  const toggle = (
+    <ToggleButtonGroup
+      size="small"
+      exclusive
+      value={layout}
+      onChange={(_, v: Layout | null) => v && setLayout(v)}
+      aria-label="Project layout"
+      sx={{ '& .MuiToggleButton-root': { px: 1.75, minHeight: 40, textTransform: 'none', fontWeight: 500 } }}
+    >
+      <ToggleButton value="grid">Grid</ToggleButton>
+      <ToggleButton value="list">List</ToggleButton>
+    </ToggleButtonGroup>
+  );
   return (
-    <Section id="work" title="Projects" n="01">
-      <Group label="Design work" items={numbered.filter((x) => x.project.category === 'design')} />
-      <Group label="Development work" items={numbered.filter((x) => x.project.category !== 'design')} />
+    <Section id="work" title="Projects" n="Chapter 01" action={toggle}>
+      <Group label="Design work" layout={layout} items={numbered.filter((x) => x.project.category === 'design')} />
+      <Group label="Development work" layout={layout} items={numbered.filter((x) => x.project.category !== 'design')} />
     </Section>
   );
 }

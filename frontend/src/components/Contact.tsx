@@ -65,10 +65,14 @@ export default function Contact({ contact, links, formEnabled }: Props) {
       component="section"
       id="contact"
       aria-labelledby="contact-h"
-      sx={(theme) => ({ bgcolor: INV.bg, color: INV.fg, scrollMarginTop: '72px', ...theme.applyStyles('dark', { bgcolor: INV.bgDark }) })}
+      sx={(theme) => ({ bgcolor: INV.bg, color: INV.fg, scrollMarginTop: '60px', ...theme.applyStyles('dark', { bgcolor: INV.bgDark }) })}
     >
       <Wrap sx={{ pt: { xs: 8, md: 13 }, pb: { xs: 8, md: 12 }, display: 'flex', flexWrap: 'wrap', gap: '64px 72px' }}>
         <Stack spacing={3.5} sx={{ flex: '1 1 460px', minWidth: 0 }}>
+          <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: INV.acc, display: 'flex', alignItems: 'center', gap: 1 }}>
+            <Box component="span" aria-hidden="true" sx={{ width: 24, height: '1.5px', bgcolor: INV.acc }} />
+            Chapter 06 · What comes next
+          </Typography>
           <Typography
             variant="h2"
             component="h2"

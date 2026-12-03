@@ -4,71 +4,132 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import { keyframes } from '@mui/material/styles';
 import type { Link, Site } from '../client/siteApi';
+import { EASE, goToChapter } from '../motion';
 import { mono } from '../theme';
 import { ArrowDown } from './Icons';
 import ResumeMenu from './ResumeMenu';
 import TextLink from './TextLink';
 import Wrap from './Wrap';
 
-/** Splits the headline so the configured words can be shown in the accent color. */
+const rise = keyframes`from { transform: translateY(105%); } to { transform: none; }`;
+const fadeUp = keyframes`from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; }`;
+const pop = keyframes`from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; }`;
+const spin = keyframes`to { transform: rotate(360deg); }`;
+const bob = keyframes`0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); }`;
+
+const still = { '@media (prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1, transform: 'none' } };
+const enter = (delay: number) => ({ opacity: 0, animation: `${fadeUp} 700ms ${EASE} ${delay}ms forwards`, ...still });
+
+/**
+ * The headline, one word at a time: each word rises out of a mask, and the configured highlight
+ * words take the accent color. The text stays one sentence for screen readers.
+ */
 function Headline({ text, highlights }: { text: string; highlights: string[] }) {
-  const words = highlights.filter(Boolean);
-  if (!words.length) return <>{text}</>;
-  const escaped = words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const parts = text.split(new RegExp(`(${escaped.join('|')})`, 'g'));
+  const marked = new Set(highlights.filter(Boolean).map((w) => w.toLowerCase()));
+  const words = text.split(' ');
   return (
     <>
-      {parts.map((part, i) =>
-        words.includes(part) ? (
-          <Box key={i} component="span" sx={{ color: 'primary.main' }}>{part}</Box>
-        ) : (
-          <Fragment key={i}>{part}</Fragment>
-        ),
-      )}
+      {words.map((word, i) => {
+        const bare = word.replace(/[^\p{L}\p{N}'-]/gu, '').toLowerCase();
+        return (
+          <Fragment key={i}>
+            <Box component="span" sx={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', pb: '0.08em', mb: '-0.08em' }}>
+              <Box
+                component="span"
+                sx={{ display: 'inline-block', transform: 'translateY(105%)', animation: `${rise} 900ms ${EASE} ${250 + i * 70}ms forwards`, color: marked.has(bare) ? 'primary.main' : undefined, ...still }}
+              >
+                {word}
+              </Box>
+            </Box>
+            {i < words.length - 1 ? ' ' : null}
+          </Fragment>
+        );
+      })}
     </>
   );
 }
 
-export default function Profile({ site, links }: { site: Site; links: Link[] }) {
-  const roleLines = site.title.split(' · ');
+/** A slowly turning ring of text with an arrow in the middle, inviting the visitor to scroll. */
+function ScrollCue() {
+  const label = 'Scroll to read the story · Scroll to read the story · ';
   return (
-    <Wrap component="section" id="top" aria-labelledby="name-h" sx={{ pt: { xs: 6, md: 11 }, pb: { xs: 7, md: 14 }, display: 'flex', flexDirection: 'column', gap: 5 }}>
+    <Box
+      component="a"
+      href="#work"
+      onClick={(e: React.MouseEvent) => {
+        e.preventDefault();
+        goToChapter('work');
+      }}
+      aria-label="Start the story"
+      sx={{ position: 'relative', display: { xs: 'none', sm: 'grid' }, placeItems: 'center', width: 116, height: 116, color: 'text.primary', borderRadius: '50%', ...enter(1400), '&:hover .ring': { animationDuration: '6s' }, '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 4 } }}
+    >
+      <Box component="svg" className="ring" viewBox="0 0 100 100" aria-hidden="true" sx={{ position: 'absolute', inset: 0, width: 1, height: 1, animation: `${spin} 18s linear infinite`, ...still }}>
+        <defs>
+          <path id="cue-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+        </defs>
+        <text style={{ fontFamily: mono, fontSize: 8.4, letterSpacing: 1.6, textTransform: 'uppercase', fill: 'currentColor' }}>
+          <textPath href="#cue-circle">{label}</textPath>
+        </text>
+      </Box>
+      <Box sx={{ width: 44, height: 44, borderRadius: '50%', bgcolor: 'primary.main', color: 'primary.contrastText', display: 'grid', placeItems: 'center' }}>
+        <Box sx={{ display: 'grid', animation: `${bob} 1.8s ease-in-out infinite`, ...still }}>
+          <ArrowDown width={18} height={18} />
+        </Box>
+      </Box>
+    </Box>
+  );
+}
+
+export default function Profile({ site, links }: { site: Site; links: Link[] }) {
+  const roleLines = site.title.split(' | ');
+  return (
+    <Wrap
+      component="section"
+      id="top"
+      aria-labelledby="name-h"
+      sx={{ minHeight: { md: 'calc(100svh - 76px)' }, pt: { xs: 6, md: 8 }, pb: { xs: 8, md: 8 }, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, scrollMarginTop: '60px' }}
+    >
       <Stack direction="row" spacing={2} alignItems="center">
-        {site.avatar ? <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72 }} /> : null}
-        <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5 }}>
+        {site.avatar ? (
+          <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72, opacity: 0, animation: `${pop} 700ms ${EASE} 100ms forwards`, ...still }} />
+        ) : null}
+        <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5, ...enter(200) }}>
           {roleLines.map((line) => (
             <Box key={line} component="span" sx={{ display: 'block' }}>{line}</Box>
           ))}
         </Typography>
       </Stack>
-      <Typography
-        variant="h1"
-        component="h1"
-        id="name-h"
-        sx={{ fontSize: 'clamp(46px, 7.6vw, 112px)', maxWidth: '13ch', textWrap: 'balance' }}
-      >
+      <Typography variant="h1" component="h1" id="name-h" sx={{ fontSize: 'clamp(46px, 7.6vw, 112px)', maxWidth: '14ch', textWrap: 'balance' }}>
         <Box
           component="span"
-          sx={{ display: 'block', mb: 3.5, fontFamily: mono, fontWeight: 500, fontSize: 15, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'primary.main', lineHeight: 1.4 }}
+          sx={{ display: 'block', mb: 3.5, fontFamily: mono, fontWeight: 500, fontSize: 15, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'primary.main', lineHeight: 1.4, ...enter(150) }}
         >
           {site.name}
         </Box>
         <Headline text={site.headline} highlights={site.headline_highlights ?? []} />
       </Typography>
-      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px' }}>
-        <Button
-          href="#work"
-          variant="contained"
-          endIcon={<ArrowDown width={18} height={18} />}
-          sx={{ minHeight: 52, px: 3.25, bgcolor: 'text.primary', color: 'background.default', '&:hover': { bgcolor: 'text.primary', opacity: 0.88 } }}
-        >
-          See my work
-        </Button>
-        {links.map((l) => (
-          <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
-        ))}
-        <ResumeMenu pdf={site.resume_pdf} docx={site.resume} />
+      <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
+        <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', ...enter(1000) }}>
+          <Button
+            href="#work"
+            onClick={(e: React.MouseEvent) => {
+              e.preventDefault();
+              goToChapter('work');
+            }}
+            variant="contained"
+            endIcon={<ArrowDown width={18} height={18} />}
+            sx={{ minHeight: 52, px: 3.25, bgcolor: 'text.primary', color: 'background.default', '&:hover': { bgcolor: 'text.primary', opacity: 0.88 } }}
+          >
+            See my work
+          </Button>
+          {links.map((l) => (
+            <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
+          ))}
+          <ResumeMenu pdf={site.resume_pdf} docx={site.resume} />
+        </Stack>
+        <ScrollCue />
       </Stack>
     </Wrap>
   );

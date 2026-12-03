@@ -137,6 +137,49 @@ describe('App', () => {
   });
 });
 
+describe('Story navigation', () => {
+  it('opens a chapter menu listing every chapter and closes it', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: /open the chapter menu/i }));
+    const menu = await screen.findByRole('presentation');
+    for (const label of ['Intro', 'Work', 'About', 'Numbers', 'Story', 'Skills', 'Contact']) {
+      expect(within(menu).getByRole('link', { name: new RegExp(label) })).toBeInTheDocument();
+    }
+    await user.click(within(menu).getByRole('button', { name: /close the chapter menu/i }));
+    // The menu plays its closing animation before it unmounts and the page is reachable again.
+    expect(await screen.findByRole('button', { name: /open the chapter menu/i }, { timeout: 2000 })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('gives every chapter a marker on the rail and the scrubber', () => {
+    renderApp();
+    for (const name of ['Chapters', 'Story progress']) {
+      const nav = screen.getByRole('navigation', { name });
+      expect(within(nav).getAllByRole('link')).toHaveLength(7);
+    }
+  });
+
+  it('shows the headline figures in their own chapter', () => {
+    renderApp();
+    const numbers = screen.getByRole('region', { name: 'In numbers' });
+    for (const s of content.stats ?? []) {
+      expect(within(numbers).getByText(s.label)).toBeInTheDocument();
+    }
+  });
+
+  it('switches the projects between grid and list', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    const work = screen.getByRole('region', { name: 'Projects' });
+    const list = within(work).getByRole('button', { name: 'List' });
+    await user.click(list);
+    expect(list).toHaveAttribute('aria-pressed', 'true');
+    for (const p of content.projects) {
+      expect(within(work).getByRole('heading', { level: 4, name: p.title })).toBeInTheDocument();
+    }
+  });
+});
+
 describe('Contact form', () => {
   it('sends the message through the API and confirms', async () => {
     renderApp();
