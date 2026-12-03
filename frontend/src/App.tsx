@@ -16,7 +16,7 @@ import HowBuilt from './components/HowBuilt';
 import LinkedInPosts from './components/LinkedInPosts';
 import Profile from './components/Profile';
 import Projects from './components/Projects';
-import Stats from './components/Stats';
+import Stats, { isFigure } from './components/Stats';
 import { ChapterRail, StoryScrubber } from './components/StoryNav';
 import Tools from './components/Tools';
 import Writing from './components/Writing';
@@ -57,7 +57,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
       <ChapterRail active={active} />
       <StoryScrubber progress={progress} active={active} />
       <Box component="main" id="main">
-        <Profile site={site} links={links} />
+        <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} />
         <Projects projects={projects} />
         {site.bio ? <About bio={site.bio} /> : null}
         {stats?.length ? <Stats stats={stats} /> : null}

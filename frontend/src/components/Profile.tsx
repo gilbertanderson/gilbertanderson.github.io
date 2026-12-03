@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { keyframes } from '@mui/material/styles';
-import type { Link, Site } from '../client/siteApi';
+import type { Link, Site, Stat } from '../client/siteApi';
 import { EASE, goToChapter } from '../motion';
 import { mono } from '../theme';
 import { ArrowDown } from './Icons';
@@ -82,7 +82,7 @@ function ScrollCue() {
   );
 }
 
-export default function Profile({ site, links }: { site: Site; links: Link[] }) {
+export default function Profile({ site, links, credentials = [] }: { site: Site; links: Link[]; credentials?: Stat[] }) {
   const roleLines = site.title.split(' | ');
   return (
     <Wrap
@@ -95,11 +95,23 @@ export default function Profile({ site, links }: { site: Site; links: Link[] }) 
         {site.avatar ? (
           <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72, opacity: 0, animation: `${pop} 700ms ${EASE} 100ms forwards`, ...still }} />
         ) : null}
+        <Box sx={{ minWidth: 0 }}>
         <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5, ...enter(200) }}>
           {roleLines.map((line) => (
             <Box key={line} component="span" sx={{ display: 'block' }}>{line}</Box>
           ))}
         </Typography>
+        {credentials.length ? (
+          <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, mt: 1, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(300) }}>
+            {credentials.map((c) => (
+              <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: 99, fontSize: 13, color: 'text.secondary' }}>
+                <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
+                {c.label}
+              </Box>
+            ))}
+          </Box>
+        ) : null}
+        </Box>
       </Stack>
       <Typography variant="h1" component="h1" id="name-h" sx={{ fontSize: 'clamp(46px, 7.6vw, 112px)', maxWidth: '14ch', textWrap: 'balance' }}>
         <Box

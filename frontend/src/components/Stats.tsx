@@ -3,13 +3,15 @@ import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import type { Stat } from '../client/siteApi';
 import { useScrollProgress } from '../motion';
-import { mono } from '../theme';
 import Section from './Section';
 
 // px units on purpose: in MUI sx a bare 1 means 100%.
 const srOnly = { position: 'absolute', width: '1px', height: '1px', m: '-1px', p: 0, border: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' } as const;
 const HUES = ['#0B63CE', '#D9822B', '#0F9D7A', '#C2407A', '#7C4DDB'];
 const NUMERIC = /^(\d+)(.*)$/;
+
+/** A stat with a number to count up, as opposed to a credential like TS/SCI, which is shown beside the name. */
+export const isFigure = (s: Stat) => NUMERIC.test(s.value);
 
 /**
  * A figure tied to scroll: "15+" counts up as the row scrolls into view and back down if you scroll
@@ -26,12 +28,11 @@ function Scrubbed({ value, t }: { value: string; t: number }) {
   );
 }
 
-/** Chapter 03: the resume's headline figures in one compact row, plus credentials as small badges. */
+/** Chapter 03: the resume's headline figures in one compact row. */
 export default function Stats({ stats }: { stats: Stat[] }) {
   // Finish counting by the time the row is a little past the middle of the screen.
   const [ref, t] = useScrollProgress<HTMLDListElement>(0.6);
-  const figures = stats.filter((s) => NUMERIC.test(s.value));
-  const badges = stats.filter((s) => !NUMERIC.test(s.value));
+  const figures = stats.filter(isFigure);
   return (
     <Section id="numbers" title="In numbers" n="Chapter 03">
       <Box
@@ -57,16 +58,6 @@ export default function Stats({ stats }: { stats: Stat[] }) {
           );
         })}
       </Box>
-      {badges.length ? (
-        <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, mt: 4, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-          {badges.map((s) => (
-            <Box component="li" key={s.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.5, py: 0.75, border: 1, borderColor: 'divider', borderRadius: 99, fontSize: 14, color: 'text.secondary' }}>
-              <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{s.value}</Box>
-              {s.label}
-            </Box>
-          ))}
-        </Box>
-      ) : null}
     </Section>
   );
 }

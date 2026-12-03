@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from './App';
 import { caseStudyHref } from './components/Projects';
+import { isFigure } from './components/Stats';
 import { content } from './content';
 import { makeStore } from './store/store';
 import { API, received, server } from './test/server';
@@ -192,8 +193,20 @@ describe('Story navigation', () => {
   it('shows the headline figures in their own chapter', () => {
     renderApp();
     const numbers = screen.getByRole('region', { name: 'In numbers' });
-    for (const s of content.stats ?? []) {
+    for (const s of (content.stats ?? []).filter(isFigure)) {
       expect(within(numbers).getByText(s.label)).toBeInTheDocument();
+    }
+  });
+
+  it('shows the clearance next to the name, not in the numbers', () => {
+    renderApp();
+    const hero = document.getElementById('top')!;
+    const badges = within(hero).getByRole('list', { name: 'Credentials' });
+    const clearances = (content.stats ?? []).filter((s) => !isFigure(s));
+    expect(clearances.length).toBeGreaterThan(0);
+    for (const c of clearances) {
+      expect(within(badges).getByText(c.value)).toBeInTheDocument();
+      expect(within(screen.getByRole('region', { name: 'In numbers' })).queryByText(c.label)).toBeNull();
     }
   });
 
@@ -239,7 +252,7 @@ describe('Scrollytelling', () => {
   it('gives screen readers every figure in full, whatever the scroll position', () => {
     renderApp();
     const numbers = screen.getByRole('region', { name: 'In numbers' });
-    for (const s of content.stats ?? []) {
+    for (const s of (content.stats ?? []).filter(isFigure)) {
       // The animated copy is aria-hidden; the full value is always there for assistive tech.
       expect(within(numbers).getAllByText(s.value, { ignore: '[aria-hidden="true"]' })).toHaveLength(1);
     }
