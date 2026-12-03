@@ -21,7 +21,7 @@ export default function Writing({ articles }: { articles: Article[] }) {
             </Typography>
             {a.summary ? <Typography color="text.secondary" sx={{ maxWidth: '62ch', textWrap: 'pretty' }}>{a.summary}</Typography> : null}
             {a.url.startsWith(OWN_SITE) ? (
-              <TextLink href={a.url.slice(OWN_SITE.length - 1)} sx={{ alignSelf: 'flex-start' }}>Read the case study</TextLink>
+              <TextLink href={a.url.slice(OWN_SITE.length - 1)} sx={{ alignSelf: 'flex-start' }}>Read more</TextLink>
             ) : (
               <TextLink href={a.url} external sx={{ alignSelf: 'flex-start' }}>Read on {a.source || 'the web'}</TextLink>
             )}

@@ -141,7 +141,7 @@ function ReadLinks({ project: p }: { project: Project }) {
       />
     );
   }
-  if (study) return <TextLink href={study}>Read the case study</TextLink>;
+  if (study) return <TextLink href={study}>Read more</TextLink>;
   if (article) return <TextLink href={article} external>Read the write-up</TextLink>;
   return null;
 }
