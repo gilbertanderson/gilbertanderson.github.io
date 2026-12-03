@@ -13,7 +13,7 @@ const TAGLINES: Record<string, string> = {
   work: "What I've shipped",
   about: 'How I work',
   numbers: 'Ten years, by the numbers',
-  experience: 'Army, FBI, Navy and AI',
+  story: 'From Geek Squad to UI lead and AI',
   tools: 'The toolkit',
   contact: "Let's talk",
 };

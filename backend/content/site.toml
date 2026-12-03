@@ -644,6 +644,47 @@ match = ["\\bLLM", "Claude", "GPT", "generative AI", "Bedrock"]
 name = "Scrum"
 match = ["Scrum"]
 
+# The career arc above the timeline: five acts the chart zooms through as you scroll.
+# `match` is a list of regexes tested against each role's company; matching roles light up.
+[[story_acts]]
+title = "Foundations"
+years = "2009 to 2016"
+start = 2009
+end = 2016
+body = "I started out fixing computers with Best Buy's Geek Squad and testing games in Electronic Arts' compatibility lab, and in 2012 I co-founded StrikeWorks to build websites on the side. The Air National Guard and a run of IT consulting jobs, including SharePoint development for the Marine Forces Reserve, taught me what it takes to keep systems running for people who are counting on them."
+match = ["^Best Buy", "Electronic Arts", "Air National Guard", "^StrikeWorks$", "Marine Forces Reserve", "Modis", "SmartSource", "Criterion", "Coca-Cola", "PRO Unlimited", "Lafayette", "Premium Parking"]
+
+[[story_acts]]
+title = "Becoming a software engineer"
+years = "2016 to 2019"
+start = 2016
+end = 2019
+body = "GE Digital was my first full-time software engineering role, building for GE Transportation and GE Oil & Gas, and from there I moved into defense work as a Java developer for the Army's Human Resources Command. At the Defense Intelligence Agency I led development and served as Scrum Master, which I think is where I started caring as much about how a team ships as about what it ships."
+match = ["GE Digital", "Army", "7 Generation", "Universal Consulting", "\\(DIA\\)", "\\(DISA\\)"]
+
+[[story_acts]]
+title = "Federal UI and UX"
+years = "2019 to 2021"
+start = 2019
+end = 2021
+body = "For the next couple of years I moved back and forth between building and designing, developing software for the FBI, leading engineering at the National Geospatial-Intelligence Agency, and doing UX design for Jacobs and the Treasury Department. Working on both sides of that handoff is a big part of why I now design interfaces and build the software behind them."
+match = ["^Federal Bureau of Investigation \\(FBI\\)$", "Jacobs", "\\(NGA\\)", "Treasury", "Mobomo", "Fusion92", "Quad22"]
+
+[[story_acts]]
+title = "Senior and lead roles"
+years = "2021 to 2025"
+start = 2021
+end = 2025
+body = "I took on senior and lead roles across the Navy, Homeland Security, the Defense Threat Reduction Agency and the FBI's CJIS Division, and spent most of a year as a technical producer at Plarium, a game studio. A lot of that work was turning analyst workflows into self-service tools, the dashboards and search, filter and export screens that people lean on every day."
+match = ["\\(Navy\\)", "\\(DHS\\)", "Plarium", "\\(DTRA\\)", "CJIS", "^GE Transportation"]
+
+[[story_acts]]
+title = "Now: UI lead and AI"
+years = "2026 to today"
+start = 2026
+body = "Today I'm a senior software engineer and UI team lead at CACI, embedded with a U.S. Navy program, and I run StrikeWorks Studio alongside it. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
+match = ["^CACI", "StrikeWorks Studio"]
+
 [[experience]]
 company = "CACI International Inc"
 sector = "defense"

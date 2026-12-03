@@ -172,7 +172,7 @@ def render_case_study(content: SiteContent, project: Project, next_project: Proj
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="home" href="/">{E(site.name)}</a>
-  <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#experience">Story</a><a href="/#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#story">Story</a><a href="/#contact">Contact</a></nav>
 </header>
 <main id="main">
   <p class="kicker">Case study · {E(project.kind)}</p>

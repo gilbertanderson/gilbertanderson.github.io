@@ -7,6 +7,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import type { SiteContent } from './client/siteApi';
 import { CONTACT_ENABLED } from './config';
 import About from './components/About';
+import CareerArc from './components/CareerArc';
 import Contact from './components/Contact';
 import Experience from './components/Experience';
 import Footer from './components/Footer';
@@ -26,7 +27,7 @@ type Props = { content: SiteContent; contactEnabled?: boolean };
 const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
 export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props) {
-  const { site, links, projects, experience, stats, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts } = content;
+  const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts } = content;
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
   // Follow the visitor's browser theme; browsers that report no preference get dark.
@@ -60,6 +61,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
         <Projects projects={projects} />
         {site.bio ? <About bio={site.bio} /> : null}
         {stats?.length ? <Stats stats={stats} /> : null}
+        {story_acts?.length && experience?.length ? <CareerArc acts={story_acts} roles={experience} /> : null}
         {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} /> : null}
         {writing?.length ? <Writing articles={writing} /> : null}
         <Tools groups={tools} skills={core_skills} credentials={credentials} />

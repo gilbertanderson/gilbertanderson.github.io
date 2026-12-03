@@ -193,6 +193,27 @@ describe('Story navigation', () => {
   });
 });
 
+describe('Scrollytelling', () => {
+  it('tells the career as acts, each with its years and story', () => {
+    renderApp();
+    const story = screen.getByRole('region', { name: 'The story so far' });
+    const acts = within(story).getByRole('list', { name: 'Career acts' });
+    for (const act of content.story_acts ?? []) {
+      expect(within(acts).getByRole('heading', { level: 3, name: act.title })).toBeInTheDocument();
+      expect(within(acts).getByText(act.body)).toBeInTheDocument();
+    }
+  });
+
+  it('gives screen readers every figure in full, whatever the scroll position', () => {
+    renderApp();
+    const numbers = screen.getByRole('region', { name: 'In numbers' });
+    for (const s of content.stats ?? []) {
+      // The animated copy is aria-hidden; the full value is always there for assistive tech.
+      expect(within(numbers).getAllByText(s.value, { ignore: '[aria-hidden="true"]' })).toHaveLength(1);
+    }
+  });
+});
+
 describe('Contact form', () => {
   it('sends the message through the API and confirms', async () => {
     renderApp();

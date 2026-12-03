@@ -155,6 +155,30 @@ class SkillTrack(Strict):
         return v
 
 
+class StoryAct(Strict):
+    """One act of the career arc: the timeline zooms to these years and lights up the matching roles."""
+
+    title: str = Field(min_length=1)
+    years: str = Field(min_length=1, description="Display text, e.g. '2016 to 2019'.")
+    start: int = Field(ge=1990, le=2100, description="First year the camera frames.")
+    end: int | None = Field(default=None, ge=1990, le=2100, description="Last year framed; leave out for 'to today'.")
+    body: str = Field(min_length=1)
+    match: list[str] = Field(min_length=1, description="Regular expressions tested against each role's company; matching roles light up.")
+
+    @field_validator("match")
+    @classmethod
+    def _patterns_compile(cls, v: list[str]) -> list[str]:
+        for pattern in v:
+            re.compile(pattern)
+        return v
+
+    @model_validator(mode="after")
+    def _years_in_order(self) -> "StoryAct":
+        if self.end is not None and self.end < self.start:
+            raise ValueError(f"act '{self.title}' ends before it starts")
+        return self
+
+
 class Article(Strict):
     title: str = Field(min_length=1)
     summary: str = ""
@@ -189,6 +213,7 @@ class SiteContent(Strict):
     experience: list[Role] = []
     stats: list[Stat] = []
     skill_tracks: list[SkillTrack] = []
+    story_acts: list[StoryAct] = []
     tools: list[ToolGroup]
     core_skills: list[SkillLevel] = []
     credentials: list[ToolGroup] = []

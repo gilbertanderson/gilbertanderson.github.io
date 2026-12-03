@@ -128,6 +128,18 @@ export type SkillTrack = {
   /** Case-sensitive regular expressions tested against each role's titles, notes and highlights. */
   match: string[];
 };
+export type StoryAct = {
+  title: string;
+  /** Display text, e.g. '2016 to 2019'. */
+  years: string;
+  /** First year the camera frames. */
+  start: number;
+  /** Last year framed; leave out for 'to today'. */
+  end?: number | null;
+  body: string;
+  /** Regular expressions tested against each role's company; matching roles light up. */
+  match: string[];
+};
 export type ToolGroup = {
   group: string;
   items: string[];
@@ -171,6 +183,7 @@ export type SiteContent = {
   experience?: Role[];
   stats?: Stat[];
   skill_tracks?: SkillTrack[];
+  story_acts?: StoryAct[];
   tools: ToolGroup[];
   core_skills?: SkillLevel[];
   credentials?: ToolGroup[];

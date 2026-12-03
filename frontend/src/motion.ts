@@ -6,7 +6,7 @@ export const CHAPTERS = [
   { id: 'work', label: 'Work', hue: '#7C4DDB' },
   { id: 'about', label: 'About', hue: '#0F9D7A' },
   { id: 'numbers', label: 'Numbers', hue: '#D9822B' },
-  { id: 'experience', label: 'Story', hue: '#0B63CE' },
+  { id: 'story', label: 'Story', hue: '#0B63CE' },
   { id: 'tools', label: 'Skills', hue: '#C2407A' },
   { id: 'contact', label: 'Contact', hue: '#0F9D7A' },
 ] as const;
@@ -90,3 +90,69 @@ export function useInView<T extends Element>(threshold = 0) {
 
 /** The easing every story animation shares. */
 export const EASE = 'cubic-bezier(.2,.8,.2,1)';
+
+/**
+ * Scrollytelling: which of a list of steps is crossing the middle of the screen. Each step registers
+ * with `stepRef(i)`. Keyboard focus inside a step also makes it active, so tabbing reads like scrolling.
+ * Without IntersectionObserver (tests, old browsers) the first step stays active.
+ */
+export function useActiveStep(count: number) {
+  const [active, setActive] = useState(0);
+  const els = useRef<(HTMLElement | null)[]>([]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' },
+    );
+    els.current.slice(0, count).forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, [count]);
+  const stepRef = (i: number) => (el: HTMLElement | null) => {
+    els.current[i] = el;
+    if (el) el.dataset.step = String(i);
+  };
+  const onFocusStep = (i: number) => () => setActive(i);
+  return { active, stepRef, onFocusStep };
+}
+
+/**
+ * How far an element has travelled through the viewport: 0 as its top enters from the bottom, 1 once
+ * its bottom leaves the top (or set `end` to finish sooner). Frame-throttled; returns 1 with reduced
+ * motion or without a DOM, so anything driven by it shows its final state.
+ */
+export function useScrollProgress<T extends HTMLElement>(end = 1) {
+  const ref = useRef<T>(null);
+  const [progress, setProgress] = useState(() => (typeof window === 'undefined' || prefersReducedMotion() ? 1 : 0));
+  useEffect(() => {
+    if (prefersReducedMotion() || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      setProgress(1);
+      return;
+    }
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const travelled = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+      setProgress(Math.min(1, Math.max(0, travelled / end)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [end]);
+  return [ref, progress] as const;
+}
