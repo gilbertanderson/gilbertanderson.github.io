@@ -114,8 +114,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
                 {p.demos?.length ? (
                   <ChoiceMenu label="Try it" choices={p.demos.map((d) => ({ label: d.label, hint: d.hint ?? undefined, href: d.url, external: true }))} />
                 ) : null}
-                {caseStudyHref(p) ? <TextLink href={caseStudyHref(p)!}>Read the case study</TextLink> : null}
-                {p.article_url && p.article_url !== caseStudyHref(p) ? <TextLink href={p.article_url} external>Read the write-up</TextLink> : null}
+                <ReadLinks project={p} />
               </Stack>
             </Stack>
           </Reveal>
@@ -123,6 +122,27 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
       </Box>
     </Box>
   );
+}
+
+/** The case study and the write-up share one "Read more" menu, like "Try it" and "Resume". With only one of them it stays a plain link. */
+function ReadLinks({ project: p }: { project: Project }) {
+  const study = caseStudyHref(p);
+  const article = p.article_url && p.article_url !== study ? p.article_url : null;
+  if (study && article) {
+    const host = /medium\.com/.test(article) ? 'on Medium' : 'external article';
+    return (
+      <ChoiceMenu
+        label="Read more"
+        choices={[
+          { label: 'Case study', hint: 'on this site', href: study },
+          { label: 'Write-up', hint: host, href: article, external: true },
+        ]}
+      />
+    );
+  }
+  if (study) return <TextLink href={study}>Read the case study</TextLink>;
+  if (article) return <TextLink href={article} external>Read the write-up</TextLink>;
+  return null;
 }
 
 export default function Projects({ projects }: { projects: Project[] }) {
