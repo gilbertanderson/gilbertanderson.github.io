@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import HowBuilt from './components/HowBuilt';
 import LinkedInPosts from './components/LinkedInPosts';
+import Questions from './components/Questions';
 import Profile from './components/Profile';
 import Projects from './components/Projects';
 import Stats, { isFigure } from './components/Stats';
@@ -27,7 +28,7 @@ type Props = { content: SiteContent; contactEnabled?: boolean };
 const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
 export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props) {
-  const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts } = content;
+  const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts, questions } = content;
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
   // Follow the visitor's browser theme; browsers that report no preference get dark.
@@ -67,6 +68,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
         <Tools groups={tools} skills={core_skills} credentials={credentials} />
         {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}
         {linkedin_posts?.length ? <LinkedInPosts posts={linkedin_posts} profile={linkedinProfile} /> : null}
+        {questions?.length ? <Questions questions={questions} /> : null}
         <Contact contact={contact} links={links} formEnabled={contactEnabled} />
       </Box>
       <Footer name={site.name} />

@@ -623,6 +623,28 @@
         ],
         "title": "Project"
       },
+      "Question": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Answer",
+            "description": "Separate paragraphs with a blank line."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "title": "Question"
+      },
       "Role": {
         "properties": {
           "company": {
@@ -912,6 +934,14 @@
                 "type": "null"
               }
             ]
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/Question"
+            },
+            "type": "array",
+            "title": "Questions",
+            "default": []
           },
           "contact": {
             "$ref": "#/components/schemas/ContactSection"

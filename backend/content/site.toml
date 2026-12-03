@@ -1245,6 +1245,31 @@ points = [
   "Claude's large language models assisted with development, including code, tests and content, with every change reviewed before it shipped.",
 ]
 
+# Questions people ask, answered in my own words. Shown near the bottom of the page, above Contact.
+[[questions]]
+question = "What are you passionate about?"
+answer = """
+I'm passionate about making technology a little less technically difficult for the people who depend on it. A lot of my career has been spent next to analysts and operators who were waiting on an engineer to pull a report or fix a screen, and I get real satisfaction out of turning that into a tool they can use on their own.
+
+Lately that has grown to include AI, because I think tools like Claude and GPT, used carefully and with a person in charge of what ships, can take a lot of the busywork off a team's plate. I also still love games and building things for fun, which is where side projects like Terminal Guidance came from.
+"""
+
+[[questions]]
+question = "Tell us about your current responsibilities."
+answer = """
+Right now I'm a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program. Day to day I lead the UI side of a React and TypeScript app with a Go backend, which means building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything is tested with Playwright before it goes out through Jenkins.
+
+I also build the Grafana dashboards and self-service portals that let Navy stakeholders find and export their own data, and I've been helping bring generative AI into our workflow and teaching my team and CACI's knowledge groups how to use it well. Alongside that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
+"""
+
+[[questions]]
+question = "Tell us about yourself."
+answer = """
+I'm a frontend and full-stack engineer with more than ten years of building secure, data-driven applications for the Department of Defense and the Intelligence Community. I got my start fixing computers with Geek Squad and testing games at Electronic Arts, served in the Air National Guard, and worked my way from IT support into software engineering, UX and eventually leading UI teams.
+
+I'm a Certified ScrumMaster and Certified Scrum Professional, and I hold an active TS/SCI clearance with CI polygraph. I like working closely with the people who use what I build, and I tend to judge my work by whether it made their day a little easier.
+"""
+
 [contact]
 heading = "Let’s build something."
 blurb = "Send a note about a role, a project or a question, and I’ll get back to you."

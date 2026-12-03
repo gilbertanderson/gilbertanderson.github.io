@@ -193,6 +193,11 @@ class LinkedInPost(Strict):
     context: str = Field(default="", description="Optional one-line note, e.g. what the post is reposting.")
 
 
+class Question(Strict):
+    question: str = Field(min_length=1)
+    answer: str = Field(min_length=1, description="Separate paragraphs with a blank line.")
+
+
 class HowBuilt(Strict):
     heading: str = Field(min_length=1)
     blurb: str = ""
@@ -220,6 +225,7 @@ class SiteContent(Strict):
     writing: list[Article] = []
     linkedin_posts: list[LinkedInPost] = []
     how_built: HowBuilt | None = None
+    questions: list[Question] = []
     contact: ContactSection
 
     @model_validator(mode="after")
