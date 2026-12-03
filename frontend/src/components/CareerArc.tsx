@@ -59,11 +59,11 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
         sx={{
           fontFamily: '"Space Grotesk", sans-serif',
           fontWeight: 700,
-          fontSize: 'clamp(44px, 7vw, 104px)',
+          fontSize: still ? { xs: 32, md: 'clamp(44px, 5vw, 72px)' } : 'clamp(44px, 7vw, 104px)',
           lineHeight: 1,
           letterSpacing: '-0.04em',
           color: 'text.primary',
-          mb: 1.5,
+          mb: still ? 1 : 1.5,
           whiteSpace: 'nowrap',
           display: 'flex',
           alignItems: 'center',
@@ -134,14 +134,14 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
 function StepCard({ act, index, count }: { act: StoryAct; index: number; count: number }) {
   const hue = ACT_HUES[index % ACT_HUES.length];
   return (
-    <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderTop: `3px solid ${hue}`, borderRadius: '10px', p: { xs: 2.5, md: 3.5 }, maxWidth: 460, boxShadow: { xs: '0 10px 30px rgba(0,0,0,.12)', md: 'none' } }}>
+    <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderTop: `3px solid ${hue}`, borderRadius: '10px', p: { xs: 2.5, md: 3.5 }, maxWidth: { md: 460 } }}>
       <Typography sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', mb: 1 }}>
         Act {index + 1} of {count} · {act.years}
       </Typography>
-      <Typography variant="h3" component="h3" sx={{ fontSize: { xs: 26, md: 32 }, mb: 1.5 }}>
+      <Typography variant="h3" component="h3" sx={{ fontSize: { xs: 24, md: 32 }, mb: 1.25 }}>
         {act.title}
       </Typography>
-      <Typography color="text.secondary" sx={{ textWrap: 'pretty' }}>{act.body}</Typography>
+      <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 16, md: '1.0625rem' } }}>{act.body}</Typography>
     </Box>
   );
 }
@@ -154,8 +154,16 @@ function StepCard({ act, index, count }: { act: StoryAct; index: number; count: 
 export default function CareerArc({ acts, roles }: Props) {
   const { spans, lanes } = useMemo(() => layout(roles), [roles]);
   const { active, stepRef } = useActiveStep(acts.length);
+  // Pinning needs room for the chart and a card side by side. On phones (and with reduced motion)
+  // each act gets its own still chart instead, so long copy never covers the chart.
   const [still, setStill] = useState(false);
-  useEffect(() => setStill(prefersReducedMotion()), []);
+  useEffect(() => {
+    const narrow = window.matchMedia?.('(max-width: 899.95px)');
+    const update = () => setStill(prefersReducedMotion() || Boolean(narrow?.matches));
+    update();
+    narrow?.addEventListener?.('change', update);
+    return () => narrow?.removeEventListener?.('change', update);
+  }, []);
   if (!acts.length || !spans.length) return null;
   const from = Math.floor(Math.min(...spans.map((s) => s.start)) / 12) * 12;
   const total = Math.ceil(Math.max(...spans.map((s) => s.end)) / 12) * 12 - from;
@@ -180,11 +188,15 @@ export default function CareerArc({ acts, roles }: Props) {
     return (
       <Box component="section" id="story" aria-labelledby="story-h" sx={{ borderTop: 1, borderColor: 'divider', scrollMarginTop: '60px' }}>
         {header}
-        <Wrap sx={{ pb: 10, display: 'grid', gap: 8 }}>
+        <Wrap component="ol" aria-label="Career acts" sx={{ listStyle: 'none', m: '0 auto', pb: { xs: 6, md: 10 }, display: 'grid', gap: { xs: 5, md: 8 } }}>
           {acts.map((act, i) => (
-            <Box key={act.title} sx={{ display: 'grid', gap: 3, gridTemplateColumns: { md: 'minmax(0, 5fr) minmax(0, 7fr)' }, alignItems: 'center' }}>
-              <StepCard act={act} index={i} count={acts.length} />
-              <ArcStage act={act} actIndex={i} {...stage} still />
+            <Box component="li" key={act.title} sx={{ display: 'grid', gap: { xs: 2, md: 3 }, gridTemplateColumns: { md: 'minmax(0, 5fr) minmax(0, 7fr)' }, alignItems: 'center' }}>
+              <Box sx={{ order: { xs: 1, md: 2 }, minWidth: 0 }}>
+                <ArcStage act={act} actIndex={i} {...stage} still />
+              </Box>
+              <Box sx={{ order: { xs: 2, md: 1 }, minWidth: 0 }}>
+                <StepCard act={act} index={i} count={acts.length} />
+              </Box>
             </Box>
           ))}
         </Wrap>

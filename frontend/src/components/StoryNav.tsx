@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
@@ -73,8 +74,27 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
  * a tick, the filled track is how far the story has been read, and the label names the chapter.
  * It slides up once the reader leaves the intro.
  */
+/** True while the reader is scrolling down, so a floating bar can step out of the way of the text. */
+function useScrollingDown() {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setDown(y > last);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  return down;
+}
+
 export function StoryScrubber({ progress, active }: Props) {
-  const visible = active > 0 || progress > 0.04;
+  const down = useScrollingDown();
+  // Out of the way while reading down the page; back as soon as the reader scrolls up, or at the end.
+  const visible = (active > 0 || progress > 0.04) && (!down || progress > 0.97);
   const last = CHAPTERS.length - 1;
   return (
     <Box
