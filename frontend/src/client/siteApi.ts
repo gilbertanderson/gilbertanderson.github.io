@@ -169,6 +169,11 @@ export type HowBuilt = {
   blurb?: string;
   points: string[];
 };
+export type Question = {
+  question: string;
+  /** Separate paragraphs with a blank line. */
+  answer: string;
+};
 export type ContactSection = {
   heading: string;
   blurb?: string;
@@ -190,6 +195,7 @@ export type SiteContent = {
   writing?: Article[];
   linkedin_posts?: LinkedInPost[];
   how_built?: HowBuilt | null;
+  questions?: Question[];
   contact: ContactSection;
 };
 export type ContactReceipt = {

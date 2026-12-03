@@ -259,6 +259,17 @@ describe('Scrollytelling', () => {
   });
 });
 
+describe('Questions', () => {
+  it('answers each question in its own words section', () => {
+    renderApp();
+    const region = screen.getByRole('region', { name: 'In my own words' });
+    expect(content.questions?.length).toBeGreaterThan(0);
+    for (const q of content.questions ?? []) {
+      expect(within(region).getByText(q.question)).toBeInTheDocument();
+    }
+  });
+});
+
 describe('Contact form', () => {
   it('sends the message through the API and confirms', async () => {
     renderApp();
