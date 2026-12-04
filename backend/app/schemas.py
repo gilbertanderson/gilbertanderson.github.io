@@ -76,7 +76,7 @@ class Project(Strict):
     kind: str = Field(min_length=1, description="Short category tag, e.g. 'React'.")
     description: str = Field(min_length=1)
     url: HttpUrl | None = Field(default=None, description="Repository or live link; leave out for unreleased work.")
-    category: Literal["design", "development"] = "development"
+    category: Literal["design", "development", "games"] = "development"
     link_label: str = "View on GitHub"
     demos: list[Demo] = Field(default=[], description="Playable or live versions; two or more appear as a Try it menu.")
     article_url: HttpUrl | None = Field(default=None, description="Optional write-up, e.g. a blog post about the project.")

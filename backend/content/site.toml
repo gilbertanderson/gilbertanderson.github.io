@@ -384,6 +384,7 @@ body = "Like Share Crops, every screen talks to one API module. Here it's backed
 
 [[projects]]
 title = "Share Crops"
+category = "design"
 kind = "Web app"
 description = "A neighborhood produce swap app where people list homegrown produce, herbs, eggs and honey, propose trades, message each other and rate the exchange, with a list of what's most requested nearby. The full-stack version runs on React, Hono, Supabase Postgres and Firebase Auth; the demo here is the same app rebuilt to run entirely in the browser, with simulated neighbors who answer your offers and messages. Tested to Section 508 and for security with 17 automated tests."
 url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/sharecrops"
@@ -398,6 +399,7 @@ summary = "A neighborhood produce swap: list what you grow, propose trades, mess
 
 [[projects]]
 title = "Disaster Drive"
+category = "games"
 kind = "Unity game"
 description = "An endless-driving game built with Unity 6 and C#. Procedural generation creates infinite, unique track segments, object recycling sustains 60+ FPS on mid-range hardware, and an MCP-based AI pipeline automates unit testing and editor scripting."
 url = "https://github.com/gilbertanderson/Disaster-Drive-Game"
@@ -492,6 +494,7 @@ body = "The converter on this site runs the theme-convert rules in your browser,
 
 [[projects]]
 title = "Terminal Guidance"
+category = "games"
 kind = "VR game site"
 description = "A VR flight simulation game website with a career path from military aviation to space exploration, inspired by Victor Glover, who piloted NASA's Orion spacecraft on the Artemis II mission around the Moon. It uses a dark aerospace theme with blue and orange accents."
 url = "https://github.com/gilbertanderson/MockGameWebsite-VR-TerminalGuidance"
@@ -534,6 +537,7 @@ body = "The pages were exported from Figma Make as a React app. To host it on th
 
 [[projects]]
 title = "Stormers: The Two Ships"
+category = "games"
 kind = "Browser game"
 description = "A playable slice of Stormers, a top-down tactical game in development: lay a plan for your boarding party, then press Space and watch it work or fall apart. Two browser builds of the Two Ships mission from the Unity prototype: a three.js version with the full deck, and a smaller Canvas 2D version with pry, axe, powder keg and smoke."
 url = "https://github.com/gilbertanderson/stormers-mvp"

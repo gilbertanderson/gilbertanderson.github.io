@@ -84,7 +84,7 @@ export type Project = {
   description: string;
   /** Repository or live link; leave out for unreleased work. */
   url?: string | null;
-  category?: "design" | "development";
+  category?: "design" | "development" | "games";
   link_label?: string;
   /** Playable or live versions; two or more appear as a Try it menu. */
   demos?: Demo[];

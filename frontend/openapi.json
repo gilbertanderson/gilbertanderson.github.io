@@ -531,7 +531,8 @@
             "type": "string",
             "enum": [
               "design",
-              "development"
+              "development",
+              "games"
             ],
             "title": "Category",
             "default": "development"
