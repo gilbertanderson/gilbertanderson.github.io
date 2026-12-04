@@ -11,7 +11,7 @@ type Props = {
   label: string;
   choices: Choice[];
   fontSize?: number;
-  /** 'button' renders a solid button with a download icon, for the main call to action. */
+  /** 'button' renders a solid button with a download icon on the right, for the main call to action. */
   look?: 'link' | 'button';
 };
 
@@ -82,8 +82,7 @@ export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: 
                 'aria-expanded': open ? ('true' as const) : undefined,
                 onClick: (e: MouseEvent<HTMLElement>) => setAnchor(e.currentTarget),
               })}
-          startIcon={<Download width={18} height={18} />}
-          endIcon={single ? undefined : <ArrowDown width={14} height={14} />}
+          endIcon={<Download width={18} height={18} />}
           sx={buttonLook}
         >
           {label}
