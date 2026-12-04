@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import Box from '@mui/material/Box';
 import { useColorScheme } from '@mui/material/styles';
 import { COLS, ORIENTATIONS, ROWS, clamp01, easeOut, monogram, rowsCompletedBy, schedule, tileWall } from '../blocks';
 import { CHAPTERS, prefersReducedMotion } from '../motion';
 import { mono } from '../theme';
-import { WALL_ROWS } from '../blocks';
+import { INV } from './Contact';
 
 const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
 const CONTACT = CHAPTER_IDS.indexOf('contact');
@@ -78,9 +78,29 @@ export default function BlocksBackground() {
       const progress = ranges.map(({ start, end }) => clamp01((y - start) / (end - start)));
       const active = ranges.reduce((acc, r, i) => (y >= r.start ? i : acc), 0);
 
+      // The dark bands at the bottom are half see-through: paint their solid colour here, under them,
+      // so they stay as dark as before while the blocks show through. Blocks inside a band are drawn
+      // stronger, since the band covers half of what is drawn under it.
+      let bandTop = Infinity;
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = dark ? INV.bgDark : INV.bg;
+      document.querySelectorAll<HTMLElement>('[data-blocks-band]').forEach((band) => {
+        const r = band.getBoundingClientRect();
+        if (r.bottom <= 0 || r.top >= vh) return;
+        ctx.fillRect(0, r.top, vw, r.height);
+        bandTop = Math.min(bandTop, r.top);
+      });
+      const inBand = (py: number) => py + cell / 2 >= bandTop;
+      document.documentElement.dataset.blocksBands = 'on';
+
       const square = (x: number, row: number, hue: string, fill: number, line: number) => {
         const px = left + x * cell;
         const py = bottom - (row + 1) * cell;
+        if (inBand(py)) {
+          // Capped so text over the board keeps its contrast (checked against the band's grey text).
+          fill = Math.min(0.24, fill * 3 + 0.08);
+          line = Math.min(0.3, line * 2 + 0.1);
+        }
         ctx.globalAlpha = Math.min(1, fill * strength);
         ctx.fillStyle = hue;
         ctx.fillRect(px + 1, py + 1, cell - 2, cell - 2);
@@ -91,8 +111,8 @@ export default function BlocksBackground() {
       };
 
       // The well: a faint open-topped frame.
-      ctx.globalAlpha = 0.12 * strength;
-      ctx.strokeStyle = dark ? '#FFFFFF' : '#000000';
+      ctx.globalAlpha = (inBand(bottom - cell) ? 0.18 : 0.12) * strength;
+      ctx.strokeStyle = dark || inBand(bottom - cell) ? '#FFFFFF' : '#000000';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(left - 0.5, top);
@@ -107,7 +127,7 @@ export default function BlocksBackground() {
       ctx.clip();
 
       const reveal = still ? (active >= CONTACT ? 1 : 0) : clamp01((progress[CONTACT] - 0.15) / 0.5);
-      const accent = dark ? '#6CB2FF' : '#0B63CE';
+      const accent = dark || inBand(bottom - cell * 6) ? INV.acc : '#0B63CE';
       let rowsDone = 0;
       let next: (typeof plan.pieces)[number] | undefined;
 
@@ -142,7 +162,7 @@ export default function BlocksBackground() {
       // A mission-control style readout above the well, on wider screens only.
       if (!phone && vw >= 900) {
         ctx.globalAlpha = (dark ? 0.62 : 0.55);
-        ctx.fillStyle = dark ? '#FFFFFF' : '#000000';
+        ctx.fillStyle = dark || inBand(top - cell * 2 - 30) ? '#FFFFFF' : '#000000';
         ctx.font = `500 11px ${mono}`;
         ctx.textBaseline = 'bottom';
         const chapter = CHAPTERS[active];
@@ -174,6 +194,7 @@ export default function BlocksBackground() {
       window.removeEventListener('scroll', request);
       window.removeEventListener('resize', request);
       window.removeEventListener('load', request);
+      delete document.documentElement.dataset.blocksBands;
       if (frame) cancelAnimationFrame(frame);
     };
   }, [dark, plan]);
@@ -189,66 +210,3 @@ export default function BlocksBackground() {
   );
 }
 
-/**
- * The finished wall as a small sign-off in the contact band: every piece in its chapter colour, and
- * the "GA" monogram lighting up once it scrolls into view. Decorative, so hidden from screen readers.
- */
-export function FinishedWall({ accent, cell = 9 }: { accent: string; cell?: number }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [lit, setLit] = useState(0);
-  const plan = useMemo(() => ({ pieces: schedule(tileWall(), CHAPTER_IDS), letters: monogram() }), []);
-
-  // Light the monogram once the wall is on screen; instantly with reduced motion.
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el) return;
-    if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
-      setLit(1);
-      return;
-    }
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const tick = (now: number) => {
-        const t = clamp01((now - t0) / 1100);
-        setLit(easeOut(t));
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = canvas.current;
-    const ctx = el?.getContext('2d');
-    if (!el || !ctx) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = COLS * cell;
-    const h = WALL_ROWS * cell;
-    el.width = w * dpr;
-    el.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    for (const piece of plan.pieces) {
-      for (const [x, r] of piece.cells) {
-        const on = plan.letters.has(`${x},${r}`) ? lit : 0;
-        const hue = on > 0 ? accent : CHAPTERS[piece.chapter].hue;
-        const px = x * cell;
-        const py = h - (r + 1) * cell;
-        ctx.globalAlpha = 0.14 + 0.86 * on;
-        ctx.fillStyle = hue;
-        ctx.fillRect(px + 1, py + 1, cell - 2, cell - 2);
-      }
-    }
-    ctx.globalAlpha = 1;
-  }, [accent, cell, lit, plan]);
-
-  return <Box component="canvas" ref={canvas} aria-hidden="true" data-testid="finished-wall" sx={{ display: 'block', width: COLS * cell, height: WALL_ROWS * cell }} />;
-}

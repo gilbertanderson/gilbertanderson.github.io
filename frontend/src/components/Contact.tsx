@@ -1,3 +1,4 @@
+import { alpha } from '@mui/material/styles';
 import { useState, type FormEvent } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -9,9 +10,13 @@ import { useSendContactMutation, type ContactSection, type Link } from '../clien
 import { mono } from '../theme';
 import { ArrowRight } from './Icons';
 import Wrap from './Wrap';
-import { FinishedWall } from './BlocksBackground';
 
 /** The contact band is dark in both color schemes, so it uses fixed colors. */
+/** The dark bands are half see-through; BlocksBackground paints their solid colour underneath, so the blocks show through. */
+export const BAND_ALPHA = 0.55;
+/** Set on <html> by BlocksBackground once it has painted the bands' solid colour; until then they stay solid. */
+export const BANDS_ON = '[data-blocks-bands="on"]';
+
 export const INV = { bg: '#101113', bgDark: '#17191D', fg: '#F4F4F1', mut: '#A9AAA4', line: '#3A3D44', acc: '#6CB2FF' } as const;
 
 type Props = { contact: ContactSection; links: Link[]; formEnabled: boolean };
@@ -64,9 +69,10 @@ export default function Contact({ contact, links, formEnabled }: Props) {
   return (
     <Box
       component="section"
+      data-blocks-band=""
       id="contact"
       aria-labelledby="contact-h"
-      sx={(theme) => ({ bgcolor: INV.bg, color: INV.fg, scrollMarginTop: '60px', ...theme.applyStyles('dark', { bgcolor: INV.bgDark }) })}
+      sx={(theme) => ({ bgcolor: INV.bg, color: INV.fg, scrollMarginTop: '60px', [`${BANDS_ON} &`]: { bgcolor: alpha(INV.bg, BAND_ALPHA) }, ...theme.applyStyles('dark', { bgcolor: INV.bgDark, [`${BANDS_ON} &`]: { bgcolor: alpha(INV.bgDark, BAND_ALPHA) } }) })}
     >
       <Wrap sx={{ pt: { xs: 8, md: 13 }, pb: { xs: 8, md: 12 }, display: 'flex', flexWrap: 'wrap', gap: '64px 72px' }}>
         <Stack spacing={3.5} sx={{ flex: '1 1 460px', minWidth: 0 }}>
@@ -114,14 +120,7 @@ export default function Contact({ contact, links, formEnabled }: Props) {
             ))}
           </Stack>
         </Stack>
-        {formEnabled ? (
-          <ContactForm />
-        ) : (
-          // The wall the background built while you scrolled, finished, with the monogram lit.
-          <Box sx={{ display: { xs: 'none', md: 'block' }, ml: 'auto', alignSelf: 'flex-end' }}>
-            <FinishedWall accent={INV.acc} cell={14} />
-          </Box>
-        )}
+        {formEnabled ? <ContactForm /> : null}
       </Wrap>
     </Box>
   );
