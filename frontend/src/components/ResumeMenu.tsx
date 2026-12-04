@@ -1,11 +1,11 @@
 import ChoiceMenu, { type Choice } from './ChoiceMenu';
 
-type Props = { pdf?: string | null; docx?: string | null; label?: string; fontSize?: number };
+type Props = { pdf?: string | null; docx?: string | null; label?: string; fontSize?: number; look?: 'link' | 'button' };
 
 /** One "Resume" control that lets the visitor pick the file format to download. */
-export default function ResumeMenu({ pdf, docx, label = 'Resume', fontSize }: Props) {
+export default function ResumeMenu({ pdf, docx, label = 'Resume', fontSize, look }: Props) {
   const choices: Choice[] = [];
   if (pdf) choices.push({ label: 'PDF', hint: 'best for reading and printing', href: pdf, download: true });
   if (docx) choices.push({ label: 'Word (.docx)', hint: 'editable', href: docx, download: true });
-  return <ChoiceMenu label={label} choices={choices} fontSize={fontSize} />;
+  return <ChoiceMenu label={label} choices={choices} fontSize={fontSize} look={look} />;
 }

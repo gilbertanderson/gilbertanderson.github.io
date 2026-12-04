@@ -1,12 +1,29 @@
 import { useId, useState, type MouseEvent } from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
+import Button from '@mui/material/Button';
 import MuiLink from '@mui/material/Link';
-import { ArrowDown } from './Icons';
+import { ArrowDown, Download } from './Icons';
 
 export type Choice = { label: string; href: string; hint?: string; download?: boolean; external?: boolean };
 
-type Props = { label: string; choices: Choice[]; fontSize?: number };
+type Props = {
+  label: string;
+  choices: Choice[];
+  fontSize?: number;
+  /** 'button' renders a solid button with a download icon, for the main call to action. */
+  look?: 'link' | 'button';
+};
+
+/** The hero's main call to action: a solid, high-contrast button with a download icon. */
+const buttonLook = {
+  minHeight: 52,
+  px: 3.25,
+  fontWeight: 600,
+  bgcolor: 'text.primary',
+  color: 'background.default',
+  '&:hover': { bgcolor: 'text.primary', opacity: 0.88 },
+} as const;
 
 const linkLook = (fontSize?: number) => ({
   display: 'inline-flex',
@@ -27,7 +44,7 @@ const linkLook = (fontSize?: number) => ({
  * An underlined text control that opens a small menu of choices, styled like the other
  * text links. With a single choice there is nothing to pick, so it renders a plain link.
  */
-export default function ChoiceMenu({ label, choices, fontSize }: Props) {
+export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: Props) {
   const id = useId();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
@@ -38,6 +55,43 @@ export default function ChoiceMenu({ label, choices, fontSize }: Props) {
     ...(c.download ? { download: true } : {}),
     ...(c.external ? { target: '_blank', rel: 'noreferrer' } : {}),
   });
+
+  const menu = (
+    <Menu id={`${id}-menu`} anchorEl={anchor} open={open} onClose={() => setAnchor(null)} slotProps={{ list: { 'aria-labelledby': `${id}-button` } }}>
+      {choices.map((c) => (
+        <MenuItem key={c.href} component="a" {...linkProps(c)} onClick={() => setAnchor(null)} sx={{ minHeight: 44, gap: 1.5 }}>
+          <span style={{ fontWeight: 600 }}>{c.label}</span>
+          {c.hint ? <span style={{ opacity: 0.7, fontSize: 13 }}>{c.hint}</span> : null}
+        </MenuItem>
+      ))}
+    </Menu>
+  );
+
+  if (look === 'button') {
+    const single = choices.length === 1;
+    return (
+      <>
+        <Button
+          variant="contained"
+          {...(single
+            ? { component: 'a', ...linkProps(choices[0]) }
+            : {
+                id: `${id}-button`,
+                'aria-haspopup': 'menu' as const,
+                'aria-controls': open ? `${id}-menu` : undefined,
+                'aria-expanded': open ? ('true' as const) : undefined,
+                onClick: (e: MouseEvent<HTMLElement>) => setAnchor(e.currentTarget),
+              })}
+          startIcon={<Download width={18} height={18} />}
+          endIcon={single ? undefined : <ArrowDown width={14} height={14} />}
+          sx={buttonLook}
+        >
+          {label}
+        </Button>
+        {single ? null : menu}
+      </>
+    );
+  }
 
   if (choices.length === 1) {
     return (
@@ -64,14 +118,7 @@ export default function ChoiceMenu({ label, choices, fontSize }: Props) {
         {label}
         <ArrowDown width={14} height={14} />
       </MuiLink>
-      <Menu id={`${id}-menu`} anchorEl={anchor} open={open} onClose={() => setAnchor(null)} slotProps={{ list: { 'aria-labelledby': `${id}-button` } }}>
-        {choices.map((c) => (
-          <MenuItem key={c.href} component="a" {...linkProps(c)} onClick={() => setAnchor(null)} sx={{ minHeight: 44, gap: 1.5 }}>
-            <span style={{ fontWeight: 600 }}>{c.label}</span>
-            {c.hint ? <span style={{ opacity: 0.7, fontSize: 13 }}>{c.hint}</span> : null}
-          </MenuItem>
-        ))}
-      </Menu>
+      {menu}
     </>
   );
 }

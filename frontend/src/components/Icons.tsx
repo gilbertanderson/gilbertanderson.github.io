@@ -22,6 +22,10 @@ export const ArrowDown = (p: IconProps) => (
   <svg {...base} {...p}><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
 );
 
+export const Download = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M12 4v11" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+);
+
 export const ArrowUpRight = (p: IconProps) => (
   <svg {...base} {...p}><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
 );
