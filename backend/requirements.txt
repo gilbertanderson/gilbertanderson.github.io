@@ -1,4 +1,6 @@
 fastapi==0.165.0
+# FastAPI 0.165 needs the logs API from 1.45; opentelemetry-api 1.46 changed get_logger and breaks every request.
+opentelemetry-api==1.45.3
 uvicorn[standard]==0.54.0
 pydantic==2.14.4
 pydantic-settings==2.16.3
