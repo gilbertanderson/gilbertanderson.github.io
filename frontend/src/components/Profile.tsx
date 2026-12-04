@@ -1,7 +1,6 @@
 import { Fragment } from 'react';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { keyframes } from '@mui/material/styles';
@@ -136,22 +135,10 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
       </Typography>
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
         <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', ...enter(1000) }}>
-          <Button
-            href="#work"
-            onClick={(e: React.MouseEvent) => {
-              e.preventDefault();
-              goToChapter('work');
-            }}
-            variant="contained"
-            endIcon={<ArrowDown width={18} height={18} />}
-            sx={{ minHeight: 52, px: 3.25, bgcolor: 'text.primary', color: 'background.default', '&:hover': { bgcolor: 'text.primary', opacity: 0.88 } }}
-          >
-            See my work
-          </Button>
+          <ResumeMenu pdf={site.resume_pdf} docx={site.resume} label="Download resume" look="button" />
           {links.map((l) => (
             <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
           ))}
-          <ResumeMenu pdf={site.resume_pdf} docx={site.resume} />
         </Stack>
         <ScrollCue />
       </Stack>
