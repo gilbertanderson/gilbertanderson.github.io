@@ -259,6 +259,19 @@ describe('Scrollytelling', () => {
   });
 });
 
+describe('Project groups', () => {
+  it('puts each project under its group heading', () => {
+    renderApp();
+    const work = screen.getByRole('region', { name: 'Projects' });
+    const groups: Record<string, string> = { design: 'Design work', development: 'Development work', games: 'Game development' };
+    for (const p of content.projects) {
+      const heading = within(work).getByText(groups[p.category ?? 'development']);
+      const group = heading.closest('[data-group]') ?? heading.parentElement!;
+      expect(within(group as HTMLElement).getAllByText(p.title).length).toBeGreaterThan(0);
+    }
+  });
+});
+
 describe('Questions', () => {
   it('answers each question in its own words section', () => {
     renderApp();

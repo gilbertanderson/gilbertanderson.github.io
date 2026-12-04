@@ -170,7 +170,8 @@ export default function Projects({ projects }: { projects: Project[] }) {
   return (
     <Section id="work" title="Projects" n="Chapter 01" action={toggle}>
       <Group label="Design work" layout={layout} items={numbered.filter((x) => x.project.category === 'design')} />
-      <Group label="Development work" layout={layout} items={numbered.filter((x) => x.project.category !== 'design')} />
+      <Group label="Development work" layout={layout} items={numbered.filter((x) => x.project.category !== 'design' && x.project.category !== 'games')} />
+      <Group label="Game development" layout={layout} items={numbered.filter((x) => x.project.category === 'games')} />
     </Section>
   );
 }
