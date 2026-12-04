@@ -71,6 +71,10 @@ export default function BlocksBackground() {
       const bottom = vh - (phone ? 16 : Math.max(24, vh * 0.07));
       const top = bottom - wellH;
       const strength = (dark ? 1.25 : 1) * (phone ? 0.65 : 1);
+      // Right edge of the text column (Wrap: 1240px max, 32px side padding on desktop, 20px on phones).
+      // Blocks over it are drawn as outlines only, so they never sit as filled shapes behind text.
+      const column = Math.min(vw, 1240);
+      const textRight = (vw - column) / 2 + column - (phone ? 20 : 32);
 
       // Where the reader is: each chapter's progress (0 before it, 1 after it).
       const ranges = measure();
@@ -96,6 +100,7 @@ export default function BlocksBackground() {
       const square = (x: number, row: number, hue: string, fill: number, line: number) => {
         const px = left + x * cell;
         const py = bottom - (row + 1) * cell;
+        if (!inBand(py) && px < textRight) fill = 0;
         if (inBand(py)) {
           // Capped so text over the board keeps its contrast (checked against the band's grey text).
           fill = Math.min(0.24, fill * 3 + 0.08);
@@ -152,7 +157,10 @@ export default function BlocksBackground() {
             if (flash > 0) {
               ctx.globalAlpha = 0.22 * flash * strength;
               ctx.fillStyle = accent;
-              ctx.fillRect(left, bottom - (row + 1) * cell, wellW, cell);
+              // Like the blocks, the flash stays off the text column unless it is inside a dark band.
+              const rowTop = bottom - (row + 1) * cell;
+              const from = inBand(rowTop) ? left : Math.max(left, textRight);
+              if (from < left + wellW) ctx.fillRect(from, rowTop, left + wellW - from, cell);
             }
           }
         }
