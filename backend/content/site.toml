@@ -688,7 +688,7 @@ logo = "/logos/caci.svg"
 title = "Senior Software Engineer, UI Team Lead"
 period = "Feb 2026 – Present"
 highlights = [
-  "Designed and deployed 15+ automated Grafana dashboards, connected to React interfaces and backend APIs for real-time operational metrics, so Navy stakeholders spend less time on manual reporting.",
+  "Designed and deployed 15+ automated Grafana-like dashboards, connected to React interfaces and backend APIs for real-time operational metrics, so Navy stakeholders spend less time on manual reporting.",
   "Built self-service analytics portals that let 100+ non-technical users search, filter, drill down, and visualize mission data on their own instead of waiting on engineers.",
   "Built responsive React/TypeScript and HTML/CSS/SCSS UI components with MUI theming and Figma design systems, tested them with Playwright, and released them through Jenkins CI/CD pipelines.",
   "Worked across the full stack of a React/TypeScript app with a Go backend and OpenAPI-defined REST APIs, supported server-side code in Java, Python, and Go, and worked with Chainguard secure container images and Podman.",
@@ -1263,7 +1263,7 @@ question = "Tell us about your current responsibilities."
 answer = """
 Right now I'm a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program. Day to day I lead the UI side of a React and TypeScript app with a Go backend, which means building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything is tested with Playwright before it goes out through Jenkins.
 
-I also build the Grafana dashboards and self-service portals that let Navy stakeholders find and export their own data, and I've been helping bring generative AI into our workflow and teaching my team and CACI's knowledge groups how to use it well. Alongside that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
+I also build Grafana-like dashboards and self-service portals that let Navy stakeholders find and export their own data, and I've been helping bring generative AI into our workflow and teaching my team and CACI's knowledge groups how to use it well. Alongside that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
 """
 
 [[questions]]
