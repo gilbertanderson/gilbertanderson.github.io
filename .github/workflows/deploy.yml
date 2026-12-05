@@ -21,8 +21,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
@@ -37,15 +37,15 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: pip
           cache-dependency-path: backend/requirements*.txt
       - name: Install backend (for the OpenAPI + content export)
         run: pip install -r ../backend/requirements.txt
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -79,7 +79,7 @@ jobs:
           npm ci --no-audit --no-fund
           FF_OUT=../frontend/dist/foundframe npx vite build
       - name: Get the BucketSeat source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: gilbertanderson/sightline-xr
           path: bucketseat-src
@@ -91,7 +91,7 @@ jobs:
           node scripts/copy-xr-profiles.mjs
           npx vite build --base /bucketseat/ --outDir ../frontend/dist/bucketseat --emptyOutDir
       - name: Get the Terminal Guidance source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: gilbertanderson/MockGameWebsite-VR-TerminalGuidance
           path: terminalguidance-src
@@ -106,7 +106,7 @@ jobs:
           fi
           npm ci --no-audit --no-fund
           npx vite build --base /terminalguidance/ --outDir ../frontend/dist/terminalguidance --emptyOutDir
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: frontend/dist
 
@@ -118,8 +118,8 @@ jobs:
       run:
         working-directory: nutritionscanner/tests
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
@@ -134,8 +134,8 @@ jobs:
       run:
         working-directory: sharecrops
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -160,8 +160,8 @@ jobs:
       run:
         working-directory: theclub
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -186,8 +186,8 @@ jobs:
       run:
         working-directory: foundframe
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -217,4 +217,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
