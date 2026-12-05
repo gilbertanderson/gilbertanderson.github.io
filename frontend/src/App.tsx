@@ -29,7 +29,7 @@ type Props = {
   contactEnabled?: boolean;
   /** Shown before the profile, e.g. the /v3/ preview's 3D tunnel intro. */
   intro?: ReactNode;
-  /** Replaces the falling-blocks background, e.g. with the /v3/ 3D scene. */
+  /** Replaces the falling-blocks background; /v3/ passes the blocks with its 3D scene on top. */
   background?: ReactNode;
 };
 
