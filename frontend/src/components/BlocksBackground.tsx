@@ -1,40 +1,24 @@
 import { useEffect, useMemo, useRef } from 'react';
 import Box from '@mui/material/Box';
 import { useColorScheme } from '@mui/material/styles';
-import { COLS, ORIENTATIONS, ROWS, clamp01, easeOut, monogram, rowsCompletedBy, schedule, tileWall } from '../blocks';
+import { ORIENTATIONS, ROWS, monogram, rowsCompletedBy, schedule, tileWall } from '../blocks';
 import { CHAPTERS, prefersReducedMotion } from '../motion';
 import { mono } from '../theme';
 import { INV } from './Contact';
+import { pieceState, readWall, wallLayout } from './wall';
 
 const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
-const CONTACT = CHAPTER_IDS.indexOf('contact');
-/** How much of a chapter's scroll a lock or row flash lasts for. */
-const FLASH = 0.06;
-
-/** Chapter scroll ranges in page pixels: a chapter starts when its top passes 40% down the screen. */
-function measure(): { start: number; end: number }[] {
-  const vh = window.innerHeight;
-  const max = Math.max(1, document.documentElement.scrollHeight - vh);
-  const starts = CHAPTER_IDS.map((id) => {
-    const el = document.getElementById(id);
-    return el ? el.getBoundingClientRect().top + window.scrollY - vh * 0.4 : Infinity;
-  });
-  return starts.map((s, i) => {
-    const next = starts.slice(i + 1).find(Number.isFinite) ?? max;
-    // A short last chapter may never reach the line; squeeze it into the last screen of scrolling.
-    const start = Math.min(s, max - vh * 0.5);
-    const end = Math.max(start + 1, Math.min(next, max));
-    return { start, end };
-  });
-}
 
 /**
  * Decorative background: four-square blocks fall into a well as you scroll and build a wall, a
  * chapter at a time, each chapter in its own colour. Rows flash as they complete, and at Contact the
  * finished wall shows a "GA" monogram. Scrolling back lifts the pieces out again. With reduced motion
  * nothing falls: the wall simply shows every chapter read so far.
+ *
+ * With `pieces` off, only the dark bands, the well and the readout are drawn: the /v3/ preview draws
+ * the pieces themselves in 3D on top.
  */
-export default function BlocksBackground() {
+export default function BlocksBackground({ pieces: showPieces = true }: { pieces?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const { mode, systemMode } = useColorScheme();
   const dark = (mode === 'system' ? systemMode : mode) === 'dark';
@@ -63,24 +47,11 @@ export default function BlocksBackground() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, vw, vh);
 
-      const phone = vw < 600;
-      const cell = Math.floor(phone ? Math.min(vw * 0.04, (vh * 0.7) / ROWS) : Math.min((vh * 0.8) / ROWS, 30));
-      const wellW = cell * COLS;
-      const wellH = cell * ROWS;
-      const left = phone ? vw - wellW - 6 : vw - wellW - Math.max(24, vw * 0.04);
-      const bottom = vh - (phone ? 16 : Math.max(24, vh * 0.07));
-      const top = bottom - wellH;
+      const { phone, cell, wellW, wellH, left, bottom, top, textRight } = wallLayout(vw, vh);
       const strength = (dark ? 1.25 : 1) * (phone ? 0.65 : 1);
-      // Right edge of the text column (Wrap: 1240px max, 32px side padding on desktop, 20px on phones).
-      // Blocks over it are drawn as outlines only, so they never sit as filled shapes behind text.
-      const column = Math.min(vw, 1240);
-      const textRight = (vw - column) / 2 + column - (phone ? 20 : 32);
-
-      // Where the reader is: each chapter's progress (0 before it, 1 after it).
-      const ranges = measure();
-      const y = window.scrollY;
-      const progress = ranges.map(({ start, end }) => clamp01((y - start) / (end - start)));
-      const active = ranges.reduce((acc, r, i) => (y >= r.start ? i : acc), 0);
+      // Blocks over the text column are drawn as outlines only, so they never sit as filled shapes
+      // behind text.
+      const { progress, active, reveal } = readWall(still);
 
       // The dark bands at the bottom are half see-through: paint their solid colour here, under them,
       // so they stay as dark as before while the blocks show through. Blocks inside a band are drawn
@@ -98,6 +69,7 @@ export default function BlocksBackground() {
       document.documentElement.dataset.blocksBands = 'on';
 
       const square = (x: number, row: number, hue: string, fill: number, line: number) => {
+        if (!showPieces) return;
         const px = left + x * cell;
         const py = bottom - (row + 1) * cell;
         if (!inBand(py) && px < textRight) fill = 0;
@@ -131,22 +103,17 @@ export default function BlocksBackground() {
       ctx.rect(left, top - cell * 2, wellW, wellH + cell * 2);
       ctx.clip();
 
-      const reveal = still ? (active >= CONTACT ? 1 : 0) : clamp01((progress[CONTACT] - 0.15) / 0.5);
       const accent = dark || inBand(bottom - cell * 6) ? INV.acc : '#0B63CE';
       let rowsDone = 0;
       let next: (typeof plan.pieces)[number] | undefined;
 
       plan.pieces.forEach((piece, i) => {
-        const p = progress[piece.chapter];
-        const t = still ? (piece.chapter <= active ? 1 : 0) : clamp01((p - piece.from) / (piece.to - piece.from));
+        const { t, drop, flash } = pieceState(piece, progress, active, still);
         if (t <= 0) {
           next ??= piece;
           return;
         }
         const hue = CHAPTERS[piece.chapter].hue;
-        const lowest = Math.min(...piece.cells.map(([, r]) => r));
-        const drop = (1 - easeOut(t)) * (ROWS + 1 - lowest);
-        const flash = still || t < 1 ? 0 : 1 - clamp01((p - piece.to) / FLASH);
         for (const [x, r] of piece.cells) {
           const lit = plan.letters.has(`${x},${r}`) ? reveal : 0;
           square(x, r + drop, lit > 0 ? accent : hue, 0.07 + 0.2 * flash + 0.25 * lit, 0.2 + 0.35 * flash + 0.35 * lit);
@@ -154,7 +121,7 @@ export default function BlocksBackground() {
         if (t >= 1) {
           for (const row of plan.rows[i]) {
             rowsDone++;
-            if (flash > 0) {
+            if (flash > 0 && showPieces) {
               ctx.globalAlpha = 0.22 * flash * strength;
               ctx.fillStyle = accent;
               // Like the blocks, the flash stays off the text column unless it is inside a dark band.
@@ -205,7 +172,7 @@ export default function BlocksBackground() {
       delete document.documentElement.dataset.blocksBands;
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [dark, plan]);
+  }, [dark, plan, showPieces]);
 
   return (
     <Box
