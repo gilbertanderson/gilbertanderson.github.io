@@ -33,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
         content={content}
         intro={<TunnelIntro name={content.site.name} tagline={content.site.headline ?? content.site.title} projectCount={content.projects.length} />}
         background={<Background />}
+        guided
       />
     </Provider>
   </StrictMode>,

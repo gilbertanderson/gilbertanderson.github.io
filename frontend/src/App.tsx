@@ -7,6 +7,7 @@ import { ThemeProvider } from '@mui/material/styles';
 import type { SiteContent } from './client/siteApi';
 import { CONTACT_ENABLED } from './config';
 import About from './components/About';
+import Build, { BuildContext } from './components/Build';
 import CareerArc from './components/CareerArc';
 import Contact from './components/Contact';
 import Experience from './components/Experience';
@@ -21,6 +22,7 @@ import BlocksBackground from './components/BlocksBackground';
 import Stats, { isFigure } from './components/Stats';
 import { ChapterRail, StoryScrubber } from './components/StoryNav';
 import Tools from './components/Tools';
+import TourGuide from './components/TourGuide';
 import Writing from './components/Writing';
 import { makeTheme } from './theme';
 
@@ -31,11 +33,13 @@ type Props = {
   intro?: ReactNode;
   /** Replaces the falling-blocks background; /v3/ passes the blocks with its 3D scene on top. */
   background?: ReactNode;
+  /** The /v3/ guided build: sections assemble as they are reached and a tour bar leads through them. */
+  guided?: boolean;
 };
 
 const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
-export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background }: Props) {
+export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background, guided = false }: Props) {
   const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts, questions } = content;
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
@@ -65,23 +69,33 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       {background ?? <BlocksBackground />}
       <Header name={site.name} progress={progress} active={active} />
       <ChapterRail active={active} />
-      <StoryScrubber progress={progress} active={active} />
+      {guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
+      <BuildContext.Provider value={guided}>
       <Box component="main" id="main">
         {intro}
-        <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} />
+        <Build seed={3}>
+          <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} />
+        </Build>
         <Projects projects={projects} />
         {site.bio ? <About bio={site.bio} /> : null}
         {stats?.length ? <Stats stats={stats} /> : null}
-        {story_acts?.length && experience?.length ? <CareerArc acts={story_acts} roles={experience} /> : null}
+        {story_acts?.length && experience?.length ? (
+          <Build seed={11}>
+            <CareerArc acts={story_acts} roles={experience} />
+          </Build>
+        ) : null}
         {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} /> : null}
         {writing?.length ? <Writing articles={writing} /> : null}
         <Tools groups={tools} skills={core_skills} credentials={credentials} />
         {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}
         {linkedin_posts?.length ? <LinkedInPosts posts={linkedin_posts} profile={linkedinProfile} /> : null}
         {questions?.length ? <Questions questions={questions} /> : null}
-        <Contact contact={contact} links={links} formEnabled={contactEnabled} />
+        <Build seed={5}>
+          <Contact contact={contact} links={links} formEnabled={contactEnabled} />
+        </Build>
       </Box>
-      <Footer name={site.name} />
+      </BuildContext.Provider>
+      <Footer name={site.name} barRoom={guided} />
     </ThemeProvider>
   );
 }
