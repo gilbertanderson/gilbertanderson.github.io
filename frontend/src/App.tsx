@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import { CHAPTERS, EASE, useStory } from './motion';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -24,11 +24,18 @@ import Tools from './components/Tools';
 import Writing from './components/Writing';
 import { makeTheme } from './theme';
 
-type Props = { content: SiteContent; contactEnabled?: boolean };
+type Props = {
+  content: SiteContent;
+  contactEnabled?: boolean;
+  /** Shown before the profile, e.g. the /v3/ preview's 3D tunnel intro. */
+  intro?: ReactNode;
+  /** Replaces the falling-blocks background, e.g. with the /v3/ 3D scene. */
+  background?: ReactNode;
+};
 
 const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
-export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props) {
+export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background }: Props) {
   const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts, questions } = content;
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
@@ -55,11 +62,12 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED }: Props
         Skip to content
       </Box>
       <ChapterTint active={active} />
-      <BlocksBackground />
+      {background ?? <BlocksBackground />}
       <Header name={site.name} progress={progress} active={active} />
       <ChapterRail active={active} />
       <StoryScrubber progress={progress} active={active} />
       <Box component="main" id="main">
+        {intro}
         <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} />
         <Projects projects={projects} />
         {site.bio ? <About bio={site.bio} /> : null}
