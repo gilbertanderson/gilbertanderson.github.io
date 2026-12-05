@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'react';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import { CHAPTERS, goToChapter } from '../motion';
+import { mono } from '../theme';
+
+/** True while the 3D intro still fills the screen, before the profile reaches the reading line. */
+function useInIntro() {
+  const [inIntro, setInIntro] = useState(true);
+  useEffect(() => {
+    const measure = () => {
+      const top = document.getElementById('top');
+      setInIntro(!!top && top.getBoundingClientRect().top > window.innerHeight * 0.4);
+    };
+    measure();
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('scroll', measure);
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
+  return inIntro;
+}
+
+/**
+ * The /v3/ guide: a bar along the bottom that says which part of the site is being built and takes
+ * the reader to the next one. It never scrolls by itself.
+ */
+export default function TourGuide({ active }: { active: number }) {
+  const inIntro = useInIntro();
+  const last = CHAPTERS.length - 1;
+  const next = inIntro ? CHAPTERS[0] : CHAPTERS[active === last ? 0 : active + 1];
+  const label = inIntro ? 'Start the tour' : active === last ? 'Back to top' : `Next: ${next.label}`;
+
+  return (
+    <Box
+      component="nav"
+      aria-label="Site tour"
+      sx={(theme) => ({
+        position: 'fixed',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        bottom: 'calc(12px + env(safe-area-inset-bottom))',
+        zIndex: 1001,
+        width: 'min(440px, calc(100vw - 24px))',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1,
+        p: 1,
+        pl: 2,
+        border: 1,
+        borderColor: 'divider',
+        borderRadius: 3,
+        bgcolor: 'rgba(255,255,255,0.9)',
+        backdropFilter: 'blur(14px)',
+        WebkitBackdropFilter: 'blur(14px)',
+        boxShadow: '0 8px 28px rgba(0,0,0,0.18)',
+        '@media print': { display: 'none' },
+        ...theme.applyStyles('dark', { bgcolor: 'rgba(26,27,30,0.9)' }),
+      })}
+    >
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Typography aria-live="polite" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', whiteSpace: 'nowrap' }}>
+          {inIntro ? 'Guided build' : <>Building {active + 1}/{CHAPTERS.length} · <Box component="span" sx={{ color: 'text.primary' }}>{CHAPTERS[active].label}</Box></>}
+        </Typography>
+        {/* One block per chapter, filled as the tour gets there. */}
+        <Box aria-hidden="true" sx={{ display: 'flex', gap: '3px', mt: 0.75 }}>
+          {CHAPTERS.map((c, i) => (
+            <Box key={c.id} sx={{ flex: 1, height: 6, bgcolor: !inIntro && i <= active ? c.hue : 'action.selected' }} />
+          ))}
+        </Box>
+      </Box>
+      {!inIntro && active > 0 ? (
+        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0 }}>
+          Back
+        </Button>
+      ) : null}
+      <Button size="small" variant="contained" disableElevation onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap' }}>
+        {label}
+      </Button>
+    </Box>
+  );
+}

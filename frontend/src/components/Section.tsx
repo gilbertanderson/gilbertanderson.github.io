@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { mono } from '../theme';
+import Build from './Build';
 import Reveal from './Reveal';
 import Wrap from './Wrap';
 
@@ -25,7 +26,9 @@ export default function Section({ id, title, n, action, children }: Props) {
             {action ? <Box sx={{ mt: 2 }}>{action}</Box> : null}
           </Box>
         </Reveal>
-        <Reveal delay={120} sx={{ flex: '1 1 560px', minWidth: 0 }}>{children}</Reveal>
+        <Reveal delay={120} sx={{ flex: '1 1 560px', minWidth: 0 }}>
+          <Build seed={id.length}>{children}</Build>
+        </Reveal>
       </Wrap>
     </Box>
   );
