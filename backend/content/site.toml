@@ -335,6 +335,7 @@ The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 i
 
 [[projects]]
 title = "The Club"
+category = "design"
 kind = "Web app"
 description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
 url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
