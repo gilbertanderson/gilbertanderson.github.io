@@ -98,3 +98,24 @@ test("the studio shows a scannable sign-up QR code that opens the sign-up page",
   await page.getByRole("heading", { name: "Get your photos from Moonlight Market." }).waitFor();
   await ctx.close();
 });
+
+// The preview <video> only exists once React has re-rendered, so attaching the camera must not
+// depend on a frame happening to come after that render. This fires that frame at once.
+test("the camera preview starts even when a frame fires before the page redraws", async () => {
+  const page = await joinPage();
+  await page.evaluate(() => {
+    const md = navigator.mediaDevices, open = md.getUserMedia.bind(md);
+    md.getUserMedia = async (c) => {
+      const stream = await open(c);
+      const frame = window.requestAnimationFrame;
+      window.requestAnimationFrame = (cb) => { window.requestAnimationFrame = frame; cb(performance.now()); return 0; };
+      return stream;
+    };
+  });
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByLabel("I agree to have my face matched in this event's photos.").check();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Turn on camera" }).click();
+  await page.waitForFunction(() => document.querySelector("video")?.videoWidth > 0, null, { timeout: 10000, polling: 100 });
+  await page.context().close();
+});

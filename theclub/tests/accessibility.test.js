@@ -2,6 +2,7 @@
 // every theme, plus contrast checks axe can't do: every theme × accent color,
 // club colors, form-field borders and keyboard behavior.
 const test = require("node:test");
+const { describe } = test;
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const { startServer, launch, openApp, atHash, onboard } = require("./helpers");
@@ -69,16 +70,19 @@ async function sweep(theme, viewport) {
   return problems;
 }
 
-for (const theme of THEMES) {
-  test(`axe: no violations on any screen, ${theme}, phone`, async () => {
-    assert.deepEqual(await sweep(theme, PHONE), []);
-  });
-}
-for (const theme of ["black-tie", "invitation"]) {
-  test(`axe: no violations on any screen, ${theme}, desktop`, async () => {
-    assert.deepEqual(await sweep(theme, DESKTOP), []);
-  });
-}
+// Each sweep takes about 20 seconds and has its own browser contexts, so several run at once.
+describe("axe sweeps", { concurrency: 3 }, () => {
+  for (const theme of THEMES) {
+    test(`axe: no violations on any screen, ${theme}, phone`, async () => {
+      assert.deepEqual(await sweep(theme, PHONE), []);
+    });
+  }
+  for (const theme of ["black-tie", "invitation"]) {
+    test(`axe: no violations on any screen, ${theme}, desktop`, async () => {
+      assert.deepEqual(await sweep(theme, DESKTOP), []);
+    });
+  }
+});
 
 // Contrast math in the page, same formula as WCAG.
 const RATIO = `(() => {

@@ -133,6 +133,13 @@ function Selfie({ event, onDone, headingRef }: { event: EventRec; onDone: (s: Ch
     setCamera('off');
   };
   useEffect(() => stop, []);
+  // The <video> only exists once 'on' has rendered, so the stream is attached after that render.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (camera !== 'on' || !v) return;
+    v.srcObject = streamRef.current;
+    void v.play().catch(() => undefined);
+  }, [camera]);
 
   async function start() {
     setProblem('');
@@ -141,12 +148,6 @@ function Selfie({ event, onDone, headingRef }: { event: EventRec; onDone: (s: Ch
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 } }, audio: false });
       streamRef.current = stream;
       setCamera('on');
-      requestAnimationFrame(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          void videoRef.current.play().catch(() => undefined);
-        }
-      });
     } catch {
       setCamera('off');
       setProblem("The camera didn't start. Allow camera access for this site, or choose a photo instead.");
