@@ -72,3 +72,25 @@ def test_role_needs_title_or_positions():
         Role(company="X", period="2020")
     with pytest.raises(ValidationError):
         Role(company="X", period="2020", title="A", highlights=["h"], positions=[{"title": "B", "period": "2020", "highlights": ["h"]}])
+
+
+def test_forwarded_mail_verifies_the_server_certificate(monkeypatch):
+    import ssl
+    from unittest.mock import MagicMock
+
+    from app.routers import contact
+    from app.schemas import ContactMessage
+
+    smtp = MagicMock()
+    monkeypatch.setattr(contact.smtplib, "SMTP", smtp)
+    monkeypatch.setattr(contact.settings, "smtp_host", "mail.example.com")
+    monkeypatch.setattr(contact.settings, "contact_to", "me@example.com")
+    monkeypatch.setattr(contact.settings, "smtp_user", None)
+
+    contact.forward_by_email(ContactMessage(name="Ada\r\nLovelace", email="ada@example.com", message="Hi"))
+
+    sent = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+    assert sent["Subject"] == "Site contact from Ada Lovelace"
+    context = smtp.return_value.__enter__.return_value.starttls.call_args.kwargs["context"]
+    assert context.verify_mode == ssl.CERT_REQUIRED
+    assert context.check_hostname

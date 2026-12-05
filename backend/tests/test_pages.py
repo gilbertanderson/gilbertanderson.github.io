@@ -109,3 +109,14 @@ def test_every_role_belongs_to_a_story_act(content):
 def test_story_acts_run_in_order(content):
     starts = [a.start for a in content.story_acts]
     assert starts == sorted(starts)
+
+
+def test_case_study_json_ld_cannot_close_its_script_tag(content):
+    import json
+
+    project = next(p for p in content.projects if p.case_study).model_copy(deep=True)
+    project.title = "A </script><b>title</b>"
+    content = content.model_copy(update={"projects": [project]})
+    html = next(iter(case_study_pages(content).values()))
+    block = html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
+    assert json.loads(block)  # the whole block survived and is still valid JSON

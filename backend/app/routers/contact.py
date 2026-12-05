@@ -3,6 +3,7 @@ configured, emails it on."""
 
 import logging
 import smtplib
+import ssl
 from email.message import EmailMessage
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -22,13 +23,14 @@ def forward_by_email(msg: ContactMessage) -> None:
     if not (settings.smtp_host and settings.contact_to):
         return
     email = EmailMessage()
-    email["Subject"] = f"Site contact from {msg.name}"
+    email["Subject"] = f"Site contact from {' '.join(msg.name.split())}"  # a header cannot hold line breaks
     email["From"] = settings.smtp_from or settings.contact_to
     email["To"] = settings.contact_to
     email["Reply-To"] = msg.email
     email.set_content(msg.message)
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as smtp:
-        smtp.starttls()
+        # Without a context, smtplib does not check the server certificate.
+        smtp.starttls(context=ssl.create_default_context())
         if settings.smtp_user:
             smtp.login(settings.smtp_user, settings.smtp_password or "")
         smtp.send_message(email)

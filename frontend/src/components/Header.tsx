@@ -3,7 +3,8 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { CHAPTERS, EASE, goToChapter } from '../motion';
+import { chapterClick } from '../chapterClick';
+import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
@@ -68,10 +69,7 @@ export default function Header({ name, progress, active }: Props) {
           <Typography
             component="a"
             href="#top"
-            onClick={(e: React.MouseEvent) => {
-              e.preventDefault();
-              goToChapter('top');
-            }}
+            onClick={chapterClick('top')}
             sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
           >
             {name}
@@ -103,10 +101,7 @@ export default function Header({ name, progress, active }: Props) {
                 component="a"
                 href={`#${t.id}`}
                 aria-current={active === t.i ? 'location' : undefined}
-                onClick={(e: React.MouseEvent) => {
-                  e.preventDefault();
-                  goToChapter(t.id);
-                }}
+                onClick={chapterClick(t.id)}
                 sx={{
                   position: 'relative',
                   px: 1.75,

@@ -5,7 +5,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { keyframes } from '@mui/material/styles';
 import type { Link, Site, Stat } from '../client/siteApi';
-import { EASE, goToChapter } from '../motion';
+import { chapterClick } from '../chapterClick';
+import { EASE } from '../motion';
 import { mono } from '../theme';
 import { ArrowDown } from './Icons';
 import ResumeMenu from './ResumeMenu';
@@ -69,10 +70,7 @@ function ScrollCue() {
     <Box
       component="a"
       href="#work"
-      onClick={(e: React.MouseEvent) => {
-        e.preventDefault();
-        goToChapter('work');
-      }}
+      onClick={chapterClick('work')}
       aria-label="Start the story"
       sx={{ position: 'relative', display: { xs: 'none', sm: 'grid' }, placeItems: 'center', width: 116, height: 116, color: 'text.primary', borderRadius: '50%', ...enter(1400), '&:hover .ring': { animationDuration: '6s' }, '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 4 } }}
     >

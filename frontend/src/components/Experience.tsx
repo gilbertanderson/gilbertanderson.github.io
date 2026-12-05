@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Collapse from '@mui/material/Collapse';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { Role, SkillTrack, Stat } from '../client/siteApi';
+import { prefersReducedMotion } from '../motion';
 import { mono } from '../theme';
 import ResumeMenu from './ResumeMenu';
 import Section from './Section';
@@ -87,14 +88,21 @@ export default function Experience({ roles, tracks = [], resume, resumePdf }: Pr
   const [skill, setSkill] = useState<string | null>(null);
   const track = tracks.find((t) => t.name === skill);
   const highlight = track ? matchRoles(roles, track) : null;
+  const pending = useRef<number | null>(null);
+  const goToRole = (index: number) => {
+    const el = document.getElementById(`role-${index}`);
+    el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    el?.focus({ preventScroll: true });
+  };
   // Open the older roles if needed, then scroll to the role picked on the timeline.
   const select = (index: number) => {
-    if (index >= RECENT) setShowAll(true);
-    window.setTimeout(() => {
-      const el = document.getElementById(`role-${index}`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      el?.focus({ preventScroll: true });
-    }, index >= RECENT && !showAll ? 320 : 0);
+    if (index < RECENT || showAll) return goToRole(index);
+    pending.current = index;
+    setShowAll(true);
+  };
+  const entered = () => {
+    if (pending.current !== null) goToRole(pending.current);
+    pending.current = null;
   };
   return (
     <Section
@@ -110,7 +118,7 @@ export default function Experience({ roles, tracks = [], resume, resumePdf }: Pr
       <RoleList roles={roles.slice(0, RECENT)} />
       {roles.length > RECENT ? (
         <>
-          <Collapse in={showAll} timeout="auto">
+          <Collapse in={showAll} timeout="auto" onEntered={entered}>
             <RoleList roles={roles.slice(RECENT)} continued offset={RECENT} />
           </Collapse>
           <Button
