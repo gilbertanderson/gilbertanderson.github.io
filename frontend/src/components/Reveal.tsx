@@ -17,6 +17,7 @@ export default function Reveal({ children, delay = 0, y = 28, scale = 1, sx, ...
           transform: seen ? 'none' : `translateY(${y}px) scale(${scale})`,
           transition: `opacity 700ms ${EASE} ${delay}ms, transform 900ms ${EASE} ${delay}ms`,
           '@media (prefers-reduced-motion: reduce)': { opacity: 1, transform: 'none', transition: 'none' },
+          '@media print': { opacity: 1, transform: 'none', transition: 'none' },
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}

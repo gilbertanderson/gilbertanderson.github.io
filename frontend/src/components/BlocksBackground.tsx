@@ -213,7 +213,7 @@ export default function BlocksBackground() {
       ref={canvas}
       aria-hidden="true"
       data-testid="blocks-background"
-      sx={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', zIndex: -1, pointerEvents: 'none', '@media print': { display: 'none' } }}
+      sx={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', '@supports (height: 100dvh)': { height: '100dvh' }, zIndex: -1, pointerEvents: 'none', '@media print': { display: 'none' } }}
     />
   );
 }

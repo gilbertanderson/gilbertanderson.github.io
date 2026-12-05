@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
   const headers = cors(req.headers.get('origin'));
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers });
   const path = new URL(req.url).pathname.replace(/^\/(functions\/v1\/)?api/, '');
-  if (req.method !== 'POST' || path !== '/api/contact') return json({ detail: 'Not found' }, 404, headers);
+  if (req.method !== 'POST' || path !== '/contact') return json({ detail: 'Not found' }, 404, headers);
 
   let body: Record<string, unknown>;
   try {
@@ -49,7 +49,9 @@ Deno.serve(async (req) => {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'unknown';
   const ip_hash = await hash(ip + (Deno.env.get('IP_SALT') ?? ''));
   const since = new Date(Date.now() - 3600_000).toISOString();
-  const { count } = await db.from('contact_messages').select('id', { count: 'exact', head: true }).eq('ip_hash', ip_hash).gte('created_at', since);
+  const { count, error: countError } = await db.from('contact_messages').select('id', { count: 'exact', head: true }).eq('ip_hash', ip_hash).gte('created_at', since);
+  // Without the count there is no limit, so don't accept the message.
+  if (countError) return json({ detail: 'Could not save your message.' }, 500, headers);
   if ((count ?? 0) >= LIMIT) return json({ detail: 'Too many messages; try again later.' }, 429, headers);
 
   const { error } = await db.from('contact_messages').insert({ name, email, message, ip_hash });

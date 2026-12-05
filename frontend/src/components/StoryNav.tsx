@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import { CHAPTERS, EASE, goToChapter } from '../motion';
+import { chapterClick } from '../chapterClick';
+import { CHAPTERS, EASE } from '../motion';
 import { mono } from '../theme';
 
 type Props = { progress: number; active: number };
@@ -29,24 +30,23 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
             href={`#${c.id}`}
             aria-label={`${c.label} chapter`}
             aria-current={on ? 'location' : undefined}
-            onClick={(e: React.MouseEvent) => {
-              e.preventDefault();
-              goToChapter(c.id);
-            }}
+            onClick={chapterClick(c.id)}
             sx={{
-              gap: 1.25,
+              position: 'relative',
+              justifyContent: 'flex-end',
+              minWidth: 24,
+              minHeight: 24,
               py: 0.75,
-              pl: 1,
               borderRadius: 1,
-              '& .label': { opacity: on ? 1 : 0, transform: on ? 'none' : 'translateX(8px)' },
-              '&:hover .label, &.Mui-focusVisible .label': { opacity: 1, transform: 'none' },
+              '& .label': { opacity: on ? 1 : 0, transform: on ? 'translateY(-50%)' : 'translate(8px, -50%)' },
+              '&:hover .label, &.Mui-focusVisible .label': { opacity: 1, transform: 'translateY(-50%)' },
               '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main' },
             }}
           >
             <Typography
               component="span"
               className="label"
-              sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: on ? 'text.primary' : 'text.secondary', bgcolor: 'background.default', px: 0.75, borderRadius: 0.5, transition: `opacity 300ms ${EASE}, transform 400ms ${EASE}`, ...reduce }}
+              sx={{ position: 'absolute', right: '100%', top: '50%', mr: 0.5, whiteSpace: 'nowrap', pointerEvents: 'none', fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: on ? 'text.primary' : 'text.secondary', bgcolor: 'background.default', px: 0.75, borderRadius: 0.5, transition: `opacity 300ms ${EASE}, transform 400ms ${EASE}`, ...reduce }}
             >
               {c.label}
             </Typography>
@@ -118,7 +118,8 @@ export function StoryScrubber({ progress, active }: Props) {
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         boxShadow: '0 8px 28px rgba(0,0,0,0.12)',
         transform: visible ? 'none' : 'translateY(140%)',
-        transition: `transform 500ms ${EASE}`,
+        visibility: visible ? 'visible' : 'hidden',
+        transition: `transform 500ms ${EASE}, visibility 500ms`,
         ...reduce,
         ...theme.applyStyles('dark', { bgcolor: 'rgba(26,27,30,0.86)', boxShadow: '0 8px 28px rgba(0,0,0,0.5)' }),
       })}
@@ -138,10 +139,7 @@ export function StoryScrubber({ progress, active }: Props) {
               href={`#${c.id}`}
               aria-label={`${c.label} chapter`}
               aria-current={on ? 'location' : undefined}
-              onClick={(e: React.MouseEvent) => {
-                e.preventDefault();
-                goToChapter(c.id);
-              }}
+              onClick={chapterClick(c.id)}
               sx={{ position: 'absolute', top: -10, left: `${(i / last) * 100}%`, transform: 'translateX(-50%)', width: 44, height: 44, borderRadius: '50%' }}
             >
               <Box
