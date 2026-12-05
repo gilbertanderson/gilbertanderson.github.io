@@ -90,12 +90,12 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
         {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}
         {linkedin_posts?.length ? <LinkedInPosts posts={linkedin_posts} profile={linkedinProfile} /> : null}
         {questions?.length ? <Questions questions={questions} /> : null}
-        <Build seed={5}>
+        <Build seed={5} band>
           <Contact contact={contact} links={links} formEnabled={contactEnabled} />
         </Build>
       </Box>
-      </BuildContext.Provider>
       <Footer name={site.name} barRoom={guided} />
+      </BuildContext.Provider>
     </ThemeProvider>
   );
 }

@@ -48,6 +48,11 @@ export function pieceState(piece: Scheduled, progress: number[], active: number,
   return { t, drop, flash };
 }
 
+/** From this width up, /v3/ keeps its text out of the board's side of the screen. */
+export const LANE_MIN = 760;
+/** The width that takes: the well (wallLayout's sizes, in CSS), its right margin and a gap. */
+export const BOARD_LANE = `calc(min(4vh, 30px) * ${COLS} + max(24px, 4vw) + 16px)`;
+
 /** The well's size and position on screen, in CSS pixels. */
 export function wallLayout(vw: number, vh: number) {
   const phone = vw < 600;
