@@ -51,16 +51,16 @@ export default defineConfig({
   base: '/',
   build: {
     rollupOptions: {
-      // The home page, plus the 3D redesign previewed at /v3/.
-      input: { main: 'index.html', v3: 'v3/index.html' },
       output: {
         // Libraries change far less often than the content, so each gets its own long-cached file:
         // after a content update, returning visitors re-download only the small app chunk.
         manualChunks(id) {
+          // Vite's helper for lazy imports: left to Rollup it lands in the 3D chunk, which then loads first.
+          if (id.includes('vite/preload-helper')) return 'vendor';
           if (!id.includes('node_modules')) return undefined;
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
           if (/node_modules\/(@mui|@emotion|@popperjs|react-transition-group|react-is|clsx|prop-types|stylis|hoist-non-react-statics)\//.test(id)) return 'mui';
-          // Only the /v3/ preview loads the 3D libraries; keep them out of the home page's chunks.
+          // The 3D libraries load lazily after the page text; keep them out of the other chunks.
           if (/node_modules\/(three|@react-three|three-stdlib|maath|camera-controls|troika-|meshline|suspend-react|its-fine|zustand|@monogrid|@use-gesture|detect-gpu|stats-gl|tunnel-rat)\//.test(id)) return 'three';
           if (/node_modules\/(@reduxjs|react-redux|redux|immer|reselect|redux-thunk|use-sync-external-store)\//.test(id)) return 'redux';
           return 'vendor';

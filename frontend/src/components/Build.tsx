@@ -5,7 +5,7 @@ import { COLS, tileWall } from '../blocks';
 import { EASE, prefersReducedMotion, useInView } from '../motion';
 import { INV } from './Contact';
 
-/** Turns the build transition on (the /v3/ preview). Off, Build renders its children untouched. */
+/** Turns the build transition on (the home page does). Off, Build renders its children untouched. */
 export const BuildContext = createContext(false);
 
 const ROWS = 4;

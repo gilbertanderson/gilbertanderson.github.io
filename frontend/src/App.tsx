@@ -29,11 +29,11 @@ import { makeTheme } from './theme';
 type Props = {
   content: SiteContent;
   contactEnabled?: boolean;
-  /** Shown before the profile, e.g. the /v3/ preview's 3D tunnel intro. */
+  /** Shown before the profile, e.g. the 3D tunnel intro. */
   intro?: ReactNode;
-  /** Replaces the falling-blocks background; /v3/ passes the blocks with its 3D scene on top. */
+  /** Replaces the falling-blocks background; the home page passes the blocks with the 3D scene on top. */
   background?: ReactNode;
-  /** The /v3/ guided build: sections assemble as they are reached and a tour bar leads through them. */
+  /** The guided build: sections assemble as they are reached and a tour bar leads through them. */
   guided?: boolean;
 };
 
@@ -60,7 +60,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       <GlobalStyles styles={{ body: { backgroundColor: 'transparent' } }} />
       <Box
         component="a"
-        href="#main"
+        href={intro ? '#top' : '#main'}
         sx={{ position: 'absolute', left: 8, top: -48, zIndex: 2000, bgcolor: 'background.paper', p: 1, borderRadius: 1, '&:focus': { top: 8 } }}
       >
         Skip to content
