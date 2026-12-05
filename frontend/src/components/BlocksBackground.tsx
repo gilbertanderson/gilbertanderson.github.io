@@ -15,8 +15,8 @@ const CHAPTER_IDS = CHAPTERS.map((c) => c.id);
  * finished wall shows a "GA" monogram. Scrolling back lifts the pieces out again. With reduced motion
  * nothing falls: the wall simply shows every chapter read so far.
  *
- * With `pieces` off, only the dark bands, the well and the readout are drawn: the /v3/ preview draws
- * the pieces themselves in 3D on top.
+ * With `pieces` off, only the dark bands and the readout are drawn: the /v3/ preview draws the well
+ * and the pieces in 3D on top.
  */
 export default function BlocksBackground({ pieces: showPieces = true }: { pieces?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -91,12 +91,14 @@ export default function BlocksBackground({ pieces: showPieces = true }: { pieces
       ctx.globalAlpha = (inBand(bottom - cell) ? 0.18 : 0.12) * strength;
       ctx.strokeStyle = dark || inBand(bottom - cell) ? '#FFFFFF' : '#000000';
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(left - 0.5, top);
-      ctx.lineTo(left - 0.5, bottom + 0.5);
-      ctx.lineTo(left + wellW + 0.5, bottom + 0.5);
-      ctx.lineTo(left + wellW + 0.5, top);
-      ctx.stroke();
+      if (showPieces) {
+        ctx.beginPath();
+        ctx.moveTo(left - 0.5, top);
+        ctx.lineTo(left - 0.5, bottom + 0.5);
+        ctx.lineTo(left + wellW + 0.5, bottom + 0.5);
+        ctx.lineTo(left + wellW + 0.5, top);
+        ctx.stroke();
+      }
 
       ctx.save();
       ctx.beginPath();

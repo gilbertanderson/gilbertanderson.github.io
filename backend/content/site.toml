@@ -334,6 +334,58 @@ The real server runs tests that a model wrote, so it shouldn't be exposed to the
 The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 instead of the documented 10, plus a hardcoded API key, a shell=True call, string-built SQL and disabled TLS verification. You can watch the test agent fail, retry and flag the bug, and the security agent report all four issues."""
 
 [[projects]]
+title = "design2code"
+kind = "Claude Code skill"
+description = "Turns Figma design tokens into MUI, Tailwind, SCSS or CSS, with icons, Storybook stories and a MUI Figma plugin round-trip."
+url = "https://github.com/gilbertanderson/design2code"
+demos = [
+  { label = "Try the converter", hint = "Paste a Figma theme, get MUI, Tailwind and CSS", url = "https://gilbertanderson.com/design2code/" },
+]
+category = "design"
+image = "/projects/design2code.svg"
+article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274"
+slug = "design2code"
+summary = "A Claude Code skill that turns a Figma file into a design system: tokens, MUI, Tailwind, SCSS, CSS, icons and Storybook."
+
+[projects.case_study]
+lede = "design2code is a set of Claude Code skills that take a Figma file to working code: design tokens, a theme in the format your project uses, React icon components and Storybook stories."
+facts = [
+    { value = "4", label = "skills: extract, icons, convert and stories" },
+    { value = "6", label = "output formats, from MUI to CSS custom properties" },
+    { value = "Round-trip", label = "with the MUI Figma plugin, checked byte for byte" },
+]
+stack = [
+    "Claude Code",
+    "Figma",
+    "MUI",
+    "Tailwind CSS",
+    "Sass",
+    "Storybook",
+    "TypeScript",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = "Design tokens usually get copied out of Figma by hand, one hex value at a time, and they drift the moment the design changes. I wanted Claude Code to do that step reliably and in whatever format a project already uses."
+
+[[projects.case_study.sections]]
+heading = "How it works"
+bullets = [
+    "figma-extract reads the Figma file and writes the tokens as a typed theme file.",
+    "theme-convert turns those tokens into a MUI theme, a MUI Figma plugin theme, a Tailwind config, Sass variables, CSS custom properties or a styled-components theme, picking formats from the project's dependencies.",
+    "figma-icons turns icons into React components.",
+    "theme-stories writes Storybook stories so the system can be browsed.",
+]
+
+[[projects.case_study.sections]]
+heading = "Rules that keep it honest"
+body = "The MUI converter follows the MUI Figma plugin's contract exactly: it emits only the values that are in the design, never invents defaults such as a spacing scale, converts rem sizes with the theme's base font size, and reports anything it can't convert instead of guessing. A round-trip check runs after every conversion, and the outputs for the plugin's own sample themes all pass createTheme() and a TypeScript check."
+
+[[projects.case_study.sections]]
+heading = "Try it"
+body = "The converter on this site runs the theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS."
+
+[[projects]]
 title = "The Club"
 category = "design"
 kind = "Web app"
@@ -440,58 +492,6 @@ body = "The road and the stone walls beside it are an endless belt: each lane ho
 [[projects.case_study.sections]]
 heading = "Testing and shipping"
 body = "GitHub Actions runs the test suite and builds CI artifacts on every push, and Unity Build Automation publishes the WebGL build to Unity Play. I also used an MCP-based AI pipeline in the Unity editor to help write unit tests and editor scripts, which kept the test suite growing alongside the game."
-
-[[projects]]
-title = "design2code"
-kind = "Claude Code skill"
-description = "Turns Figma design tokens into MUI, Tailwind, SCSS or CSS, with icons, Storybook stories and a MUI Figma plugin round-trip."
-url = "https://github.com/gilbertanderson/design2code"
-demos = [
-  { label = "Try the converter", hint = "Paste a Figma theme, get MUI, Tailwind and CSS", url = "https://gilbertanderson.com/design2code/" },
-]
-category = "design"
-image = "/projects/design2code.svg"
-article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274"
-slug = "design2code"
-summary = "A Claude Code skill that turns a Figma file into a design system: tokens, MUI, Tailwind, SCSS, CSS, icons and Storybook."
-
-[projects.case_study]
-lede = "design2code is a set of Claude Code skills that take a Figma file to working code: design tokens, a theme in the format your project uses, React icon components and Storybook stories."
-facts = [
-    { value = "4", label = "skills: extract, icons, convert and stories" },
-    { value = "6", label = "output formats, from MUI to CSS custom properties" },
-    { value = "Round-trip", label = "with the MUI Figma plugin, checked byte for byte" },
-]
-stack = [
-    "Claude Code",
-    "Figma",
-    "MUI",
-    "Tailwind CSS",
-    "Sass",
-    "Storybook",
-    "TypeScript",
-]
-
-[[projects.case_study.sections]]
-heading = "The problem"
-body = "Design tokens usually get copied out of Figma by hand, one hex value at a time, and they drift the moment the design changes. I wanted Claude Code to do that step reliably and in whatever format a project already uses."
-
-[[projects.case_study.sections]]
-heading = "How it works"
-bullets = [
-    "figma-extract reads the Figma file and writes the tokens as a typed theme file.",
-    "theme-convert turns those tokens into a MUI theme, a MUI Figma plugin theme, a Tailwind config, Sass variables, CSS custom properties or a styled-components theme, picking formats from the project's dependencies.",
-    "figma-icons turns icons into React components.",
-    "theme-stories writes Storybook stories so the system can be browsed.",
-]
-
-[[projects.case_study.sections]]
-heading = "Rules that keep it honest"
-body = "The MUI converter follows the MUI Figma plugin's contract exactly: it emits only the values that are in the design, never invents defaults such as a spacing scale, converts rem sizes with the theme's base font size, and reports anything it can't convert instead of guessing. A round-trip check runs after every conversion, and the outputs for the plugin's own sample themes all pass createTheme() and a TypeScript check."
-
-[[projects.case_study.sections]]
-heading = "Try it"
-body = "The converter on this site runs the theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS."
 
 [[projects]]
 title = "Terminal Guidance"

@@ -43,7 +43,12 @@ export default function TunnelIntro({ name, tagline, projectCount }: Props) {
             {name}
           </Typography>
           <Typography sx={{ mt: 2.5, fontSize: { xs: 16, md: 20 }, color: '#D4D5D0', maxWidth: 560, mx: 'auto' }}>{tagline}</Typography>
-          <Box sx={{ mt: 6, mx: 'auto', width: '1px', height: 56, bgcolor: 'rgba(244,244,241,0.5)' }} />
+          {/* Equal side columns keep the bar on the centre line although the two words differ in width. */}
+          <Box sx={{ mt: 6, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', columnGap: 2.5, fontFamily: mono, fontSize: { xs: 14, md: 18 }, letterSpacing: '0.14em', textTransform: 'uppercase' }}>
+            <Box component="span" sx={{ textAlign: 'right' }}>Design</Box>
+            <Box sx={{ width: '1px', height: 56, bgcolor: 'rgba(244,244,241,0.5)' }} />
+            <Box component="span" sx={{ textAlign: 'left' }}>Build</Box>
+          </Box>
         </Box>
       </Box>
     </Box>
