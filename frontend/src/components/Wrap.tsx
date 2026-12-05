@@ -13,7 +13,7 @@ const beside = {
 };
 
 /**
- * Page-width column shared by every band, so the edges line up down the page. In the /v3/ guided
+ * Page-width column shared by every band, so the edges line up down the page. In the guided
  * build it sits beside the 3D board instead of under it.
  */
 export default function Wrap({ sx, ...rest }: BoxProps) {

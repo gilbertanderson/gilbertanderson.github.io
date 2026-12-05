@@ -25,7 +25,7 @@ function useInIntro() {
 }
 
 /**
- * The /v3/ guide: a bar along the bottom that says which part of the site is being built and takes
+ * The tour guide: a bar along the bottom that says which part of the site is being built and takes
  * the reader to the next one. It never scrolls by itself.
  */
 export default function TourGuide({ active }: { active: number }) {

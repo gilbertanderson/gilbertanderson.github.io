@@ -15,7 +15,7 @@ const TUNNEL_IMAGES = [
 const BACKDROP = new THREE.Color('#050608');
 
 /**
- * The /v3/ preview's 3D layer: a tunnel of project screenshots you fly through at the top. It fades
+ * The home page's 3D layer: a tunnel of project screenshots you fly through at the top. It fades
  * out as the intro ends, uncovering the 3D falling blocks behind it. Decorative only: it sits behind the
  * page, ignores the pointer and is hidden from screen readers.
  */

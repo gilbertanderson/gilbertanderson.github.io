@@ -5,7 +5,7 @@ import { mono } from '../theme';
 type Props = { name: string; tagline: string; projectCount: number };
 
 /**
- * The /v3/ opening: a tall section whose sticky title sits over the 3D tunnel of project screenshots
+ * The page opening: a tall section whose sticky title sits over the 3D tunnel of project screenshots
  * while you scroll through it. Decorative (the profile below says the same things as real content),
  * so it is hidden from screen readers. Until WebGL draws behind it, it keeps a solid dark background
  * so the white title stays readable.

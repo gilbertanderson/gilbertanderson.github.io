@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { smoothstep, tunnelProgress } from './scroll';
 
-describe('v3 scroll mapping', () => {
+describe('3D scroll mapping', () => {
   it('runs the tunnel from 0 at the top to 1 once the intro has scrolled past', () => {
     expect(tunnelProgress(0, 2600, 800)).toBe(0);
     expect(tunnelProgress(900, 2600, 800)).toBeCloseTo(0.5);

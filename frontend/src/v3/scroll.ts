@@ -1,5 +1,5 @@
 /**
- * Scroll state for the /v3/ 3D scene, kept outside React so the canvas can read it every frame
+ * Scroll state for the 3D scene, kept outside React so the canvas can read it every frame
  * without re-rendering anything. Pure helpers are exported for tests.
  */
 export const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
