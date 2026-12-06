@@ -44,13 +44,13 @@ export default function Header({ name, progress, active }: Props) {
         position: 'sticky',
         top: 0,
         zIndex: 1100,
-        bgcolor: 'rgba(250,250,247,0.82)',
+        bgcolor: 'rgba(250,250,247,0.94)',
         backdropFilter: 'saturate(1.4) blur(14px)',
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         borderBottom: 1,
         borderColor: scrolled ? 'divider' : 'transparent',
         transition: `border-color 300ms ${EASE}`,
-        ...theme.applyStyles('dark', { bgcolor: 'rgba(16,17,19,0.78)' }),
+        ...theme.applyStyles('dark', { bgcolor: 'rgba(16,17,19,0.9)' }),
       })}
     >
       <Wrap sx={{ width: 1 }}>

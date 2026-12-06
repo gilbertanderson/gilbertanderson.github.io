@@ -29,7 +29,8 @@ export default function TunnelIntro({ name, tagline, projectCount }: Props) {
           px: 3,
           color: '#F4F4F1',
           // A dark pool in the middle keeps the title readable over the screenshots on the walls.
-          background: 'radial-gradient(48vmax 34vmax at 50% 50%, rgba(5,6,8,0.86), rgba(5,6,8,0.55) 55%, transparent 80%)',
+          // Dense enough across the text that it stays 4.5:1 or better once the tunnel has faded to the page.
+          background: 'radial-gradient(60vmax 46vmax at 50% 50%, rgba(5,6,8,0.92), rgba(5,6,8,0.9) 62%, transparent 100%)',
         }}
       >
         <Box>

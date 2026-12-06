@@ -62,8 +62,9 @@ export default function TourGuide({ active }: { active: number }) {
       })}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography aria-live="polite" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', whiteSpace: 'nowrap' }}>
-          {inIntro ? 'Guided build' : <>Building {active + 1}/{CHAPTERS.length} · <Box component="span" sx={{ color: 'text.primary' }}>{CHAPTERS[active].label}</Box></>}
+        <Typography aria-live="polite" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {/* The word "Building" goes on the narrowest screens, so the chapter name never runs into Back. */}
+          {inIntro ? 'Guided build' : <><Box component="span" sx={{ '@media (max-width:399.95px)': { display: 'none' } }}>Building </Box>{active + 1}/{CHAPTERS.length} · <Box component="span" sx={{ color: 'text.primary' }}>{CHAPTERS[active].label}</Box></>}
         </Typography>
         {/* One block per chapter, filled as the tour gets there. */}
         <Box aria-hidden="true" sx={{ display: 'flex', gap: '3px', mt: 0.75 }}>

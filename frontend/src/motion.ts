@@ -62,6 +62,9 @@ export function goToChapter(id: string) {
   if (!el) return;
   el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
   history.replaceState(null, '', `#${id}`);
+  // Keyboard focus follows the page, so the next Tab continues from the chapter that was opened.
+  if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll: true });
 }
 
 /**

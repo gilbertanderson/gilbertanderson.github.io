@@ -68,7 +68,8 @@ function titleOf(role: Role): string {
 }
 
 const LANE = 32;
-const BAR = 22;
+// 24px is the smallest target WCAG 2.2 allows (2.5.8).
+const BAR = 24;
 const AXIS = 24;
 const MIN_WIDTH = 920;
 

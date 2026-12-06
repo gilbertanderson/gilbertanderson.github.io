@@ -57,7 +57,8 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
     >
       <CssBaseline />
       {/* The page color lives on <html> so the chapter glow can sit between it and the content. */}
-      <GlobalStyles styles={{ body: { backgroundColor: 'transparent' } }} />
+      {/* Keyboard focus is scrolled clear of the sticky header and, when guided, the tour bar. */}
+      <GlobalStyles styles={{ body: { backgroundColor: 'transparent' }, html: { scrollPaddingTop: '76px', scrollPaddingBottom: guided ? '100px' : '24px' }, '[tabindex="-1"]:focus': { outline: 'none' } }} />
       <Box
         component="a"
         href={intro ? '#top' : '#main'}

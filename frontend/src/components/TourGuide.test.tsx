@@ -24,6 +24,8 @@ describe('guided build', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next: Work' }));
     expect(tour.textContent).toContain('1/7 · Intro');
     expect(scrolled).toHaveBeenCalled();
+    // Keyboard focus moves with the page, so the next Tab starts in that chapter (WCAG 2.4.3).
+    expect(document.activeElement).toBe(document.getElementById('work'));
     // Without IntersectionObserver nothing is hidden behind pieces.
     expect(screen.queryByTestId('build-pieces')).toBeNull();
   });
