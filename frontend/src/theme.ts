@@ -1,34 +1,38 @@
 import { createTheme } from '@mui/material/styles';
+import { colors, fonts, radius } from './design/tokens';
 
-const display = '"Space Grotesk", Inter, system-ui, sans-serif';
-export const mono = '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+// Every value here comes from design/tokens.json, the single source shown and tested in Storybook.
+const display = fonts.display;
+export const mono = fonts.mono;
+const L = colors.light;
+const D = colors.dark;
 
-export function makeTheme(accent = '#0B63CE', accentOnDark = '#6CB2FF') {
+export function makeTheme(accent = L.accent, accentOnDark = D.accent) {
   return createTheme({
     cssVariables: { colorSchemeSelector: 'data-mui-color-scheme' },
     colorSchemes: {
       light: {
         palette: {
           primary: { main: accent },
-          background: { default: '#FAFAF7', paper: '#FFFFFF' },
-          text: { primary: '#111214', secondary: '#5A5B55' },
-          divider: '#DBDAD3',
-          action: { hover: '#EFEEE9' },
+          background: { default: L.bg, paper: L.surface },
+          text: { primary: L.ink, secondary: L.muted },
+          divider: L.line,
+          action: { hover: L.hover },
         },
       },
       dark: {
         palette: {
-          primary: { main: accentOnDark, contrastText: '#0E1020' },
-          background: { default: '#101113', paper: '#1A1B1E' },
-          text: { primary: '#ECECEA', secondary: '#A9A9A3' },
-          divider: '#2B2D31',
-          action: { hover: '#1A1B1E' },
+          primary: { main: accentOnDark, contrastText: D['accent-ink'] },
+          background: { default: D.bg, paper: D.surface },
+          text: { primary: D.ink, secondary: D.muted },
+          divider: D.line,
+          action: { hover: D.hover },
         },
       },
     },
-    shape: { borderRadius: 4 },
+    shape: { borderRadius: radius.sm },
     typography: {
-      fontFamily: 'Inter, system-ui, -apple-system, sans-serif',
+      fontFamily: fonts.text,
       body1: { fontSize: '1.0625rem', lineHeight: 1.6 },
       h1: { fontFamily: display, fontWeight: 600, letterSpacing: '-0.035em', lineHeight: 0.98 },
       h2: { fontFamily: display, fontWeight: 600, fontSize: '1.75rem', letterSpacing: '-0.02em', lineHeight: 1.1 },
