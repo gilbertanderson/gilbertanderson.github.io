@@ -63,6 +63,16 @@ jobs:
           # Leave unset until the FastAPI backend is hosted; the contact form stays hidden.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: npx vite build
+      - name: Build Storybook into the site at /storybook/
+        run: npm run build-storybook
+      - name: Install the test browser for the Storybook tests
+        working-directory: frontend/storybook-tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Test the design as a visitor sees it (every story, light and dark, plus the live site)
+        working-directory: frontend/storybook-tests
+        run: npm test
       - name: Build the Share Crops demo into the site at /sharecrops/
         working-directory: sharecrops
         run: |
