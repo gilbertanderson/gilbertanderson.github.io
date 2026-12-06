@@ -22,7 +22,10 @@ const buttonLook = {
   fontWeight: 600,
   bgcolor: 'text.primary',
   color: 'background.default',
-  '&:hover': { bgcolor: 'text.primary', opacity: 0.88 },
+  '&:hover, &:active, &.Mui-focusVisible, &[aria-expanded="true"]': { bgcolor: 'text.primary', color: 'background.default' },
+  '&:hover': { opacity: 0.88 },
+  // The shared blue focus ring would read as the button turning blue, so this one rings in its own color.
+  '&.Mui-focusVisible': { outlineColor: 'text.primary' },
 } as const;
 
 const linkLook = (fontSize?: number) => ({
