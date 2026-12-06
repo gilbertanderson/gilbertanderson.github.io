@@ -16,7 +16,7 @@ type Props = {
 };
 
 /** The hero's main call to action: a solid, high-contrast button with a download icon. */
-const buttonLook = {
+export const buttonLook = {
   minHeight: 52,
   px: 3.25,
   fontWeight: 600,
