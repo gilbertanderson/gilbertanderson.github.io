@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StrikeWorks Studio | A small, cleared technical consultancy</title>
+    <meta name="description" content="StrikeWorks Studio designs and builds dashboards, mission interfaces and prototypes for government and commercial teams, and supports prime contractors as a focused technical subcontractor." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://gilbertanderson.com/strikeworks/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="StrikeWorks Studio | A small, cleared technical consultancy" />
+    <meta property="og:description" content="We design and build the dashboards and interfaces missions run on." />
+    <meta property="og:url" content="https://gilbertanderson.com/strikeworks/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Organization","name":"StrikeWorks Studio","url":"https://gilbertanderson.com/strikeworks/","logo":"https://gilbertanderson.com/strikeworks/logo.jpg","foundingDate":"2012","founder":{"@type":"Person","name":"Gilbert Anderson","url":"https://gilbertanderson.com/"}}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <style>
+      html { background: #fafaf7; }
+      html[data-mui-color-scheme='dark'] { background: #101113; }
+    </style>
+    <script>
+      // Set light or dark before the app loads so the page never flashes the wrong theme.
+      (function () {
+        try {
+          var saved = localStorage.getItem('ga-color-mode');
+          var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var dark = saved === 'dark' || (saved !== 'light' && !light);
+          document.documentElement.setAttribute('data-mui-color-scheme', dark ? 'dark' : 'light');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>StrikeWorks Studio designs and builds dashboards, mission interfaces and prototypes. Contact: https://gilbertanderson.com/#contact</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/strikeworks/main.tsx"></script>
+  </body>
+</html>

@@ -336,7 +336,7 @@ The sample repository has a real off-by-one bug, where bulk_tier(50) returns 5 i
 [[projects]]
 title = "design2code"
 kind = "Claude Code skill"
-description = "Turns Figma design tokens into MUI, Tailwind, SCSS or CSS, with icons, Storybook stories and a MUI Figma plugin round-trip."
+description = "Turns Figma design tokens into MUI, Tailwind, SCSS or CSS, or into Unity, Unreal and Godot game UI, with icons, Storybook stories and a MUI Figma plugin round-trip. Includes a companion /design skill for UX work."
 url = "https://github.com/gilbertanderson/design2code"
 demos = [
   { label = "Try the converter", hint = "Paste a Figma theme, get MUI, Tailwind and CSS", url = "https://gilbertanderson.com/design2code/" },
@@ -345,13 +345,13 @@ category = "design"
 image = "/projects/design2code.svg"
 article_url = "https://medium.com/@gilbertanderson/i-taught-claude-code-to-turn-a-figma-file-into-a-design-system-6b348ccd2274"
 slug = "design2code"
-summary = "A Claude Code skill that turns a Figma file into a design system: tokens, MUI, Tailwind, SCSS, CSS, icons and Storybook."
+summary = "A Claude Code skill that turns a Figma file into a design system for the web or a game: tokens, MUI, Tailwind, CSS, Unity, Unreal, Godot, icons and Storybook."
 
 [projects.case_study]
-lede = "design2code is a set of Claude Code skills that take a Figma file to working code: design tokens, a theme in the format your project uses, React icon components and Storybook stories."
+lede = "design2code is a set of Claude Code skills that take a Figma file to working code: design tokens, a theme in the format your project uses, icons, and Storybook stories for web projects. Point it at a Unity, Unreal or Godot project and it writes game UI files instead."
 facts = [
     { value = "4", label = "skills: extract, icons, convert and stories" },
-    { value = "6", label = "output formats, from MUI to CSS custom properties" },
+    { value = "10", label = "output formats: 6 for the web, 4 for Unity, Unreal and Godot" },
     { value = "Round-trip", label = "with the MUI Figma plugin, checked byte for byte" },
 ]
 stack = [
@@ -362,6 +362,10 @@ stack = [
     "Sass",
     "Storybook",
     "TypeScript",
+    "Unity",
+    "Unreal Engine",
+    "Godot",
+    "Blender",
 ]
 
 [[projects.case_study.sections]]
@@ -373,9 +377,16 @@ heading = "How it works"
 bullets = [
     "figma-extract reads the Figma file and writes the tokens as a typed theme file.",
     "theme-convert turns those tokens into a MUI theme, a MUI Figma plugin theme, a Tailwind config, Sass variables, CSS custom properties or a styled-components theme, picking formats from the project's dependencies.",
-    "figma-icons turns icons into React components.",
-    "theme-stories writes Storybook stories so the system can be browsed.",
+    "figma-icons turns icons into React components, or into plain SVG and PNG files for a game engine.",
+    "theme-stories writes Storybook stories so the system can be browsed. It is skipped for game projects, where the tokens are checked inside the engine.",
 ]
+
+[[projects.case_study.sections]]
+heading = "Built for games too"
+body = """
+Game UI designers work in Figma as well, but the result has to be rebuilt inside an engine with its own units, color spaces and font rules. Run it in a Unity, Unreal or Godot project (or pass --target) and the same tokens come out as a Unity USS stylesheet and C# constants, Unreal DataTables with colors converted to linear and font sizes adjusted for the project's UMG font setting, or a Godot theme. It also picks up corner radius, safe-area margins and the reference resolution the design was made at. Anything an engine can't express, such as line height in Unity, is listed in the run report instead of guessed.
+
+A companion /design skill covers the work before the code. It opens with a short goal interview, then helps with research, flows, wireframes, mockups and critique for games, apps and websites, and hands the approved design to design2code. For games it spells out how Figma, Blender renders, the engine and an in-engine assistant such as Aura AI (for Unity and Unreal) share the work, and writes the handoff spec that assistant needs."""
 
 [[projects.case_study.sections]]
 heading = "Rules that keep it honest"
@@ -383,7 +394,7 @@ body = "The MUI converter follows the MUI Figma plugin's contract exactly: it em
 
 [[projects.case_study.sections]]
 heading = "Try it"
-body = "The converter on this site runs the theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS."
+body = "The converter on this site runs the web theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS. The game engine formats come from a script in the repository, with a sample HUD and its generated Unity, Unreal and Godot files in the examples folder."
 
 [[projects]]
 title = "The Club"
