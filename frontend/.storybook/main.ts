@@ -6,11 +6,9 @@ import type { StorybookConfig } from '@storybook/react-vite';
  * story in light and dark (storybook-tests/).
  */
 const config: StorybookConfig = {
-  framework: '@storybook/react-vite',
+  framework: { name: '@storybook/react-vite', options: { builder: { viteConfigPath: '.storybook/vite.config.ts' } } },
   stories: ['../src/**/*.stories.@(ts|tsx)'],
-  // Served from gilbertanderson.com/storybook/. The site's public/ folder (resumes, project images)
-  // is not copied in: stories link to those files at their site paths instead.
-  staticDirs: [],
-  viteFinal: async (cfg) => ({ ...cfg, base: './', publicDir: false, build: { ...cfg.build, rollupOptions: { ...cfg.build?.rollupOptions, output: {} } } }),
+  // Served from gilbertanderson.com/storybook/, so asset paths are relative.
+  viteFinal: async (cfg) => ({ ...cfg, base: './' }),
 };
 export default config;
