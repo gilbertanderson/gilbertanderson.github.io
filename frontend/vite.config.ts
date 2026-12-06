@@ -52,6 +52,8 @@ export default defineConfig({
   base: '/',
   build: {
     rollupOptions: {
+      // The site, and StrikeWorks Studio at /strikeworks/, built from the same tokens and components.
+      input: { main: 'index.html', strikeworks: 'strikeworks/index.html' },
       output: {
         // Libraries change far less often than the content, so each gets its own long-cached file:
         // after a content update, returning visitors re-download only the small app chunk.

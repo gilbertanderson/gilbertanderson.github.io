@@ -95,3 +95,32 @@ test("The live site's Resume button matches its story", async (t) => {
     assert.deepEqual(site, sb);
   } finally { await ctx.close(); }
 });
+
+for (const mode of ["light", "dark"]) {
+  const tokensForMode = tokens.color[mode];
+  test(`StrikeWorks Studio page (${mode}): renders, passes WCAG 2.1 AA and keeps its claims honest`, async (tt) => {
+    if (!srv.siteBuilt) return tt.skip("site not built");
+    const { axe } = require("./helpers");
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: mode });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    try {
+      await page.goto(`${srv.base}/strikeworks/`);
+      await page.getByRole("heading", { level: 1 }).waitFor();
+      await settle(page);
+      assert.equal(await page.evaluate(() => document.documentElement.getAttribute("data-mui-color-scheme")), mode);
+      assert.deepEqual(await axe(page, "body"), [], "axe violations");
+      assert.deepEqual(errors, [], "page errors");
+      const cta = page.getByRole("link", { name: "Start a project" });
+      assert.equal(await cta.getAttribute("href"), "https://gilbertanderson.com/#contact");
+      assert.equal(await bg(cta), rgb(tokensForMode.ink.$value), "main call to action is solid ink");
+      for (const id of ["capabilities", "how", "work", "contracting", "join", "faq", "about"]) assert.ok(await page.locator(`section#${id}`).count(), `section ${id}`);
+      const text = (await page.locator("body").innerText()).toLowerCase();
+      // A small shop must not overstate its size or its clearance.
+      for (const phrase of ["team of experts", "our engineers are cleared", "facility clearance", "active ts/sci"]) assert.ok(!text.includes(phrase), `must not say "${phrase}"`);
+      assert.ok(text.includes("ts/sci eligible"), "clearance worded as eligibility");
+    } finally { await ctx.close(); }
+  });
+}
