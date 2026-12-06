@@ -386,7 +386,7 @@ heading = "Built for games too"
 body = """
 Game UI designers work in Figma as well, but the result has to be rebuilt inside an engine with its own units, color spaces and font rules. Run it in a Unity, Unreal or Godot project (or pass --target) and the same tokens come out as a Unity USS stylesheet and C# constants, Unreal DataTables with colors converted to linear and font sizes adjusted for the project's UMG font setting, or a Godot theme. It also picks up corner radius, safe-area margins and the reference resolution the design was made at. Anything an engine can't express, such as line height in Unity, is listed in the run report instead of guessed.
 
-A companion /design skill covers the work before the code. It opens with a short goal interview, then helps with research, flows, wireframes, mockups and critique for games, apps and websites, and hands the approved design to design2code. For games it spells out how Figma, Blender renders, the engine and an in-engine assistant such as Aura share the work, and writes the handoff spec that assistant needs."""
+A companion /design skill covers the work before the code. It opens with a short goal interview, then helps with research, flows, wireframes, mockups and critique for games, apps and websites, and hands the approved design to design2code. For games it spells out how Figma, Blender renders, the engine and an in-engine assistant such as Aura AI (for Unity and Unreal) share the work, and writes the handoff spec that assistant needs."""
 
 [[projects.case_study.sections]]
 heading = "Rules that keep it honest"
