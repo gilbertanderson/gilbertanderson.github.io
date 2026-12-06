@@ -1,5 +1,6 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
+import { configDefaults } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
@@ -76,5 +77,7 @@ export default defineConfig({
     environment: './src/test/jsdom-env.ts',
     setupFiles: ['./src/test/setup.ts'],
     env: { VITE_API_URL: 'http://api.test' },
+    // storybook-tests/ is Playwright, run by node --test against the built Storybook, not by Vitest.
+    exclude: [...configDefaults.exclude, 'storybook-tests/**'],
   },
 });

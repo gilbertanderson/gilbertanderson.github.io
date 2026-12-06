@@ -26,7 +26,7 @@ const enter = (delay: number) => ({ opacity: 0, animation: `${fadeUp} 700ms ${EA
  * The headline, one word at a time: each word rises out of a mask, and the configured highlight
  * words take the accent color. The text stays one sentence for screen readers.
  */
-function Headline({ text, highlights }: { text: string; highlights: string[] }) {
+export function Headline({ text, highlights }: { text: string; highlights: string[] }) {
   const marked = new Set(highlights.filter(Boolean).map((w) => w.toLowerCase()));
   const words = text.split(' ');
   return (
