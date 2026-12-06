@@ -1,0 +1,97 @@
+// The design, checked from a visitor's side: what they see and what happens when they use it.
+const { test, before, after } = require("node:test");
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { startServer, openStory, rgb, tokens, settle } = require("./helpers");
+
+let srv, browser;
+before(async () => { srv = await startServer(); browser = await chromium.launch(); });
+after(async () => { await browser?.close(); srv?.server.close(); });
+
+const bg = (loc) => loc.evaluate((el) => getComputedStyle(el).backgroundColor);
+const color = (loc) => loc.evaluate((el) => getComputedStyle(el).color);
+
+for (const mode of ["light", "dark"]) {
+  const t = tokens.color[mode];
+
+  test(`Tokens (${mode}): every swatch shows the value in tokens.json`, async () => {
+    const page = await openStory(browser, srv.sb, "foundations-tokens--colors", mode);
+    try {
+      for (const [name, tok] of Object.entries(t)) {
+        const swatch = page.locator(`[data-token="${name}"] [data-swatch]`);
+        assert.equal(await bg(swatch), rgb(tok.$value), `${name} swatch`);
+        assert.ok((await page.locator(`[data-token="${name}"]`).innerText()).includes(tok.$value), `${name} label`);
+      }
+    } finally { await page.context().close(); }
+  });
+
+  test(`Resume button (${mode}): stays solid ink at rest, on hover, on focus and while its menu is open`, async () => {
+    const page = await openStory(browser, srv.sb, "components-resumemenu--button", mode);
+    try {
+      // includeHidden: while the menu is open, MUI marks the rest of the page aria-hidden (correct modal behavior).
+      const button = page.getByRole("button", { name: "Resume", includeHidden: true });
+      const ink = rgb(t.ink.$value);
+      assert.equal(await bg(button), ink, "at rest");
+      assert.equal(await color(button), rgb(t.bg.$value), "label color");
+      const box = await button.boundingBox();
+      assert.ok(box.height >= tokens.size.cta.$value.value, `height ${box.height}`);
+
+      await button.hover();
+      await settle(page);
+      assert.equal(await bg(button), ink, "on hover");
+
+      await button.click();
+      const menu = page.getByRole("menu");
+      await menu.waitFor();
+      await settle(page);
+      assert.equal(await button.getAttribute("aria-expanded"), "true");
+      assert.deepEqual(await page.getByRole("menuitem").allInnerTexts().then((x) => x.map((s) => s.split("\n")[0])), ["PDF", "Word (.docx)"]);
+      assert.equal(await bg(button), ink, "while the menu is open");
+      assert.notEqual(await bg(button), rgb(t.accent.$value), "never accent blue");
+
+      await page.keyboard.press("Escape");
+      await menu.waitFor({ state: "hidden" });
+      await settle(page);
+      assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Resume", "focus returns to the button");
+      assert.equal(await bg(button), ink, "focused after the menu closes");
+    } finally { await page.context().close(); }
+  });
+
+  test(`Headline (${mode}): only the highlighted words take the accent`, async () => {
+    const page = await openStory(browser, srv.sb, "components-headline--site", mode);
+    try {
+      const word = (w) => page.locator("#storybook-root span span", { hasText: new RegExp(`^${w}$`) }).first();
+      await page.waitForTimeout(1200); // the words rise in; reduced motion skips most of it
+      for (const w of ["design", "build"]) assert.equal(await color(word(w)), rgb(t.accent.$value), `"${w}"`);
+      for (const w of ["interfaces", "software"]) assert.equal(await color(word(w)), rgb(t.ink.$value), `"${w}"`);
+      assert.equal(await page.getByRole("heading", { level: 1 }).innerText().then((s) => s.replace(/\s+/g, " ").trim()), "I design interfaces and build the software behind them.");
+    } finally { await page.context().close(); }
+  });
+
+  test(`TextLink (${mode}): a 44px touch target, and external links open safely in a new tab`, async () => {
+    const page = await openStory(browser, srv.sb, "components-textlink--external", mode);
+    try {
+      const link = page.getByRole("link", { name: /GitHub/ });
+      assert.ok((await link.boundingBox()).height >= tokens.size.touch.$value.value);
+      assert.equal(await link.getAttribute("target"), "_blank");
+      assert.match(await link.getAttribute("rel"), /noreferrer/);
+    } finally { await page.context().close(); }
+  });
+}
+
+test("The live site's Resume button matches its story", async (t) => {
+  if (!srv.siteBuilt) return t.skip("site not built");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${srv.base}/`);
+    const button = page.getByRole("button", { name: "Resume" }).first();
+    await button.waitFor();
+    const site = await button.evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
+    const story = await openStory(browser, srv.sb, "components-resumemenu--button", "light");
+    const sb = await story.getByRole("button", { name: "Resume" }).evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
+    await story.context().close();
+    assert.deepEqual(site, sb);
+  } finally { await ctx.close(); }
+});

@@ -1,0 +1,12 @@
+{
+  "name": "storybook-tests",
+  "private": true,
+  "description": "Playwright tests that check, as a visitor would, that every Storybook story renders the design tokens and components correctly in light and dark, and that the live site matches its stories",
+  "scripts": {
+    "test": "node --test --test-concurrency=1"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}
