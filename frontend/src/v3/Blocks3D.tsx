@@ -196,11 +196,12 @@ function Board({ dark }: { dark: boolean }) {
         // Wide enough, the text stays out of the board's side, so every column is in full colour.
         // On a phone the board is over the text: tinted glass, so the words stay in front.
         const clear = vw >= LANE_MIN;
-        let solid = clear ? 0.92 - 0.6 * dim : (dark ? 0.3 : 0.26) + 0.5 * boost + 0.2 * lit - 0.16 * dim;
-        let line = clear ? 0.55 - 0.35 * dim : 0.4 + boost - 0.18 * dim;
+        // Kept faint, so text stays at 4.5:1 or better where cubes sit behind it (WCAG 1.4.3).
+        let solid = clear ? 0.92 - 0.6 * dim : (dark ? 0.14 : 0.12) + 0.2 * boost + 0.08 * lit - 0.06 * dim;
+        let line = clear ? 0.55 - 0.35 * dim : 0.16 + 0.3 * boost - 0.06 * dim;
         if (lit > 0) {
-          solid = Math.max(solid, (clear ? 0.95 : 0.34) * lit);
-          line = Math.max(line, (clear ? 0.9 : 0.45) * lit);
+          solid = Math.max(solid, (clear ? 0.95 : 0.2) * lit);
+          line = Math.max(line, (clear ? 0.9 : 0.26) * lit);
         }
 
         // White letters (near-black on the light page) read against every chapter colour.

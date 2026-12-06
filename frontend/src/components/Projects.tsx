@@ -161,7 +161,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
       value={layout}
       onChange={(_, v: Layout | null) => v && setLayout(v)}
       aria-label="Project layout"
-      sx={{ '& .MuiToggleButton-root': { px: 1.75, minHeight: 40, textTransform: 'none', fontWeight: 500 } }}
+      sx={{ '& .MuiToggleButton-root': { px: 1.75, minHeight: 40, textTransform: 'none', fontWeight: 500, color: 'text.primary' } }}
     >
       <ToggleButton value="grid">Grid</ToggleButton>
       <ToggleButton value="list">List</ToggleButton>

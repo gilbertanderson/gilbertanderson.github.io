@@ -38,6 +38,12 @@ export function makeTheme(accent = '#0B63CE', accentOnDark = '#6CB2FF') {
     },
     components: {
       MuiButton: { defaultProps: { disableElevation: true } },
+      // Buttons draw no focus ring of their own, so every one gets a visible one (WCAG 2.4.7).
+      MuiButtonBase: {
+        styleOverrides: {
+          root: ({ theme }) => ({ '&.Mui-focusVisible': { outline: `2px solid ${theme.vars.palette.primary.main}`, outlineOffset: 2 } }),
+        },
+      },
     },
   });
 }
