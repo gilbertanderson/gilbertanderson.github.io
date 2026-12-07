@@ -2,7 +2,7 @@ import raw from './tokens.json';
 
 /** The design tokens, read from tokens.json (W3C Design Tokens format). Everything visual starts here. */
 type ColorToken = { $value: string; $description?: string };
-type Scheme = Record<'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'hover' | 'accent' | 'accent-ink', ColorToken>;
+type Scheme = Record<'bg' | 'surface' | 'ink' | 'muted' | 'line' | 'hover' | 'accent' | 'warm' | 'accent-ink', ColorToken>;
 
 const value = (t: ColorToken) => t.$value;
 // A family name with a space is quoted in CSS; generic names and single words are not.

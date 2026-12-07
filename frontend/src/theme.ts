@@ -14,6 +14,7 @@ export function makeTheme(accent = L.accent, accentOnDark = D.accent) {
       light: {
         palette: {
           primary: { main: accent },
+          secondary: { main: L.warm },
           background: { default: L.bg, paper: L.surface },
           text: { primary: L.ink, secondary: L.muted },
           divider: L.line,
@@ -23,6 +24,7 @@ export function makeTheme(accent = L.accent, accentOnDark = D.accent) {
       dark: {
         palette: {
           primary: { main: accentOnDark, contrastText: D['accent-ink'] },
+          secondary: { main: D.warm },
           background: { default: D.bg, paper: D.surface },
           text: { primary: D.ink, secondary: D.muted },
           divider: D.line,

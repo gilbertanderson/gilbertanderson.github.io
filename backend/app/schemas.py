@@ -22,6 +22,7 @@ class Site(Strict):
     title: str = Field(min_length=1, description="Short role line shown above the headline.")
     headline: str = Field(min_length=1)
     headline_highlights: list[str] = Field(default=[], description="Words in the headline shown in the accent color.")
+    headline_warm: list[str] = Field(default=[], description="Words in the headline shown in the warm light yellow-orange.")
     bio: str = ""
     url: HttpUrl
     accent: str = Field(default="#0B63CE", pattern=HEX_COLOR)
