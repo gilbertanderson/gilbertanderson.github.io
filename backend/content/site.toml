@@ -1165,7 +1165,7 @@ items = ["TypeScript", "Vite", "Next.js", "Redux", "Redux Toolkit", "RTK Query",
 
 [[tools]]
 group = "Testing & automation"
-items = ["Playwright", "Vitest", "Selenium", "Cypress", "PyTest", "Fortify", "Automated testing"]
+items = ["Playwright", "Vitest", "Selenium", "Cypress", "PyTest", "Fortify", "SonarQube", "Automated testing"]
 
 [[tools]]
 group = "Analytics & data visualization"
