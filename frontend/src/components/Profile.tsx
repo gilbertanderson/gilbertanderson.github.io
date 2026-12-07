@@ -26,8 +26,9 @@ const enter = (delay: number) => ({ opacity: 0, animation: `${fadeUp} 700ms ${EA
  * The headline, one word at a time: each word rises out of a mask, and the configured highlight
  * words take the accent color. The text stays one sentence for screen readers.
  */
-export function Headline({ text, highlights }: { text: string; highlights: string[] }) {
+export function Headline({ text, highlights, warm = [] }: { text: string; highlights: string[]; warm?: string[] }) {
   const marked = new Set(highlights.filter(Boolean).map((w) => w.toLowerCase()));
+  const warmed = new Set(warm.filter(Boolean).map((w) => w.toLowerCase()));
   const words = text.split(' ');
   return (
     <>
@@ -38,7 +39,7 @@ export function Headline({ text, highlights }: { text: string; highlights: strin
             <Box component="span" sx={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', pb: '0.08em', mb: '-0.08em' }}>
               <Box
                 component="span"
-                sx={{ display: 'inline-block', transform: 'translateY(105%)', animation: `${rise} 900ms ${EASE} ${250 + i * 70}ms forwards`, color: marked.has(bare) ? 'primary.main' : undefined, ...still }}
+                sx={{ display: 'inline-block', transform: 'translateY(105%)', animation: `${rise} 900ms ${EASE} ${250 + i * 70}ms forwards`, color: marked.has(bare) ? 'primary.main' : warmed.has(bare) ? 'secondary.main' : undefined, ...still }}
               >
                 {word}
               </Box>
@@ -129,7 +130,7 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
         >
           {site.name}
         </Box>
-        <Headline text={site.headline} highlights={site.headline_highlights ?? []} />
+        <Headline text={site.headline} highlights={site.headline_highlights ?? []} warm={site.headline_warm ?? []} />
       </Typography>
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
         <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', ...enter(1000) }}>

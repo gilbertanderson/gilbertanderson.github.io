@@ -752,6 +752,15 @@
             "description": "Words in the headline shown in the accent color.",
             "default": []
           },
+          "headline_warm": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Headline Warm",
+            "description": "Words in the headline shown in the warm light yellow-orange.",
+            "default": []
+          },
           "bio": {
             "type": "string",
             "title": "Bio",

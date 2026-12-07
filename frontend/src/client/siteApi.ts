@@ -37,6 +37,8 @@ export type Site = {
   headline: string;
   /** Words in the headline shown in the accent color. */
   headline_highlights?: string[];
+  /** Words in the headline shown in the warm light yellow-orange. */
+  headline_warm?: string[];
   bio?: string;
   url: string;
   accent?: string;
