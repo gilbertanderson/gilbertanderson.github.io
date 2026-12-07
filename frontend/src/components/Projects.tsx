@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import ToggleButton from '@mui/material/ToggleButton';
@@ -6,7 +6,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import type { Project } from '../client/siteApi';
 import { mono } from '../theme';
-import ChoiceMenu from './ChoiceMenu';
+import ChoiceMenu, { ChoicePopup, type Choice } from './ChoiceMenu';
 import Reveal from './Reveal';
 import Section from './Section';
 import TextLink from './TextLink';
@@ -15,6 +15,9 @@ type Numbered = { project: Project; n: string };
 type Layout = 'grid' | 'list';
 
 /** Where a click on the picture goes: the first "Try it" demo, or the project link if there's no demo. */
+export const demoChoices = (project: Project): Choice[] =>
+  (project.demos ?? []).map((d) => ({ label: d.label, hint: d.hint ?? undefined, href: d.url, external: true }));
+
 export function thumbHref(project: Project): string | undefined {
   return project.demos?.[0]?.url ?? project.url ?? undefined;
 }
@@ -32,6 +35,8 @@ export function caseStudyHref(project: Project): string | undefined {
 const webp = (src: string, size = '') => src.replace(/\.jpe?g$/, `${size}.webp`);
 
 function Thumb({ project }: { project: Project }) {
+  const popupId = useId();
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: '6px', overflow: 'hidden' } as const;
   const picture = project.image ? (
     <Box sx={frame}>
@@ -48,6 +53,25 @@ function Thumb({ project }: { project: Project }) {
     </Box>
   );
   const href = thumbHref(project);
+  const choices = demoChoices(project);
+  // With several builds to pick from, the picture opens the same menu as "Try it".
+  if (choices.length > 1) {
+    return (
+      <>
+        <Box
+          component="button"
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={(e: React.MouseEvent<HTMLElement>) => setAnchor(e.currentTarget)}
+          sx={{ display: 'block', width: 1, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', borderRadius: '6px', '&:hover img': { transform: 'scale(1.06)' } }}
+        >
+          {picture}
+        </Box>
+        <ChoicePopup id={popupId} anchor={anchor} onClose={() => setAnchor(null)} choices={choices} />
+      </>
+    );
+  }
   if (!href) return <Box aria-hidden="true">{picture}</Box>;
   // A mouse shortcut to the same place as "Try it". Keyboard and screen reader users get the labeled links below, so this one stays out of the tab order.
   return (
@@ -113,7 +137,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
               <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px' }}>
                 {p.url ? <TextLink href={p.url} external>{p.link_label ?? 'View on GitHub'}</TextLink> : null}
                 {p.demos?.length ? (
-                  <ChoiceMenu label="Try it" choices={p.demos.map((d) => ({ label: d.label, hint: d.hint ?? undefined, href: d.url, external: true }))} />
+                  <ChoiceMenu label="Try it" choices={demoChoices(p)} />
                 ) : null}
                 <ReadLinks project={p} />
               </Stack>
