@@ -25,7 +25,7 @@ for (const mode of ["light", "dark"]) {
     } finally { await page.context().close(); }
   });
 
-  test(`Resume button (${mode}): stays solid ink at rest, on hover, on focus and while its menu is open`, async () => {
+  test(`Resume button (${mode}): is solid ink at rest and on hover, and turns accent blue when clicked or while its menu is open`, async () => {
     const page = await openStory(browser, srv.sb, "components-resumemenu--button", mode);
     try {
       // includeHidden: while the menu is open, MUI marks the rest of the page aria-hidden (correct modal behavior).
@@ -46,14 +46,13 @@ for (const mode of ["light", "dark"]) {
       await settle(page);
       assert.equal(await button.getAttribute("aria-expanded"), "true");
       assert.deepEqual(await page.getByRole("menuitem").allInnerTexts().then((x) => x.map((s) => s.split("\n")[0])), ["PDF", "Word (.docx)"]);
-      assert.equal(await bg(button), ink, "while the menu is open");
-      assert.notEqual(await bg(button), rgb(t.accent.$value), "never accent blue");
+      assert.equal(await bg(button), rgb(t.accent.$value), "accent blue while the menu is open");
 
       await page.keyboard.press("Escape");
       await menu.waitFor({ state: "hidden" });
       await settle(page);
       assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Resume", "focus returns to the button");
-      assert.equal(await bg(button), ink, "focused after the menu closes");
+      assert.equal(await bg(button), rgb(t.accent.$value), "still blue while focused after the menu closes");
     } finally { await page.context().close(); }
   });
 

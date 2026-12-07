@@ -22,9 +22,9 @@ export const buttonLook = {
   fontWeight: 600,
   bgcolor: 'text.primary',
   color: 'background.default',
-  '&:hover, &:active, &.Mui-focusVisible, &[aria-expanded="true"]': { bgcolor: 'text.primary', color: 'background.default' },
-  '&:hover': { opacity: 0.88 },
-  // The shared blue focus ring would read as the button turning blue, so this one rings in its own color.
+  '&:hover': { bgcolor: 'text.primary', color: 'background.default', opacity: 0.88 },
+  // Clicking the button (which focuses it) or opening its menu turns it the accent blue. Declared after hover so it wins while the pointer is still over it.
+  '&:focus, &:active, &[aria-expanded="true"]': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
   '&.Mui-focusVisible': { outlineColor: 'text.primary' },
 } as const;
 

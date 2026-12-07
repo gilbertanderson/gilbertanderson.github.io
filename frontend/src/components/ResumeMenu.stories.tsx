@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import ResumeMenu from './ResumeMenu';
 
-/** The hero's main call to action. It stays solid ink in every state and never turns blue. */
+/** The hero's main call to action. Solid ink at rest and on hover; turns the accent blue when clicked (focused) or while its menu is open. */
 const meta: Meta<typeof ResumeMenu> = {
   title: 'Components/ResumeMenu',
   component: ResumeMenu,
