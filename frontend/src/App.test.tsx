@@ -127,6 +127,19 @@ describe('App', () => {
     expect(within(menu).getAllByRole('menuitem').map((m) => m.getAttribute('href'))).toEqual((withDemos.demos ?? []).map((d) => d.url));
   });
 
+  it('opens the same Try it menu when you click a project picture with several builds', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    const withDemos = content.projects.find((p) => (p.demos ?? []).length > 1);
+    if (!withDemos) return;
+    const work = screen.getByRole('region', { name: 'Projects' });
+    const card = within(work).getByRole('heading', { level: 4, name: withDemos.title }).closest('li') as HTMLElement;
+    // The picture is hidden from screen readers (the labeled controls beside it cover them), so find it by tag.
+    await user.click(card.querySelector('button[aria-hidden="true"]') as HTMLElement);
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getAllByRole('menuitem').map((m) => m.getAttribute('href'))).toEqual((withDemos.demos ?? []).map((d) => d.url));
+  });
+
   it('puts the case study and the write-up in one Read more menu', async () => {
     renderApp();
     const user = userEvent.setup();

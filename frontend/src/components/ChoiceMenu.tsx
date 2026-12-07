@@ -43,6 +43,26 @@ const linkLook = (fontSize?: number) => ({
   '&:hover': { textDecorationColor: 'currentColor' },
 });
 
+const choiceLinkProps = (c: Choice) => ({
+  href: c.href,
+  ...(c.download ? { download: true } : {}),
+  ...(c.external ? { target: '_blank', rel: 'noreferrer' } : {}),
+});
+
+/** The menu itself, so something other than the text control (a project's picture, say) can open the same choices. */
+export function ChoicePopup({ id, anchor, onClose, choices }: { id: string; anchor: HTMLElement | null; onClose: () => void; choices: Choice[] }) {
+  return (
+    <Menu id={`${id}-menu`} anchorEl={anchor} open={Boolean(anchor)} onClose={onClose} slotProps={{ list: { 'aria-labelledby': `${id}-button` } }}>
+      {choices.map((c) => (
+        <MenuItem key={c.href} component="a" {...choiceLinkProps(c)} onClick={onClose} sx={{ minHeight: 44, gap: 1.5 }}>
+          <span style={{ fontWeight: 600 }}>{c.label}</span>
+          {c.hint ? <span style={{ opacity: 0.7, fontSize: 13 }}>{c.hint}</span> : null}
+        </MenuItem>
+      ))}
+    </Menu>
+  );
+}
+
 /**
  * An underlined text control that opens a small menu of choices, styled like the other
  * text links. With a single choice there is nothing to pick, so it renders a plain link.
@@ -53,22 +73,9 @@ export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: 
   const open = Boolean(anchor);
   if (!choices.length) return null;
 
-  const linkProps = (c: Choice) => ({
-    href: c.href,
-    ...(c.download ? { download: true } : {}),
-    ...(c.external ? { target: '_blank', rel: 'noreferrer' } : {}),
-  });
+  const linkProps = choiceLinkProps;
 
-  const menu = (
-    <Menu id={`${id}-menu`} anchorEl={anchor} open={open} onClose={() => setAnchor(null)} slotProps={{ list: { 'aria-labelledby': `${id}-button` } }}>
-      {choices.map((c) => (
-        <MenuItem key={c.href} component="a" {...linkProps(c)} onClick={() => setAnchor(null)} sx={{ minHeight: 44, gap: 1.5 }}>
-          <span style={{ fontWeight: 600 }}>{c.label}</span>
-          {c.hint ? <span style={{ opacity: 0.7, fontSize: 13 }}>{c.hint}</span> : null}
-        </MenuItem>
-      ))}
-    </Menu>
-  );
+  const menu = <ChoicePopup id={id} anchor={anchor} onClose={() => setAnchor(null)} choices={choices} />;
 
   if (look === 'button') {
     const single = choices.length === 1;
