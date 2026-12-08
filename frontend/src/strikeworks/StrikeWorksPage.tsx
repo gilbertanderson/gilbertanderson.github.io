@@ -157,7 +157,7 @@ export default function StrikeWorksPage() {
       <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider' }}>
         <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1} sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 3, sm: 4 }, py: 4, color: 'text.secondary' }}>
           <Typography variant="body2">© {new Date().getFullYear()} StrikeWorks Studio</Typography>
-          <Typography variant="body2"><TextLink href={CONTACT} sx={{ minHeight: 0 }}>Contact</TextLink></Typography>
+          <Typography variant="body2"><TextLink href={CONTACT}>Contact</TextLink></Typography>
         </Stack>
       </Box>
     </Box>

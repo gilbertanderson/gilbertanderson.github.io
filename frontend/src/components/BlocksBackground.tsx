@@ -144,7 +144,8 @@ export default function BlocksBackground({ pieces: showPieces = true }: { pieces
         ctx.font = `500 11px ${mono}`;
         ctx.textBaseline = 'bottom';
         const chapter = CHAPTERS[active];
-        ctx.fillText(`CH ${String(active + 1).padStart(2, '0')} · ${chapter.label.toUpperCase()}`, left, top - cell * 2 - 18);
+        // Numbered like the chapter headings and the menu: the intro is 00, Projects is chapter 01.
+        ctx.fillText(`CH ${String(active).padStart(2, '0')} · ${chapter.label.toUpperCase()}`, left, top - cell * 2 - 18);
         ctx.fillText(`ROWS ${String(rowsDone).padStart(2, '0')}/${ROWS - 4}`, left, top - cell * 2 - 4);
         if (next) {
           const shape = ORIENTATIONS.find(([s]) => s === next!.shape)![1];
