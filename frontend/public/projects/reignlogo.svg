@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="The Reign crown mark upright, and turned 90 degrees so it reads as a blue R">
+<defs>
+<g id="ink-l"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><path d="M54 37.94V47H45.76Z"/></g>
+<g id="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></g>
+</defs>
+<rect width="640" height="400" fill="#FAFAF7"/>
+<g stroke="#EFEEE9" stroke-width="1"><path d="M0 80H640M0 160H640M0 240H640M0 320H640M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400"/></g>
+<g transform="translate(56 88) scale(3.5)"><use href="#ink-l" fill="#111214"/><use href="#r" fill="#111214"/></g>
+<g fill="none" stroke="#5A5B55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M296 160a34 34 0 0 1 48 0M336 146l8 14-15 3"/></g>
+<g transform="translate(360 88) scale(3.5) rotate(90 32 32)"><use href="#ink-l" fill="#111214"/><use href="#r" fill="#0B63CE"/></g>
+<text x="320" y="352" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" letter-spacing="1.5" fill="#5A5B55">CROWN  ·  TURN 90°  ·  R</text>
+</svg>

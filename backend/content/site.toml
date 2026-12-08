@@ -111,61 +111,53 @@ heading = "Testing"
 body = "32 Playwright and axe-core tests run against the production build and cover the features, Section 508 and security. The site's deploy workflow won't publish if any of them fail."
 
 [[projects]]
-title = "Reign Property Holdings"
-kind = "Business website"
-description = "The live website for a family-run rental company in New Orleans, on Cloudflare Pages with serverless functions for rental applications, a resident portal, availability calendars built from Airbnb and VRBO feeds, and a contact form. Checked by 34 automated tests on every pull request."
-url = "https://github.com/gilbertanderson/reignpropertyholdings"
-demos = [
-  { label = "Visit the site", hint = "Live at reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
-]
+title = "The Club"
+kind = "Web app"
+description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
 link_label = "View the code"
-image = "/projects/reignpropertyholdings.jpg"
-slug = "reignpropertyholdings"
-summary = "The live site for a New Orleans rental company: applications, a resident portal and availability calendars, on Cloudflare Pages."
+demos = [
+  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
+]
+image = "/projects/theclub.jpg"
+slug = "theclub"
+summary = "Eventbrite meets Instagram, with memberships: clubs, tiered member cards, ticketed events and a social feed, fully themeable."
 
 [projects.case_study]
-lede = "The live website for Reign Property Holdings, a family-run rental company in New Orleans. It's a fast static site on Cloudflare Pages, with a handful of serverless functions doing the work a small rental business actually needs."
+lede = "The Club puts a club's memberships, events and social life in one app. I rebuilt it from Share Crops to see how far the same architecture could stretch, and it runs entirely in the browser with simulated members."
 facts = [
-    { value = "34", label = "automated tests in 7 suites, run on every pull request" },
-    { value = "0", label = "secrets in the repository; tokens live only in Cloudflare" },
-    { value = "Live", label = "in production at reignpropertyholdings.com" },
+    { value = "31", label = "automated feature, Section 508 and security tests" },
+    { value = "6", label = "themes, plus any accent color and per-club colors" },
+    { value = "10 min", label = "checkout hold on tickets, with an automatic waitlist" },
 ]
 stack = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "Cloudflare Pages",
-    "Pages Functions",
-    "SendGrid",
-    "TurboTenant",
-    "iCal",
-    "GitHub Actions",
+    "React",
+    "TypeScript",
+    "React Query",
+    "Vite",
+    "Playwright",
+    "axe-core",
 ]
 
 [[projects.case_study.sections]]
-heading = "The brief"
-body = "A small rental company needs a site that looks trustworthy, shows its homes, and plugs into the tools it already runs on: TurboTenant for applications, screening and the resident portal, and Airbnb and VRBO for furnished stays between leases. I wanted all of that without a CMS or a server to maintain, so the pages are plain HTML, CSS and JavaScript, and the few things that need a server run as Cloudflare Pages Functions."
+heading = "The idea"
+body = "My hunch was that most clubs juggle a ticketing site, a social account and a spreadsheet of members, so I wanted to see what it looks like when those are one product, so a membership changes what you pay for a ticket and the photos from last night land in the same place you bought it."
 
 [[projects.case_study.sections]]
-heading = "Apply buttons that can't break"
-body = "Every home has its own apply route, and a function decides where it goes. It checks the home's own setting first, then the link recorded in the code, then an account-wide fallback, so a listing can be pointed somewhere new from the Cloudflare dashboard without a deploy."
+heading = "What's in it"
 bullets = [
-    "A home marked unavailable only ever uses its own link, so it never falls through to a generic application.",
-    "Only HTTPS links on TurboTenant's own domains are accepted, so a mistyped setting can't turn the route into an open redirect.",
-    "When a link is missing or rejected, the visitor lands on the contact form with the property already filled in, instead of a dead page.",
+    "Clubs and memberships: wax-seal emblems in each club's colors, tiers with dues, perks and guest passes, open or by-application joining, and numbered member cards in a wallet.",
+    "Events and tickets: ticket types with member pricing, members-only events, capacity with an automatic waitlist, a ten-minute checkout hold borrowed from BucketSeat, and scannable QR door codes.",
+    "Social: a photo feed with likes, comments and follows, club posts and notices, direct messages and club chats, with simulated members who answer within seconds.",
 ]
 
 [[projects.case_study.sections]]
-heading = "Availability without an API"
-body = "TurboTenant has no public API, and Airbnb and VRBO don't send the headers a browser would need to read their calendars directly. So a function fetches each platform's calendar export on the server, parses it and returns the busy dates, and the property pages draw a month-grid calendar from that one response.\n\nIt's deliberately a calendar to look at, not a booking engine: the city restricts short-term rentals in residential areas, so stays have a 30-night minimum and the booking still happens on Airbnb or VRBO. Booked days are struck through as well as tinted, so the state doesn't rely on color alone, and if no calendar data is available the calendar hides itself rather than showing every day as open."
+heading = "A theme engine with a contrast guard"
+body = "There are six themes (Black Tie, Invitation, Night Game, Riviera, Billiard Room and High Contrast), any accent color, three headline faces, corner styles and text sizes, and club pages take on each club's colors. Every color passes through one module that keeps text at WCAG AA, so no combination a visitor or a club picks can make the text unreadable."
 
 [[projects.case_study.sections]]
-heading = "Secrets stay out of the code"
-body = "The calendar feeds carry access tokens and the contact form needs a SendGrid key, so both live only in Cloudflare's settings and are never written to the repository. A status endpoint reports which settings are configured as simple yes or no values, never the values themselves, and the analytics beacon is added to pages by middleware only when its token is set."
-
-[[projects.case_study.sections]]
-heading = "Testing"
-body = "34 dependency-free Node tests in seven suites run on every pull request. They cover calendar parsing and date math (including end dates, leap years and month rollovers), listing status and link resolution, the analytics injection, the configuration report, the theme, and a house rule that every property card carries at least two tags, each backed by something the home's own page actually says."
+heading = "Same code, no server"
+body = "Like Share Crops, every screen talks to one API module. Here it's backed by a database in the browser that enforces the same rules a server would, which is why the demo can run on GitHub Pages. 31 Playwright and axe-core tests run against the production build, and the site won't deploy if they fail."
 
 [[projects]]
 title = "Nutrition Scanner"
@@ -398,54 +390,176 @@ heading = "Try it"
 body = "The converter on this site runs the web theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS. The game engine formats come from a script in the repository, with a sample HUD and its generated Unity, Unreal and Godot files in the examples folder."
 
 [[projects]]
-title = "The Club"
-category = "design"
-kind = "Web app"
-description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
-url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
+title = "Reign logo"
+kind = "Logo and identity"
+description = "A logo for Reign Property Holdings: a crown over a doorway that reads as an R when it turns 90 degrees. Two breaks separate the R from the crown, the R turns blue as it turns, the favicon is redrawn with wider breaks so it stays sharp at 32 pixels, and the mark turns in CSS 3D in the home page hero."
+url = "https://github.com/gilbertanderson/reignpropertyholdings"
 link_label = "View the code"
 demos = [
-  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
+  { label = "Watch it turn", hint = "Every step, with a mark you can turn", url = "https://gilbertanderson.com/reignlogo/" },
+  { label = "See it live", hint = "In the header and 3D hero of reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
 ]
-image = "/projects/theclub.jpg"
-slug = "theclub"
-summary = "Eventbrite meets Instagram, with memberships: clubs, tiered member cards, ticketed events and a social feed, fully themeable."
+category = "design"
+image = "/projects/reignlogo.svg"
+slug = "reignlogo"
+summary = "A crown over a doorway that turns into an R: the Reign Property Holdings logo, its two breaks, its favicon and its 3D turn."
 
 [projects.case_study]
-lede = "The Club puts a club's memberships, events and social life in one app. I rebuilt it from Share Crops to see how far the same architecture could stretch, and it runs entirely in the browser with simulated members."
+lede = "Reign Property Holdings needed a mark that could survive being shrunk into a browser tab and still be interesting enough to spin in a 3D hero, so I drew a crown over a doorway that reads as an R when you turn it 90 degrees, and then spent most of my time on two small breaks that make the R actually read."
 facts = [
-    { value = "31", label = "automated feature, Section 508 and security tests" },
-    { value = "6", label = "themes, plus any accent color and per-club colors" },
-    { value = "10 min", label = "checkout hold on tickets, with an automatic waitlist" },
+    { value = "90°", label = "turn from a crown to an R" },
+    { value = "2", label = "breaks that separate the R from the crown" },
+    { value = "2.5", label = "unit breaks in the favicon, up from 1.5, so they stay sharp at 32px" },
 ]
 stack = [
+    "SVG",
+    "CSS 3D transforms",
+    "Design tokens",
+    "HTML",
+    "Cloudflare Pages",
+]
+
+[[projects.case_study.sections]]
+heading = "The brief"
+body = "The Reign site used a roofline crown that was fine on its own, but it didn't say anything about the name, and once I moved the site onto my own design system I wanted a mark that earned its place in the header. Two constraints stayed in my head the whole time, since it had to work as a 16 pixel favicon and it had to be worth turning in the home page hero, so anything with fine detail or more than one color was out from the start."
+
+[[projects.case_study.sections]]
+heading = "A crown that turns into an R"
+body = """
+The idea I landed on is a crown sitting over a home, i.e. three points with a doorway cut into the middle, and when you turn it 90 degrees clockwise the base line becomes the R's stem, the rounded middle point becomes the bowl, the door becomes the counter and the right point becomes the leg. Upright, it's still just a crown over a home, which in my opinion is the right thing for a rental company to lead with.
+
+I went through a few rounds of the middle point on a design canvas, starting from the old roofline crown and trying my own rounded version and a wider bowl, and the version with a smaller pointed middle and a wider door was the one where both readings held up at the same time. I kept the end points short on purpose, because the taller they got the more the whole thing looked like a W and the less it looked like a crown."""
+
+[[projects.case_study.sections]]
+heading = "Two breaks that make the R"
+body = """
+Upright, the crown reads fine as one solid shape, but turned on its side the R kind of dissolved into the left point, so the first change was a 1.5 unit break between the left point and the rest of the mark, carried down through the base line as well. That one cut does a lot of work, since everything to the right of it is now the R and everything to the left is just the crown's extra point.
+
+The second break separates the leg from the bowl with a single diagonal that runs parallel to the right point's inner edge, from a cut in the base line up to the right edge, and I moved the base line up so the gap under the crown matches the 1.5 unit breaks. Getting those gaps even mattered more than I expected, because when one gap is a little wider than the others your eye reads it as a mistake rather than a decision."""
+
+[[projects.case_study.sections]]
+heading = "Blue only when it turns"
+body = "The mark takes the text color, so one drawing works on light and dark backgrounds, and the only time it uses color is when it turns. At that point just the R part (the middle point, the right point and the right three quarters of the base) goes blue while the left point stays ink, and that blue is the accent from my design system, so the logo, the buttons and the links all share one color instead of the logo bringing its own."
+
+[[projects.case_study.sections]]
+heading = "Small sizes and the 3D hero"
+body = "At 32 pixels a 1.5 unit break is less than a pixel wide and just smears into the shape, so the favicon is its own drawing with the breaks and the gap above the base widened to 2.5 units, which keeps every cut at least a pixel wide in a browser tab. On the home page the mark is built from stacked SVG layers in CSS 3D with a pointer tilt, and it turns from crown to R when you click it or hover over the words home and New Orleans, so the idea behind the logo is something visitors get to see for themselves rather than something I have to explain."
+
+[[projects]]
+title = "Design system"
+kind = "Design system"
+description = "One set of design tokens and one Storybook shared by three sites: this portfolio, the StrikeWorks Studio page and reignpropertyholdings.com. Colors for light and dark, type, radius, touch sizes and motion live in a single tokens file; the React sites build their theme from it, the static Reign site gets generated CSS custom properties, and Playwright checks every story for WCAG 2.1 AA in both schemes."
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/frontend/src/design"
+link_label = "View the tokens"
+demos = [
+  { label = "Open Storybook", hint = "Tokens and the components the site ships", url = "https://gilbertanderson.com/storybook/" },
+  { label = "Use the CSS tokens", hint = "The same tokens as --ga-* custom properties", url = "https://gilbertanderson.com/design/tokens.css" },
+]
+category = "design"
+image = "/projects/designsystem.svg"
+slug = "designsystem"
+summary = "One set of tokens and one Storybook shared by three sites, checked for WCAG 2.1 AA in light and dark on every story."
+
+[projects.case_study]
+lede = "I ended up with three sites that are really one brand, and every time I adjusted a color on one of them the others drifted a little further away, so I built one design system where a color or a font gets decided once and gilbertanderson.com, StrikeWorks Studio and reignpropertyholdings.com all follow it."
+facts = [
+    { value = "65", label = "tokens for color, type, radius, size and motion, light and dark together" },
+    { value = "3", label = "sites on one system, React and static HTML alike" },
+    { value = "AA", label = "WCAG 2.1 contrast on every story, in light and dark" },
+]
+stack = [
+    "Design tokens (W3C format)",
+    "Storybook",
     "React",
+    "MUI",
     "TypeScript",
-    "React Query",
-    "Vite",
     "Playwright",
     "axe-core",
+    "Vitest",
 ]
 
 [[projects.case_study.sections]]
-heading = "The idea"
-body = "My hunch was that most clubs juggle a ticketing site, a social account and a spreadsheet of members, so I wanted to see what it looks like when those are one product, so a membership changes what you pay for a ticket and the photos from last night land in the same place you bought it."
+heading = "Storybook is the source of truth"
+body = "Every token lives in one tokens file in the W3C Design Tokens format, with each color's light and dark value side by side, and the MUI theme for this site and the StrikeWorks page is built straight from it, so no hex value or font name is typed anywhere else. I chose Storybook over a written style guide because a style guide only tells you what the design is supposed to be, whereas Storybook renders the headline, the links, the Resume menu, the theme switch and even the whole StrikeWorks page exactly as the site ships them, so if the two ever disagree it shows up right away."
 
 [[projects.case_study.sections]]
-heading = "What's in it"
+heading = "What the tokens cover"
+body = "Beyond the basics of background, ink, muted text, lines and one blue accent with a warm second color, the tokens hold a few things I used to type by hand: the dark contact and footer band that stays dark in both schemes, five chapter hues that are decorative only, success and error colors, the three typefaces (Space Grotesk for display, Inter for text and IBM Plex Mono for labels), two corner radii, a 44 pixel touch size and a single easing curve with a handful of durations. Keeping motion in the system was a small decision that paid off, since every reveal on the site now moves the same way without me having to remember the numbers."
+
+[[projects.case_study.sections]]
+heading = "Reaching a site that isn't React"
+body = "Reign is plain HTML and CSS on Cloudflare Pages, so it can't import a JSON file the way the React sites do. A script generates a tokens.css file of --ga-* custom properties from the same tokens, served at gilbertanderson.com/design/tokens.css, and a test fails if that file falls behind. Reign keeps its own CSS names, so a table in Storybook maps each token to Reign's name and Reign's own tests check its stylesheet against that table, which in my view is the piece that keeps the three sites honest, since a change on one side can't quietly skip the other."
+
+[[projects.case_study.sections]]
+heading = "Tested from the visitor's side"
+body = "Playwright runs against the built Storybook and the built site. It checks every story in light and dark for WCAG 2.1 AA with axe and for page errors, and it checks components the way a visitor meets them, e.g. links are at least 44 pixels tall, the theme switch names the scheme it switches to, and the live Resume button matches its story. The Reign logo was designed on this system too, which is why its blue is the same accent you see on the links on this page."
+
+[[projects]]
+title = "Reign Property Holdings"
+kind = "Website design"
+category = "design"
+description = "The live website for a family-run rental company in New Orleans, redesigned renter first on my own design system: a crown logo that turns into an R in a 3D hero, a light and dark theme switch, and every step from browsing homes to applying and paying rent routed through TurboTenant. It runs on Cloudflare Pages with serverless functions for applications, the resident portal, availability calendars from Airbnb and VRBO, and the contact form, checked by 203 automated tests on every pull request."
+url = "https://github.com/gilbertanderson/reignpropertyholdings"
+demos = [
+  { label = "Visit the site", hint = "Live at reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
+]
+link_label = "View the code"
+image = "/projects/reignpropertyholdings.jpg"
+slug = "reignpropertyholdings"
+summary = "A renter-first redesign of a New Orleans rental company's live site, on my design system, with a crown logo that turns into an R in 3D."
+
+[projects.case_study]
+lede = "The live website for Reign Property Holdings, a family-run rental company in New Orleans. I redesigned it around the renter on the same design system as this site, and it stays a fast static site on Cloudflare Pages, with a handful of serverless functions doing the work a small rental business actually needs."
+facts = [
+    { value = "203", label = "automated tests in 8 suites, run on every pull request" },
+    { value = "0", label = "secrets in the repository; tokens live only in Cloudflare" },
+    { value = "Live", label = "in production at reignpropertyholdings.com" },
+]
+stack = [
+    "Design tokens",
+    "CSS 3D transforms",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Cloudflare Pages",
+    "Pages Functions",
+    "SendGrid",
+    "TurboTenant",
+    "iCal",
+    "GitHub Actions",
+]
+
+[[projects.case_study.sections]]
+heading = "The brief"
+body = "A small rental company needs a site that looks trustworthy, shows its homes, and plugs into the tools it already runs on: TurboTenant for applications, screening and the resident portal, and Airbnb and VRBO for furnished stays between leases. I wanted all of that without a CMS or a server to maintain, so the pages are plain HTML, CSS and JavaScript, and the few things that need a server run as Cloudflare Pages Functions."
+
+[[projects.case_study.sections]]
+heading = "A renter-first redesign"
+body = """
+The old site read like a brochure, so I rebuilt it around what a prospective renter actually wants to do, which is see what's open, understand how applying works and get to the application, and the featured home, its status and the Apply on TurboTenant button now sit right under the headline. Applications, the lease and rent all run through one free TurboTenant account, so the site's job is to explain that clearly and hand people off at the right moment rather than reinvent it.
+
+The redesign runs on the same design system as this portfolio, mirrored into Reign's own CSS names and checked by a test against the token mapping in Storybook, and it has a sun and moon switch for light and dark like this site. The new crown logo turns into an R in a CSS 3D hero when you click it or hover over home and New Orleans, and I wrote up how that mark came together in its own case study."""
+
+[[projects.case_study.sections]]
+heading = "Apply buttons that can't break"
+body = "Every home has its own apply route, and a function decides where it goes. It checks the home's own setting first, then the link recorded in the code, then an account-wide fallback, so a listing can be pointed somewhere new from the Cloudflare dashboard without a deploy."
 bullets = [
-    "Clubs and memberships: wax-seal emblems in each club's colors, tiers with dues, perks and guest passes, open or by-application joining, and numbered member cards in a wallet.",
-    "Events and tickets: ticket types with member pricing, members-only events, capacity with an automatic waitlist, a ten-minute checkout hold borrowed from BucketSeat, and scannable QR door codes.",
-    "Social: a photo feed with likes, comments and follows, club posts and notices, direct messages and club chats, with simulated members who answer within seconds.",
+    "A home marked unavailable only ever uses its own link, so it never falls through to a generic application.",
+    "Only HTTPS links on TurboTenant's own domains are accepted, so a mistyped setting can't turn the route into an open redirect.",
+    "When a link is missing or rejected, the visitor lands on the contact form with the property already filled in, instead of a dead page.",
 ]
 
 [[projects.case_study.sections]]
-heading = "A theme engine with a contrast guard"
-body = "There are six themes (Black Tie, Invitation, Night Game, Riviera, Billiard Room and High Contrast), any accent color, three headline faces, corner styles and text sizes, and club pages take on each club's colors. Every color passes through one module that keeps text at WCAG AA, so no combination a visitor or a club picks can make the text unreadable."
+heading = "Availability without an API"
+body = "TurboTenant has no public API, and Airbnb and VRBO don't send the headers a browser would need to read their calendars directly. So a function fetches each platform's calendar export on the server, parses it and returns the busy dates, and the property pages draw a month-grid calendar from that one response.\n\nIt's deliberately a calendar to look at, not a booking engine: the city restricts short-term rentals in residential areas, so stays have a 30-night minimum and the booking still happens on Airbnb or VRBO. Booked days are struck through as well as tinted, so the state doesn't rely on color alone, and if no calendar data is available the calendar hides itself rather than showing every day as open."
 
 [[projects.case_study.sections]]
-heading = "Same code, no server"
-body = "Like Share Crops, every screen talks to one API module. Here it's backed by a database in the browser that enforces the same rules a server would, which is why the demo can run on GitHub Pages. 31 Playwright and axe-core tests run against the production build, and the site won't deploy if they fail."
+heading = "Secrets stay out of the code"
+body = "The calendar feeds carry access tokens and the contact form needs a SendGrid key, so both live only in Cloudflare's settings and are never written to the repository. A status endpoint reports which settings are configured as simple yes or no values, never the values themselves, and the analytics beacon is added to pages by middleware only when its token is set."
+
+[[projects.case_study.sections]]
+heading = "Testing"
+body = "203 dependency-free Node tests in eight suites run on every pull request. They cover calendar parsing and date math (including end dates, leap years and month rollovers), listing status and link resolution, the analytics injection, the configuration report, the theme, and a house rule that every property card carries at least two tags, each backed by something the home's own page actually says."
 
 [[projects]]
 title = "Share Crops"

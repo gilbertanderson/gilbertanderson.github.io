@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reign logo: a crown that turns into an R | Gilbert Anderson</title>
+<meta name="description" content="How I designed the Reign Property Holdings logo: a crown over a doorway that reads as an R when it turns, two breaks, a favicon redrawn for 32 pixels, and the design system it sits on." />
+<link rel="canonical" href="https://gilbertanderson.com/reignlogo/" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Reign logo: a crown that turns into an R" />
+<meta property="og:description" content="Every step of the Reign Property Holdings logo, with a mark you can turn." />
+<meta property="og:url" content="https://gilbertanderson.com/reignlogo/" />
+<meta property="og:image" content="https://gilbertanderson.com/projects/reignlogo.svg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<script>(function(){try{var s=localStorage.getItem('ga-color-mode');if(s==='light'||s==='dark')document.documentElement.setAttribute('data-mui-color-scheme',s)}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="/design/tokens.css" />
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light}
+@media (prefers-color-scheme:dark){html:not([data-mui-color-scheme=light]){color-scheme:dark}}
+html[data-mui-color-scheme=dark]{color-scheme:dark}
+body{margin:0;background:var(--ga-bg);color:var(--ga-ink);font:18px/1.65 var(--ga-font-text)}
+a{color:var(--ga-accent)}a:hover{color:var(--ga-accent-strong)}
+:focus-visible{outline:2px solid var(--ga-accent);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ga-surface);padding:10px;border-radius:var(--ga-radius-sm)}.skip:focus{top:8px}
+header,main,footer{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+header .home{font:700 18px var(--ga-font-display);color:var(--ga-ink);text-decoration:none;min-height:var(--ga-size-touch);display:inline-flex;align-items:center}
+header nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+header nav a{min-height:var(--ga-size-touch);display:inline-flex;align-items:center}
+.kicker,.k{font:500 13px var(--ga-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ga-muted);margin:0 0 8px}
+.kicker{color:var(--ga-accent);margin-top:28px;display:flex;align-items:center;gap:8px}
+.kicker:before{content:"";width:24px;height:1.5px;background:var(--ga-accent)}
+h1{font:600 clamp(40px,7vw,72px)/1 var(--ga-font-display);letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance;max-width:16ch}
+.lede{font:500 clamp(20px,2.4vw,24px)/1.45 var(--ga-font-display);letter-spacing:-.01em;margin:0 0 30px;max-width:46ch;text-wrap:pretty}
+h2{font:600 clamp(28px,4vw,36px)/1.1 var(--ga-font-display);letter-spacing:-.025em;margin:72px 0 14px}
+h3,h2.h3{font:600 20px/1.2 var(--ga-font-display);letter-spacing:-.015em;margin:0 0 6px}
+p{margin:0 0 16px}
+.prose{max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;background:var(--ga-surface);border:1px solid var(--ga-line);border-radius:var(--ga-radius-lg);padding:40px}
+.turn{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:var(--ga-ink);display:grid;place-items:center;border-radius:var(--ga-radius-lg)}
+.turn svg{width:min(320px,70vw);height:auto;display:block;transition:transform var(--ga-rise) var(--ga-ease)}
+.turn .r{transition:fill var(--ga-fade) var(--ga-ease)}
+.turn[aria-pressed=true] svg{transform:rotate(90deg)}
+.turn[aria-pressed=true] .r{fill:var(--ga-accent)}
+.btn{display:inline-flex;align-items:center;min-height:var(--ga-size-cta);padding:0 22px;border-radius:var(--ga-radius-sm);background:var(--ga-ink);color:var(--ga-bg);font:600 16px var(--ga-font-text);border:0;cursor:pointer;text-decoration:none}
+.btn:hover{color:var(--ga-bg);opacity:.9}
+.ctas{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.ctas a:not(.btn){font-weight:600;min-height:var(--ga-size-touch);display:inline-flex;align-items:center}
+.legend{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px;font-size:16px;color:var(--ga-soft)}
+.legend b{font:500 13px var(--ga-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ga-ink);display:inline-block;min-width:92px}
+.stages{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.stage{background:var(--ga-surface);border:1px solid var(--ga-line);border-radius:var(--ga-radius-lg);padding:22px}
+.stage:last-child{border-color:var(--ga-ink)}
+.stage .art{display:flex;gap:18px;align-items:center;margin-bottom:16px;color:var(--ga-ink)}
+.stage svg{width:96px;height:96px;display:block;fill:currentColor}
+.stage svg.turned{transform:rotate(90deg);width:64px;height:64px;opacity:.85}
+.stage svg.turned .r{fill:var(--ga-accent)}
+.stage p:last-child{margin:0;font-size:16px;color:var(--ga-soft);line-height:1.55}
+.mark{fill:currentColor}
+.favs{list-style:none;padding:0;margin:24px 0 0;display:flex;gap:28px;align-items:flex-end;flex-wrap:wrap}
+.favs li{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 13px var(--ga-font-mono);color:var(--ga-muted)}
+.tile{display:grid;place-items:center;background:var(--ga-ink);fill:var(--ga-bg)}
+.tile svg{display:block}
+.swatches{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.swatches li{border:1px solid var(--ga-line);border-radius:var(--ga-radius-lg);overflow:hidden;background:var(--ga-surface);font-size:14px}
+.swatches i{display:block;height:56px;border-bottom:1px solid var(--ga-line)}
+.swatches span{display:block;padding:10px 12px;font-family:var(--ga-font-mono);font-size:12.5px;color:var(--ga-soft)}
+.next{margin:72px 0 0;padding:26px 0;border-top:1px solid var(--ga-line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.next a{text-decoration:none;color:var(--ga-ink);min-height:var(--ga-size-touch)}
+.next small{display:block;font:500 13px var(--ga-font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ga-muted);margin-bottom:4px}
+.next b{font:600 24px var(--ga-font-display);letter-spacing:-.02em}
+.next a:hover b{color:var(--ga-accent)}
+footer{padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--ga-muted)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:24px}}
+@media (prefers-reduced-motion:reduce){.turn svg,.turn .r{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="home" href="/">Gilbert Anderson</a>
+  <nav aria-label="Main"><a href="/#work">Projects</a><a href="/work/reignlogo/">Case study</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main">
+  <p class="kicker">Logo and identity · Reign Property Holdings</p>
+  <h1>A crown that turns into an R</h1>
+  <p class="lede">Reign Property Holdings needed a mark that could survive being shrunk into a browser tab and still be interesting enough to spin in a 3D hero, so I drew a crown over a doorway that reads as an R when you turn it 90 degrees.</p>
+
+  <section class="hero" aria-label="The mark">
+    <button class="turn" type="button" aria-pressed="false" aria-label="Turn the mark 90 degrees"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ink"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><path d="M54 37.94V47H45.76Z"/></g><g class="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></g></svg></button>
+    <div>
+      <p class="k">Try it</p>
+      <h2 class="h3">Turn the crown, read the R</h2>
+      <p>Turned 90 degrees clockwise, the base line becomes the R's stem, the rounded middle point becomes the bowl, the door becomes the counter and the right point becomes the leg, and only the R part picks up the blue.</p>
+      <div class="ctas"><button class="btn" type="button" data-turn>Turn it</button><a href="https://reignpropertyholdings.com/">See it live ↗</a></div>
+    </div>
+  </section>
+
+  <section class="prose">
+    <h2>The brief</h2>
+    <p>The Reign site used a roofline crown that was fine on its own, but it didn&#x27;t say anything about the name, and once I moved the site onto my own design system I wanted a mark that earned its place in the header. Two constraints stayed in my head the whole time, since it had to work as a 16 pixel favicon and it had to be worth turning in the home page hero, so anything with fine detail or more than one color was out from the start.</p><p>The idea I landed on is a crown sitting over a home, i.e. three points with a doorway cut into the middle, and when you turn it on its side the same shapes spell an R. Upright, it&#x27;s still just a crown over a home, which in my opinion is the right thing for a rental company to lead with.</p>
+  </section>
+
+  <section>
+    <h2 class="prose">How it got there</h2>
+    <p class="prose">I worked through these on a design canvas. Each card shows the mark upright and, once the rounds started, turned the way it reads as an R. The shapes are redrawn from that canvas and from the live site.</p>
+    <ol class="stages"><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47V24l11.5 9L32 13l10.5 20L54 24v23H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></svg></div><p class="k">Before</p><h3>The roofline crown</h3><p>The mark the site had: a crown drawn as a roofline. Fine on its own, but it said nothing about the name.</p></li><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47 L10.91 22.8 L21 32 L21 22.5 C21 16.42 25.92 11.5 32 11.5 C38.08 11.5 43 16.42 43 22.5 L43 32 L54 21.9 L54 47 Z M28.5 47 L28.5 39 C28.5 37.07 30.07 35.5 32 35.5 C33.93 35.5 35.5 37.07 35.5 39 L35.5 47 Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></svg><svg class="mark turned" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47 L10.91 22.8 L21 32 L21 22.5 C21 16.42 25.92 11.5 32 11.5 C38.08 11.5 43 16.42 43 22.5 L43 32 L54 21.9 L54 47 Z M28.5 47 L28.5 39 C28.5 37.07 30.07 35.5 32 35.5 C33.93 35.5 35.5 37.07 35.5 39 L35.5 47 Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></svg></div><p class="k">Round 1</p><h3>A rounded middle</h3><p>My own edit on the canvas, with a rounded middle point that starts to look like the bowl of an R.</p></li><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47V11l8 13.5V11h12a10.5 10.5 0 0 1 8.2 17.1L54 11v36H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></svg><svg class="mark turned" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47V11l8 13.5V11h12a10.5 10.5 0 0 1 8.2 17.1L54 11v36H10Zm18.5 0V39a3.5 3.5 0 0 1 7 0v8h-7Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></svg></div><p class="k">Round 2</p><h3>A wider bowl</h3><p>Pushing the bowl wider made the R louder, but the crown stopped reading as a crown.</p></li><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47V21L20 32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V47ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="48.5" width="44" height="3.5"/></svg><svg class="mark turned" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M10 47V21L20 32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V47ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="10" y="48.5" width="44" height="3.5"/></svg></div><p class="k">Chosen</p><h3>Smaller point, wider door</h3><p>A smaller pointed middle and a wider door, with short end points, so both readings hold at once.</p></li><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ink"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/></g><g class="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V47ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="34" height="3.5"/></g></svg><svg class="mark turned" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ink"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/></g><g class="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V47ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="34" height="3.5"/></g></svg></div><p class="k">Break 1</p><h3>Cut the R loose</h3><p>A 1.5 unit break between the left point and the rest, carried through the base. Everything right of it is the R, and that part turns blue.</p></li><li class="stage"><div class="art"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ink"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><path d="M54 37.94V47H45.76Z"/></g><g class="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></g></svg><svg class="mark turned" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g class="ink"><path d="M10 47V21l8.5 9.35V47Z"/><rect x="10" y="48.5" width="8.5" height="3.5"/><path d="M54 37.94V47H45.76Z"/></g><g class="r"><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V35.71L43.74 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><rect x="20" y="48.5" width="24" height="3.5"/><rect x="45.5" y="48.5" width="8.5" height="3.5"/></g></svg></div><p class="k">Break 2</p><h3>Give it a leg</h3><p>One diagonal, parallel to the right point&#x27;s inner edge, separates the leg from the bowl. The base moves up so every gap is 1.5 units.</p></li></ol>
+  </section>
+
+  <section class="prose">
+    <h2>Two breaks that make the R</h2>
+    <p>Upright, the crown reads fine as one solid shape, but turned on its side the R kind of dissolved into the left point, so the first change was a 1.5 unit break between the left point and the rest of the mark, carried down through the base line as well. That one cut does a lot of work, since everything to the right of it is now the R and everything to the left is just the crown&#x27;s extra point.</p><p>The second break separates the leg from the bowl with a single diagonal that runs parallel to the right point&#x27;s inner edge, from a cut in the base line up to the right edge, and I moved the base line up so the gap under the crown matches the 1.5 unit breaks. Getting those gaps even mattered more than I expected, because when one gap is a little wider than the others your eye reads it as a mistake rather than a decision.</p><p>The mark takes the text color, so one drawing works on light and dark backgrounds, and the only time it uses color is when it turns. At that point just the R part (the middle point, the right point and the right three quarters of the base) goes blue while the left point and the small corner below the leg stay ink.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Small sizes</h2>
+    <p>At 32 pixels a 1.5 unit break is less than a pixel wide and just smears into the shape, so the favicon is its own drawing with the breaks and the gap above the base widened to 2.5 units, which keeps every cut at least a pixel wide in a browser tab.</p>
+    <ul class="favs" aria-label="The favicon at 64, 32 and 16 pixels"><li><span class="tile" style="width:64px;height:64px;border-radius:14px"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(0.88) translate(-32 -34.5)"><path d="M10 47V21l7.5 8.25V47Z"/><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V34.97L43.06 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path d="M54 38.83V47H46.44Z"/><rect x="10" y="49.5" width="7.5" height="3.5"/><rect x="20" y="49.5" width="23.5" height="3.5"/><rect x="46" y="49.5" width="8" height="3.5"/></g></svg></span><span>64px</span></li><li><span class="tile" style="width:32px;height:32px;border-radius:7px"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(0.88) translate(-32 -34.5)"><path d="M10 47V21l7.5 8.25V47Z"/><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V34.97L43.06 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path d="M54 38.83V47H46.44Z"/><rect x="10" y="49.5" width="7.5" height="3.5"/><rect x="20" y="49.5" width="23.5" height="3.5"/><rect x="46" y="49.5" width="8" height="3.5"/></g></svg></span><span>32px</span></li><li><span class="tile" style="width:16px;height:16px;border-radius:4px"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true" focusable="false"><g transform="translate(32 32) scale(0.88) translate(-32 -34.5)"><path d="M10 47V21l7.5 8.25V47Z"/><path fill-rule="evenodd" d="M20 47V32A20 20 0 0 1 32 16A20 20 0 0 1 44 32L54 21V34.97L43.06 47H20ZM27.5 47V36.5a4.5 4.5 0 0 1 9 0V47h-9Z"/><path d="M54 38.83V47H46.44Z"/><rect x="10" y="49.5" width="7.5" height="3.5"/><rect x="20" y="49.5" width="23.5" height="3.5"/><rect x="46" y="49.5" width="8" height="3.5"/></g></svg></span><span>16px</span></li></ul>
+  </section>
+
+  <section class="prose">
+    <h2>The 3D hero</h2>
+    <p>On the Reign home page the mark is built from stacked SVG layers in CSS 3D with a pointer tilt, and it turns from crown to R when you click it or hover over the words home and New Orleans, so the idea behind the logo is something visitors get to see for themselves rather than something I have to explain.</p>
+  </section>
+
+  <section class="prose">
+    <h2>Built on my design system</h2>
+    <p>The logo isn&#x27;t a one-off, since Reign, this portfolio and the StrikeWorks Studio page all run on one design system with Storybook as the source of truth. Every color, font, radius, touch size and motion curve lives in one tokens file with its light and dark values side by side; the React sites build their theme from it, and Reign, which is plain HTML, gets the same tokens as generated CSS custom properties that its own tests check against a mapping in Storybook.</p><p>That is why the R&#x27;s blue is the exact accent on the links here, and why this page switches to dark with the rest of the site without a single color typed into it. Playwright checks every story in light and dark for WCAG 2.1 AA, so the blue had to pass contrast in both schemes before it was allowed anywhere near the logo.</p>
+    <ul class="swatches" aria-label="Tokens this page uses">
+      <li><i style="background:var(--ga-ink)"></i><span>--ga-ink</span></li>
+      <li><i style="background:var(--ga-accent)"></i><span>--ga-accent</span></li>
+      <li><i style="background:var(--ga-warm)"></i><span>--ga-warm</span></li>
+      <li><i style="background:var(--ga-surface)"></i><span>--ga-surface</span></li>
+      <li><i style="background:var(--ga-bg)"></i><span>--ga-bg</span></li>
+      <li><i style="background:var(--ga-line)"></i><span>--ga-line</span></li>
+    </ul>
+    <p style="margin-top:20px"><a href="/work/designsystem/">Read about the design system</a> or <a href="https://gilbertanderson.com/storybook/">open it in Storybook ↗</a>.</p>
+  </section>
+
+  <nav class="next" aria-label="More work"><a href="/#work"><small>Back to</small><b>All projects</b></a><a href="/work/reignlogo/" style="text-align:right"><small>Read the</small><b>Case study →</b></a></nav>
+</main>
+<footer>© Gilbert Anderson. More work at <a href="/">gilbertanderson.com</a>.</footer>
+<script>
+(function(){
+  var t=document.querySelector('.turn');
+  function flip(){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true')}
+  t.addEventListener('click',flip);
+  document.querySelector('[data-turn]').addEventListener('click',flip);
+})();
+</script>
+</body>
+</html>
