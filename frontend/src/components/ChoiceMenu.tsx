@@ -22,9 +22,10 @@ export const buttonLook = {
   fontWeight: 600,
   bgcolor: 'text.primary',
   color: 'background.default',
-  '&:hover': { bgcolor: 'text.primary', color: 'background.default', opacity: 0.88 },
-  // Clicking the button (which focuses it) or opening its menu turns it the accent blue. Declared after hover so it wins while the pointer is still over it.
-  '&:focus, &:active, &[aria-expanded="true"]': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
+  // Accent blue on hover only — click/focus/open menu keep the ink fill so it returns to white when the pointer leaves.
+  '&:hover': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
+  '&:focus, &:active, &[aria-expanded="true"]': { bgcolor: 'text.primary', color: 'background.default', opacity: 1 },
+  '&:focus:hover, &:active:hover, &[aria-expanded="true"]:hover': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
   '&.Mui-focusVisible': { outlineColor: 'text.primary' },
 } as const;
 

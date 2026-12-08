@@ -25,12 +25,13 @@ for (const mode of ["light", "dark"]) {
     } finally { await page.context().close(); }
   });
 
-  test(`Resume button (${mode}): is solid ink at rest and on hover, and turns accent blue when clicked or while its menu is open`, async () => {
+  test(`Resume button (${mode}): is solid ink at rest, turns accent blue on hover, and returns to ink when the pointer leaves (including while focused or the menu is open)`, async () => {
     const page = await openStory(browser, srv.sb, "components-resumemenu--button", mode);
     try {
       // includeHidden: while the menu is open, MUI marks the rest of the page aria-hidden (correct modal behavior).
       const button = page.getByRole("button", { name: "Resume", includeHidden: true });
       const ink = rgb(t.ink.$value);
+      const accent = rgb(t.accent.$value);
       assert.equal(await bg(button), ink, "at rest");
       assert.equal(await color(button), rgb(t.bg.$value), "label color");
       const box = await button.boundingBox();
@@ -38,7 +39,7 @@ for (const mode of ["light", "dark"]) {
 
       await button.hover();
       await settle(page);
-      assert.equal(await bg(button), ink, "on hover");
+      assert.equal(await bg(button), accent, "accent blue on hover");
 
       await button.click();
       const menu = page.getByRole("menu");
@@ -46,13 +47,18 @@ for (const mode of ["light", "dark"]) {
       await settle(page);
       assert.equal(await button.getAttribute("aria-expanded"), "true");
       assert.deepEqual(await page.getByRole("menuitem").allInnerTexts().then((x) => x.map((s) => s.split("\n")[0])), ["PDF", "Word (.docx)"]);
-      assert.equal(await bg(button), rgb(t.accent.$value), "accent blue while the menu is open");
+      // Pointer is still over the button after click, so hover blue is expected while open.
+      assert.equal(await bg(button), accent, "still blue while hovered with the menu open");
+
+      await page.mouse.move(0, 0);
+      await settle(page);
+      assert.equal(await bg(button), ink, "back to ink when the pointer leaves, even with the menu open");
 
       await page.keyboard.press("Escape");
       await menu.waitFor({ state: "hidden" });
       await settle(page);
       assert.equal(await page.evaluate(() => document.activeElement?.textContent?.trim()), "Resume", "focus returns to the button");
-      assert.equal(await bg(button), rgb(t.accent.$value), "still blue while focused after the menu closes");
+      assert.equal(await bg(button), ink, "ink while focused after the menu closes");
     } finally { await page.context().close(); }
   });
 
