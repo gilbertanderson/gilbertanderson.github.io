@@ -45,11 +45,12 @@ export default function Stats({ stats }: { stats: Stat[] }) {
         {figures.map((s, i) => {
           const hue = HUES[i % HUES.length];
           return (
-            <Box key={s.label} sx={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+            // Each figure sizes to its own column, so "1000+" never runs into the next one.
+            <Box key={s.label} sx={{ display: 'flex', flexDirection: 'column', minWidth: 0, containerType: 'inline-size' }}>
               <Typography component="dt" sx={{ order: 3, mt: 1, fontSize: { xs: 14, md: 15 }, lineHeight: 1.4, color: 'text.secondary' }}>
                 {s.label}
               </Typography>
-              <Typography component="dd" sx={{ order: 1, m: 0, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1, fontSize: 'clamp(40px, 6vw, 64px)', fontVariantNumeric: 'tabular-nums', color: 'text.primary' }}>
+              <Typography component="dd" sx={{ order: 1, m: 0, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1, fontSize: 'clamp(32px, 30cqi, 64px)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: 'text.primary' }}>
                 <Scrubbed value={s.value} t={t} />
               </Typography>
               <Box aria-hidden="true" sx={{ order: 2, mt: 1.25, height: 4, borderRadius: 2, bgcolor: alpha(hue, 0.18), overflow: 'hidden' }}>

@@ -25,7 +25,13 @@ a{color:var(--acc)}
 header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
 header .home{font:700 18px "Space Grotesk",sans-serif;color:var(--fg);text-decoration:none}
-header nav{display:flex;gap:18px;font-weight:500;font-size:15px}
+header nav{display:flex;align-items:center;gap:4px;font-weight:500;font-size:15px}
+header .home,header nav a{min-height:44px;display:inline-flex;align-items:center}
+header nav a{color:var(--fg);text-decoration:none;padding:0 10px;border-radius:99px}
+header nav a:hover{background:var(--chip)}
+.theme{width:44px;height:44px;margin-left:4px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:none;color:var(--fg);cursor:pointer}
+.theme:hover{background:var(--chip)}.theme svg{width:18px;height:18px}
+.theme .sun,html[data-mui-color-scheme=dark] .theme .moon{display:none}html[data-mui-color-scheme=dark] .theme .sun{display:block}
 .kicker{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin:28px 0 10px;display:flex;align-items:center;gap:8px}
 .kicker:before{content:"";width:24px;height:1.5px;background:var(--acc)}
 h1{font:600 clamp(40px,7vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance}
@@ -52,6 +58,16 @@ ul.points{padding-left:22px;margin:0 0 16px}ul.points li{margin-bottom:8px}
 footer{padding-top:24px;padding-bottom:40px;font-size:14px;color:var(--mut)}
 @media (prefers-reduced-motion:no-preference){main>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}main>*:nth-child(2){animation-delay:.06s}main>*:nth-child(3){animation-delay:.12s}main>*:nth-child(4){animation-delay:.18s}@keyframes rise{from{opacity:0;transform:translateY(16px)}}}
 """
+
+# The same switch as the home page: flips the scheme and keeps the choice under the site's storage key.
+TOGGLE_SCRIPT = """(function(){var b=document.querySelector('.theme');if(!b)return;var h=document.documentElement;function label(){b.setAttribute('aria-label',h.getAttribute('data-mui-color-scheme')==='dark'?'Switch to light mode':'Switch to dark mode')}label();b.addEventListener('click',function(){var d=h.getAttribute('data-mui-color-scheme')==='dark'?'light':'dark';h.setAttribute('data-mui-color-scheme',d);try{localStorage.setItem('ga-color-mode',d)}catch(e){}label()})})();"""
+
+THEME_TOGGLE = (
+    '<button class="theme" type="button" aria-label="Switch color mode">'
+    '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>'
+    '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+    "</button>"
+)
 
 THEME_SCRIPT = """(function(){try{var s=localStorage.getItem('ga-color-mode');var l=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.setAttribute('data-mui-color-scheme',s==='dark'||(s!=='light'&&!l)?'dark':'light')}catch(e){}})();"""
 
@@ -172,7 +188,7 @@ def render_case_study(content: SiteContent, project: Project, next_project: Proj
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <a class="home" href="/">{E(site.name)}</a>
-  <nav aria-label="Main"><a href="/#work">Projects</a><a href="/#story">Story</a><a href="/#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#story">Story</a><a href="/#contact">Contact</a>{THEME_TOGGLE}</nav>
 </header>
 <main id="main">
   <p class="kicker">Case study · {E(project.kind)}</p>
@@ -186,6 +202,7 @@ def render_case_study(content: SiteContent, project: Project, next_project: Proj
   {nxt}
 </main>
 <footer>© {E(site.name)}. More work at <a href="/">{E(base.removeprefix("https://"))}</a>.</footer>
+<script>{TOGGLE_SCRIPT}</script>
 </body>
 </html>
 """
