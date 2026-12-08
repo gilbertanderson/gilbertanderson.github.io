@@ -3,11 +3,12 @@ import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import type { Stat } from '../client/siteApi';
 import { useScrollProgress } from '../motion';
+import { hues } from '../design/tokens';
 import Section from './Section';
 
 // px units on purpose: in MUI sx a bare 1 means 100%.
 const srOnly = { position: 'absolute', width: '1px', height: '1px', m: '-1px', p: 0, border: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' } as const;
-const HUES = ['#0B63CE', '#D9822B', '#0F9D7A', '#C2407A', '#7C4DDB'];
+const HUES = [hues.blue, hues.orange, hues.teal, hues.magenta, hues.violet];
 const NUMERIC = /^(\d+)(.*)$/;
 
 /** A stat with a number to count up, as opposed to a credential like TS/SCI, which is shown beside the name. */

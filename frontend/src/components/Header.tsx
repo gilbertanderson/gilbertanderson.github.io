@@ -3,7 +3,9 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
+import { colors } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
 import ThemeToggle from './ThemeToggle';
@@ -44,13 +46,13 @@ export default function Header({ name, progress, active }: Props) {
         position: 'sticky',
         top: 0,
         zIndex: 1100,
-        bgcolor: 'rgba(250,250,247,0.94)',
+        bgcolor: alpha(colors.light.bg, 0.94),
         backdropFilter: 'saturate(1.4) blur(14px)',
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         borderBottom: 1,
         borderColor: scrolled ? 'divider' : 'transparent',
         transition: `border-color 300ms ${EASE}`,
-        ...theme.applyStyles('dark', { bgcolor: 'rgba(16,17,19,0.9)' }),
+        ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.bg, 0.9) }),
       })}
     >
       <Wrap sx={{ width: 1 }}>

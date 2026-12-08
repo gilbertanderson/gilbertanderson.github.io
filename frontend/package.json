@@ -11,6 +11,7 @@
     "dev:vite": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "tokens:css": "node scripts/tokens-css.mjs",
     "build": "npm run gen && tsc --noEmit && vite build",
     "preview": "vite preview",
     "build-storybook": "storybook build -o dist/storybook --quiet",

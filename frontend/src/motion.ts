@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { hues, motion } from './design/tokens';
 
 /** The story's chapters, in page order. Each id is a section on the page. */
 export const CHAPTERS = [
-  { id: 'top', label: 'Intro', hue: '#0B63CE' },
-  { id: 'work', label: 'Work', hue: '#7C4DDB' },
-  { id: 'about', label: 'About', hue: '#0F9D7A' },
-  { id: 'numbers', label: 'Numbers', hue: '#D9822B' },
-  { id: 'story', label: 'Story', hue: '#0B63CE' },
-  { id: 'tools', label: 'Skills', hue: '#C2407A' },
-  { id: 'contact', label: 'Contact', hue: '#0F9D7A' },
+  { id: 'top', label: 'Intro', hue: hues.blue },
+  { id: 'work', label: 'Work', hue: hues.violet },
+  { id: 'about', label: 'About', hue: hues.teal },
+  { id: 'numbers', label: 'Numbers', hue: hues.orange },
+  { id: 'story', label: 'Story', hue: hues.blue },
+  { id: 'tools', label: 'Skills', hue: hues.magenta },
+  { id: 'contact', label: 'Contact', hue: hues.teal },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]['id'];
@@ -92,7 +93,7 @@ export function useInView<T extends Element>(threshold = 0) {
 }
 
 /** The easing every story animation shares. */
-export const EASE = 'cubic-bezier(.2,.8,.2,1)';
+export const EASE = motion.ease;
 
 /**
  * Scrollytelling: which of a list of steps is crossing the middle of the screen. Each step registers

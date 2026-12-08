@@ -3,6 +3,7 @@ import Box from '@mui/material/Box';
 import { useColorScheme } from '@mui/material/styles';
 import { ORIENTATIONS, ROWS, monogram, rowsCompletedBy, schedule, tileWall } from '../blocks';
 import { CHAPTERS, prefersReducedMotion } from '../motion';
+import { colors } from '../design/tokens';
 import { mono } from '../theme';
 import { INV } from './Contact';
 import { pieceState, readWall, wallLayout } from './wall';
@@ -105,7 +106,7 @@ export default function BlocksBackground({ pieces: showPieces = true }: { pieces
       ctx.rect(left, top - cell * 2, wellW, wellH + cell * 2);
       ctx.clip();
 
-      const accent = dark || inBand(bottom - cell * 6) ? INV.acc : '#0B63CE';
+      const accent = dark || inBand(bottom - cell * 6) ? INV.acc : colors.light.accent;
       let rowsDone = 0;
       let next: (typeof plan.pieces)[number] | undefined;
 
