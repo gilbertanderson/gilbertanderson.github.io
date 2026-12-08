@@ -111,61 +111,53 @@ heading = "Testing"
 body = "32 Playwright and axe-core tests run against the production build and cover the features, Section 508 and security. The site's deploy workflow won't publish if any of them fail."
 
 [[projects]]
-title = "Reign Property Holdings"
-kind = "Business website"
-description = "The live website for a family-run rental company in New Orleans, on Cloudflare Pages with serverless functions for rental applications, a resident portal, availability calendars built from Airbnb and VRBO feeds, and a contact form. Checked by 34 automated tests on every pull request."
-url = "https://github.com/gilbertanderson/reignpropertyholdings"
-demos = [
-  { label = "Visit the site", hint = "Live at reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
-]
+title = "The Club"
+kind = "Web app"
+description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
 link_label = "View the code"
-image = "/projects/reignpropertyholdings.jpg"
-slug = "reignpropertyholdings"
-summary = "The live site for a New Orleans rental company: applications, a resident portal and availability calendars, on Cloudflare Pages."
+demos = [
+  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
+]
+image = "/projects/theclub.jpg"
+slug = "theclub"
+summary = "Eventbrite meets Instagram, with memberships: clubs, tiered member cards, ticketed events and a social feed, fully themeable."
 
 [projects.case_study]
-lede = "The live website for Reign Property Holdings, a family-run rental company in New Orleans. It's a fast static site on Cloudflare Pages, with a handful of serverless functions doing the work a small rental business actually needs."
+lede = "The Club puts a club's memberships, events and social life in one app. I rebuilt it from Share Crops to see how far the same architecture could stretch, and it runs entirely in the browser with simulated members."
 facts = [
-    { value = "34", label = "automated tests in 7 suites, run on every pull request" },
-    { value = "0", label = "secrets in the repository; tokens live only in Cloudflare" },
-    { value = "Live", label = "in production at reignpropertyholdings.com" },
+    { value = "31", label = "automated feature, Section 508 and security tests" },
+    { value = "6", label = "themes, plus any accent color and per-club colors" },
+    { value = "10 min", label = "checkout hold on tickets, with an automatic waitlist" },
 ]
 stack = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "Cloudflare Pages",
-    "Pages Functions",
-    "SendGrid",
-    "TurboTenant",
-    "iCal",
-    "GitHub Actions",
+    "React",
+    "TypeScript",
+    "React Query",
+    "Vite",
+    "Playwright",
+    "axe-core",
 ]
 
 [[projects.case_study.sections]]
-heading = "The brief"
-body = "A small rental company needs a site that looks trustworthy, shows its homes, and plugs into the tools it already runs on: TurboTenant for applications, screening and the resident portal, and Airbnb and VRBO for furnished stays between leases. I wanted all of that without a CMS or a server to maintain, so the pages are plain HTML, CSS and JavaScript, and the few things that need a server run as Cloudflare Pages Functions."
+heading = "The idea"
+body = "My hunch was that most clubs juggle a ticketing site, a social account and a spreadsheet of members, so I wanted to see what it looks like when those are one product, so a membership changes what you pay for a ticket and the photos from last night land in the same place you bought it."
 
 [[projects.case_study.sections]]
-heading = "Apply buttons that can't break"
-body = "Every home has its own apply route, and a function decides where it goes. It checks the home's own setting first, then the link recorded in the code, then an account-wide fallback, so a listing can be pointed somewhere new from the Cloudflare dashboard without a deploy."
+heading = "What's in it"
 bullets = [
-    "A home marked unavailable only ever uses its own link, so it never falls through to a generic application.",
-    "Only HTTPS links on TurboTenant's own domains are accepted, so a mistyped setting can't turn the route into an open redirect.",
-    "When a link is missing or rejected, the visitor lands on the contact form with the property already filled in, instead of a dead page.",
+    "Clubs and memberships: wax-seal emblems in each club's colors, tiers with dues, perks and guest passes, open or by-application joining, and numbered member cards in a wallet.",
+    "Events and tickets: ticket types with member pricing, members-only events, capacity with an automatic waitlist, a ten-minute checkout hold borrowed from BucketSeat, and scannable QR door codes.",
+    "Social: a photo feed with likes, comments and follows, club posts and notices, direct messages and club chats, with simulated members who answer within seconds.",
 ]
 
 [[projects.case_study.sections]]
-heading = "Availability without an API"
-body = "TurboTenant has no public API, and Airbnb and VRBO don't send the headers a browser would need to read their calendars directly. So a function fetches each platform's calendar export on the server, parses it and returns the busy dates, and the property pages draw a month-grid calendar from that one response.\n\nIt's deliberately a calendar to look at, not a booking engine: the city restricts short-term rentals in residential areas, so stays have a 30-night minimum and the booking still happens on Airbnb or VRBO. Booked days are struck through as well as tinted, so the state doesn't rely on color alone, and if no calendar data is available the calendar hides itself rather than showing every day as open."
+heading = "A theme engine with a contrast guard"
+body = "There are six themes (Black Tie, Invitation, Night Game, Riviera, Billiard Room and High Contrast), any accent color, three headline faces, corner styles and text sizes, and club pages take on each club's colors. Every color passes through one module that keeps text at WCAG AA, so no combination a visitor or a club picks can make the text unreadable."
 
 [[projects.case_study.sections]]
-heading = "Secrets stay out of the code"
-body = "The calendar feeds carry access tokens and the contact form needs a SendGrid key, so both live only in Cloudflare's settings and are never written to the repository. A status endpoint reports which settings are configured as simple yes or no values, never the values themselves, and the analytics beacon is added to pages by middleware only when its token is set."
-
-[[projects.case_study.sections]]
-heading = "Testing"
-body = "34 dependency-free Node tests in seven suites run on every pull request. They cover calendar parsing and date math (including end dates, leap years and month rollovers), listing status and link resolution, the analytics injection, the configuration report, the theme, and a house rule that every property card carries at least two tags, each backed by something the home's own page actually says."
+heading = "Same code, no server"
+body = "Like Share Crops, every screen talks to one API module. Here it's backed by a database in the browser that enforces the same rules a server would, which is why the demo can run on GitHub Pages. 31 Playwright and axe-core tests run against the production build, and the site won't deploy if they fail."
 
 [[projects]]
 title = "Nutrition Scanner"
@@ -503,54 +495,71 @@ heading = "Tested from the visitor's side"
 body = "Playwright runs against the built Storybook and the built site. It checks every story in light and dark for WCAG 2.1 AA with axe and for page errors, and it checks components the way a visitor meets them, e.g. links are at least 44 pixels tall, the theme switch names the scheme it switches to, and the live Resume button matches its story. The Reign logo was designed on this system too, which is why its blue is the same accent you see on the links on this page."
 
 [[projects]]
-title = "The Club"
+title = "Reign Property Holdings"
+kind = "Website design"
 category = "design"
-kind = "Web app"
-description = "Eventbrite meets Instagram, with memberships. Clubs have wax-seal emblems, membership tiers and member cards; their events sell ticket types with member pricing, a ten-minute checkout hold, a waitlist and QR tickets; and a photo feed with likes, comments and follows keeps the evening going. Fully themeable, with six themes, custom accents and per-club colors checked to stay WCAG AA. Rebuilt from Share Crops to run entirely in the browser with simulated members, and covered by 31 automated feature, Section 508 and security tests."
-url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/theclub"
-link_label = "View the code"
+description = "The live website for a family-run rental company in New Orleans, redesigned renter first on my own design system: a crown logo that turns into an R in a 3D hero, a light and dark theme switch, and every step from browsing homes to applying and paying rent routed through TurboTenant. It runs on Cloudflare Pages with serverless functions for applications, the resident portal, availability calendars from Airbnb and VRBO, and the contact form, checked by 203 automated tests on every pull request."
+url = "https://github.com/gilbertanderson/reignpropertyholdings"
 demos = [
-  { label = "Open it", hint = "Phone or desktop, no sign-up needed", url = "https://gilbertanderson.com/theclub/" },
+  { label = "Visit the site", hint = "Live at reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
 ]
-image = "/projects/theclub.jpg"
-slug = "theclub"
-summary = "Eventbrite meets Instagram, with memberships: clubs, tiered member cards, ticketed events and a social feed, fully themeable."
+link_label = "View the code"
+image = "/projects/reignpropertyholdings.jpg"
+slug = "reignpropertyholdings"
+summary = "A renter-first redesign of a New Orleans rental company's live site, on my design system, with a crown logo that turns into an R in 3D."
 
 [projects.case_study]
-lede = "The Club puts a club's memberships, events and social life in one app. I rebuilt it from Share Crops to see how far the same architecture could stretch, and it runs entirely in the browser with simulated members."
+lede = "The live website for Reign Property Holdings, a family-run rental company in New Orleans. I redesigned it around the renter on the same design system as this site, and it stays a fast static site on Cloudflare Pages, with a handful of serverless functions doing the work a small rental business actually needs."
 facts = [
-    { value = "31", label = "automated feature, Section 508 and security tests" },
-    { value = "6", label = "themes, plus any accent color and per-club colors" },
-    { value = "10 min", label = "checkout hold on tickets, with an automatic waitlist" },
+    { value = "203", label = "automated tests in 8 suites, run on every pull request" },
+    { value = "0", label = "secrets in the repository; tokens live only in Cloudflare" },
+    { value = "Live", label = "in production at reignpropertyholdings.com" },
 ]
 stack = [
-    "React",
-    "TypeScript",
-    "React Query",
-    "Vite",
-    "Playwright",
-    "axe-core",
+    "Design tokens",
+    "CSS 3D transforms",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "Cloudflare Pages",
+    "Pages Functions",
+    "SendGrid",
+    "TurboTenant",
+    "iCal",
+    "GitHub Actions",
 ]
 
 [[projects.case_study.sections]]
-heading = "The idea"
-body = "My hunch was that most clubs juggle a ticketing site, a social account and a spreadsheet of members, so I wanted to see what it looks like when those are one product, so a membership changes what you pay for a ticket and the photos from last night land in the same place you bought it."
+heading = "The brief"
+body = "A small rental company needs a site that looks trustworthy, shows its homes, and plugs into the tools it already runs on: TurboTenant for applications, screening and the resident portal, and Airbnb and VRBO for furnished stays between leases. I wanted all of that without a CMS or a server to maintain, so the pages are plain HTML, CSS and JavaScript, and the few things that need a server run as Cloudflare Pages Functions."
 
 [[projects.case_study.sections]]
-heading = "What's in it"
+heading = "A renter-first redesign"
+body = """
+The old site read like a brochure, so I rebuilt it around what a prospective renter actually wants to do, which is see what's open, understand how applying works and get to the application, and the featured home, its status and the Apply on TurboTenant button now sit right under the headline. Applications, the lease and rent all run through one free TurboTenant account, so the site's job is to explain that clearly and hand people off at the right moment rather than reinvent it.
+
+The redesign runs on the same design system as this portfolio, mirrored into Reign's own CSS names and checked by a test against the token mapping in Storybook, and it has a sun and moon switch for light and dark like this site. The new crown logo turns into an R in a CSS 3D hero when you click it or hover over home and New Orleans, and I wrote up how that mark came together in its own case study."""
+
+[[projects.case_study.sections]]
+heading = "Apply buttons that can't break"
+body = "Every home has its own apply route, and a function decides where it goes. It checks the home's own setting first, then the link recorded in the code, then an account-wide fallback, so a listing can be pointed somewhere new from the Cloudflare dashboard without a deploy."
 bullets = [
-    "Clubs and memberships: wax-seal emblems in each club's colors, tiers with dues, perks and guest passes, open or by-application joining, and numbered member cards in a wallet.",
-    "Events and tickets: ticket types with member pricing, members-only events, capacity with an automatic waitlist, a ten-minute checkout hold borrowed from BucketSeat, and scannable QR door codes.",
-    "Social: a photo feed with likes, comments and follows, club posts and notices, direct messages and club chats, with simulated members who answer within seconds.",
+    "A home marked unavailable only ever uses its own link, so it never falls through to a generic application.",
+    "Only HTTPS links on TurboTenant's own domains are accepted, so a mistyped setting can't turn the route into an open redirect.",
+    "When a link is missing or rejected, the visitor lands on the contact form with the property already filled in, instead of a dead page.",
 ]
 
 [[projects.case_study.sections]]
-heading = "A theme engine with a contrast guard"
-body = "There are six themes (Black Tie, Invitation, Night Game, Riviera, Billiard Room and High Contrast), any accent color, three headline faces, corner styles and text sizes, and club pages take on each club's colors. Every color passes through one module that keeps text at WCAG AA, so no combination a visitor or a club picks can make the text unreadable."
+heading = "Availability without an API"
+body = "TurboTenant has no public API, and Airbnb and VRBO don't send the headers a browser would need to read their calendars directly. So a function fetches each platform's calendar export on the server, parses it and returns the busy dates, and the property pages draw a month-grid calendar from that one response.\n\nIt's deliberately a calendar to look at, not a booking engine: the city restricts short-term rentals in residential areas, so stays have a 30-night minimum and the booking still happens on Airbnb or VRBO. Booked days are struck through as well as tinted, so the state doesn't rely on color alone, and if no calendar data is available the calendar hides itself rather than showing every day as open."
 
 [[projects.case_study.sections]]
-heading = "Same code, no server"
-body = "Like Share Crops, every screen talks to one API module. Here it's backed by a database in the browser that enforces the same rules a server would, which is why the demo can run on GitHub Pages. 31 Playwright and axe-core tests run against the production build, and the site won't deploy if they fail."
+heading = "Secrets stay out of the code"
+body = "The calendar feeds carry access tokens and the contact form needs a SendGrid key, so both live only in Cloudflare's settings and are never written to the repository. A status endpoint reports which settings are configured as simple yes or no values, never the values themselves, and the analytics beacon is added to pages by middleware only when its token is set."
+
+[[projects.case_study.sections]]
+heading = "Testing"
+body = "203 dependency-free Node tests in eight suites run on every pull request. They cover calendar parsing and date math (including end dates, leap years and month rollovers), listing status and link resolution, the analytics injection, the configuration report, the theme, and a house rule that every property card carries at least two tags, each backed by something the home's own page actually says."
 
 [[projects]]
 title = "Share Crops"
