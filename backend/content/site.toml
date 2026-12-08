@@ -398,6 +398,111 @@ heading = "Try it"
 body = "The converter on this site runs the web theme-convert rules in your browser, so you can paste a theme exported from Figma and see it as tokens, MUI, Tailwind, SCSS and CSS. The game engine formats come from a script in the repository, with a sample HUD and its generated Unity, Unreal and Godot files in the examples folder."
 
 [[projects]]
+title = "Reign logo"
+kind = "Logo and identity"
+description = "A logo for Reign Property Holdings: a crown over a doorway that reads as an R when it turns 90 degrees. Two breaks separate the R from the crown, the R turns blue as it turns, the favicon is redrawn with wider breaks so it stays sharp at 32 pixels, and the mark turns in CSS 3D in the home page hero."
+url = "https://github.com/gilbertanderson/reignpropertyholdings"
+link_label = "View the code"
+demos = [
+  { label = "Watch it turn", hint = "Every step, with a mark you can turn", url = "https://gilbertanderson.com/reignlogo/" },
+  { label = "See it live", hint = "In the header and 3D hero of reignpropertyholdings.com", url = "https://reignpropertyholdings.com/" },
+]
+category = "design"
+image = "/projects/reignlogo.svg"
+slug = "reignlogo"
+summary = "A crown over a doorway that turns into an R: the Reign Property Holdings logo, its two breaks, its favicon and its 3D turn."
+
+[projects.case_study]
+lede = "Reign Property Holdings needed a mark that could survive being shrunk into a browser tab and still be interesting enough to spin in a 3D hero, so I drew a crown over a doorway that reads as an R when you turn it 90 degrees, and then spent most of my time on two small breaks that make the R actually read."
+facts = [
+    { value = "90°", label = "turn from a crown to an R" },
+    { value = "2", label = "breaks that separate the R from the crown" },
+    { value = "2.5", label = "unit breaks in the favicon, up from 1.5, so they stay sharp at 32px" },
+]
+stack = [
+    "SVG",
+    "CSS 3D transforms",
+    "Design tokens",
+    "HTML",
+    "Cloudflare Pages",
+]
+
+[[projects.case_study.sections]]
+heading = "The brief"
+body = "The Reign site used a roofline crown that was fine on its own, but it didn't say anything about the name, and once I moved the site onto my own design system I wanted a mark that earned its place in the header. Two constraints stayed in my head the whole time, since it had to work as a 16 pixel favicon and it had to be worth turning in the home page hero, so anything with fine detail or more than one color was out from the start."
+
+[[projects.case_study.sections]]
+heading = "A crown that turns into an R"
+body = """
+The idea I landed on is a crown sitting over a home, i.e. three points with a doorway cut into the middle, and when you turn it 90 degrees clockwise the base line becomes the R's stem, the rounded middle point becomes the bowl, the door becomes the counter and the right point becomes the leg. Upright, it's still just a crown over a home, which in my opinion is the right thing for a rental company to lead with.
+
+I went through a few rounds of the middle point on a design canvas, starting from the old roofline crown and trying my own rounded version and a wider bowl, and the version with a smaller pointed middle and a wider door was the one where both readings held up at the same time. I kept the end points short on purpose, because the taller they got the more the whole thing looked like a W and the less it looked like a crown."""
+
+[[projects.case_study.sections]]
+heading = "Two breaks that make the R"
+body = """
+Upright, the crown reads fine as one solid shape, but turned on its side the R kind of dissolved into the left point, so the first change was a 1.5 unit break between the left point and the rest of the mark, carried down through the base line as well. That one cut does a lot of work, since everything to the right of it is now the R and everything to the left is just the crown's extra point.
+
+The second break separates the leg from the bowl with a single diagonal that runs parallel to the right point's inner edge, from a cut in the base line up to the right edge, and I moved the base line up so the gap under the crown matches the 1.5 unit breaks. Getting those gaps even mattered more than I expected, because when one gap is a little wider than the others your eye reads it as a mistake rather than a decision."""
+
+[[projects.case_study.sections]]
+heading = "Blue only when it turns"
+body = "The mark takes the text color, so one drawing works on light and dark backgrounds, and the only time it uses color is when it turns. At that point just the R part (the middle point, the right point and the right three quarters of the base) goes blue while the left point stays ink, and that blue is the accent from my design system, so the logo, the buttons and the links all share one color instead of the logo bringing its own."
+
+[[projects.case_study.sections]]
+heading = "Small sizes and the 3D hero"
+body = "At 32 pixels a 1.5 unit break is less than a pixel wide and just smears into the shape, so the favicon is its own drawing with the breaks and the gap above the base widened to 2.5 units, which keeps every cut at least a pixel wide in a browser tab. On the home page the mark is built from stacked SVG layers in CSS 3D with a pointer tilt, and it turns from crown to R when you click it or hover over the words home and New Orleans, so the idea behind the logo is something visitors get to see for themselves rather than something I have to explain."
+
+[[projects]]
+title = "Design system"
+kind = "Design system"
+description = "One set of design tokens and one Storybook shared by three sites: this portfolio, the StrikeWorks Studio page and reignpropertyholdings.com. Colors for light and dark, type, radius, touch sizes and motion live in a single tokens file; the React sites build their theme from it, the static Reign site gets generated CSS custom properties, and Playwright checks every story for WCAG 2.1 AA in both schemes."
+url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/frontend/src/design"
+link_label = "View the tokens"
+demos = [
+  { label = "Open Storybook", hint = "Tokens and the components the site ships", url = "https://gilbertanderson.com/storybook/" },
+  { label = "Use the CSS tokens", hint = "The same tokens as --ga-* custom properties", url = "https://gilbertanderson.com/design/tokens.css" },
+]
+category = "design"
+image = "/projects/designsystem.svg"
+slug = "designsystem"
+summary = "One set of tokens and one Storybook shared by three sites, checked for WCAG 2.1 AA in light and dark on every story."
+
+[projects.case_study]
+lede = "I ended up with three sites that are really one brand, and every time I adjusted a color on one of them the others drifted a little further away, so I built one design system where a color or a font gets decided once and gilbertanderson.com, StrikeWorks Studio and reignpropertyholdings.com all follow it."
+facts = [
+    { value = "65", label = "tokens for color, type, radius, size and motion, light and dark together" },
+    { value = "3", label = "sites on one system, React and static HTML alike" },
+    { value = "AA", label = "WCAG 2.1 contrast on every story, in light and dark" },
+]
+stack = [
+    "Design tokens (W3C format)",
+    "Storybook",
+    "React",
+    "MUI",
+    "TypeScript",
+    "Playwright",
+    "axe-core",
+    "Vitest",
+]
+
+[[projects.case_study.sections]]
+heading = "Storybook is the source of truth"
+body = "Every token lives in one tokens file in the W3C Design Tokens format, with each color's light and dark value side by side, and the MUI theme for this site and the StrikeWorks page is built straight from it, so no hex value or font name is typed anywhere else. I chose Storybook over a written style guide because a style guide only tells you what the design is supposed to be, whereas Storybook renders the headline, the links, the Resume menu, the theme switch and even the whole StrikeWorks page exactly as the site ships them, so if the two ever disagree it shows up right away."
+
+[[projects.case_study.sections]]
+heading = "What the tokens cover"
+body = "Beyond the basics of background, ink, muted text, lines and one blue accent with a warm second color, the tokens hold a few things I used to type by hand: the dark contact and footer band that stays dark in both schemes, five chapter hues that are decorative only, success and error colors, the three typefaces (Space Grotesk for display, Inter for text and IBM Plex Mono for labels), two corner radii, a 44 pixel touch size and a single easing curve with a handful of durations. Keeping motion in the system was a small decision that paid off, since every reveal on the site now moves the same way without me having to remember the numbers."
+
+[[projects.case_study.sections]]
+heading = "Reaching a site that isn't React"
+body = "Reign is plain HTML and CSS on Cloudflare Pages, so it can't import a JSON file the way the React sites do. A script generates a tokens.css file of --ga-* custom properties from the same tokens, served at gilbertanderson.com/design/tokens.css, and a test fails if that file falls behind. Reign keeps its own CSS names, so a table in Storybook maps each token to Reign's name and Reign's own tests check its stylesheet against that table, which in my view is the piece that keeps the three sites honest, since a change on one side can't quietly skip the other."
+
+[[projects.case_study.sections]]
+heading = "Tested from the visitor's side"
+body = "Playwright runs against the built Storybook and the built site. It checks every story in light and dark for WCAG 2.1 AA with axe and for page errors, and it checks components the way a visitor meets them, e.g. links are at least 44 pixels tall, the theme switch names the scheme it switches to, and the live Resume button matches its story. The Reign logo was designed on this system too, which is why its blue is the same accent you see on the links on this page."
+
+[[projects]]
 title = "The Club"
 category = "design"
 kind = "Web app"
