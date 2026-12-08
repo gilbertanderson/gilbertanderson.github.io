@@ -4,12 +4,13 @@ import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import type { Role, StoryAct } from '../client/siteApi';
 import { EASE, prefersReducedMotion, useActiveStep } from '../motion';
+import { hues } from '../design/tokens';
 import { mono } from '../theme';
 import { DOT_MONTHS, SECTORS, layout, type Span } from './Timeline';
 import Wrap from './Wrap';
 
 /** One color per act, so each era of the story has its own character. */
-const ACT_HUES = ['#D9822B', '#0F9D7A', '#C2407A', '#7C4DDB', '#0B63CE'];
+const ACT_HUES = [hues.orange, hues.teal, hues.magenta, hues.violet, hues.blue];
 const LANE = 30;
 const BAR = 22;
 const AXIS = 26;

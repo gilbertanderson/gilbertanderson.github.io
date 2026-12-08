@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
+import { colors } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import { mono } from '../theme';
 
@@ -113,7 +115,7 @@ export function StoryScrubber({ progress, active }: Props) {
         borderRadius: 99,
         border: 1,
         borderColor: 'divider',
-        bgcolor: 'rgba(255,255,255,0.86)',
+        bgcolor: alpha(colors.light.surface, 0.86),
         backdropFilter: 'saturate(1.4) blur(14px)',
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         boxShadow: '0 8px 28px rgba(0,0,0,0.12)',
@@ -121,7 +123,7 @@ export function StoryScrubber({ progress, active }: Props) {
         visibility: visible ? 'visible' : 'hidden',
         transition: `transform 500ms ${EASE}, visibility 500ms`,
         ...reduce,
-        ...theme.applyStyles('dark', { bgcolor: 'rgba(26,27,30,0.86)', boxShadow: '0 8px 28px rgba(0,0,0,0.5)' }),
+        ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.86), boxShadow: '0 8px 28px rgba(0,0,0,0.5)' }),
       })}
     >
       <Typography aria-hidden="true" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', textAlign: 'center', mb: 0.5 }}>

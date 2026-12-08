@@ -7,6 +7,7 @@ import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useSendContactMutation, type ContactSection, type Link } from '../client/siteApi';
+import { inverse } from '../design/tokens';
 import { mono } from '../theme';
 import { ArrowRight } from './Icons';
 import Wrap from './Wrap';
@@ -17,7 +18,7 @@ export const BAND_ALPHA = 0.55;
 /** Set on <html> by BlocksBackground once it has painted the bands' solid colour; until then they stay solid. */
 export const BANDS_ON = '[data-blocks-bands="on"]';
 
-export const INV = { bg: '#101113', bgDark: '#17191D', fg: '#F4F4F1', mut: '#A9AAA4', line: '#3A3D44', acc: '#6CB2FF' } as const;
+export const INV = { bg: inverse.bg, bgDark: inverse['bg-on-dark'], fg: inverse.ink, mut: inverse.muted, line: inverse.line, acc: inverse.accent } as const;
 
 type Props = { contact: ContactSection; links: Link[]; formEnabled: boolean };
 
@@ -165,7 +166,7 @@ export function ContactForm() {
           type="submit"
           disabled={isLoading}
           endIcon={<ArrowRight width={16} height={16} />}
-          sx={{ minHeight: 52, px: 3.5, bgcolor: INV.acc, color: '#0E1020', '&:hover': { bgcolor: INV.acc, opacity: 0.88 }, '&.Mui-disabled': { bgcolor: INV.line, color: INV.mut } }}
+          sx={{ minHeight: 52, px: 3.5, bgcolor: INV.acc, color: inverse['accent-ink'], '&:hover': { bgcolor: INV.acc, opacity: 0.88 }, '&.Mui-disabled': { bgcolor: INV.line, color: INV.mut } }}
         >
           {isLoading ? 'Sending…' : 'Send message'}
         </Button>

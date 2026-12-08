@@ -124,3 +124,49 @@ for (const mode of ["light", "dark"]) {
     } finally { await ctx.close(); }
   });
 }
+
+test("Inverse band and hues: every swatch shows the value in tokens.json", async () => {
+  for (const [id, group, prefix] of [["foundations-tokens--inverse", tokens.color.inverse, "inverse."], ["foundations-tokens--hues", tokens.color.hue, "hue."]]) {
+    const page = await openStory(browser, srv.sb, id, "light");
+    try {
+      for (const [name, tok] of Object.entries(group)) {
+        const swatch = page.locator(`[data-token="${prefix}${name}"] [data-swatch]`);
+        assert.equal(await bg(swatch), rgb(tok.$value), `${prefix}${name}`);
+      }
+    } finally { await page.context().close(); }
+  }
+});
+
+for (const mode of ["light", "dark"]) {
+  test(`ThemeToggle (${mode}): a 44px button that names the scheme it switches to, and switches`, async () => {
+    const page = await openStory(browser, srv.sb, "components-themetoggle--toggle", mode);
+    try {
+      const other = mode === "light" ? "dark" : "light";
+      const button = page.getByRole("button", { name: `Switch to ${other} mode` });
+      const box = await button.boundingBox();
+      assert.ok(box.width >= tokens.size.touch.$value.value && box.height >= tokens.size.touch.$value.value, `${box.width}x${box.height}`);
+      await button.click();
+      await page.waitForFunction((m) => document.documentElement.getAttribute("data-mui-color-scheme") === m, other);
+      await page.getByRole("button", { name: `Switch to ${mode} mode` }).waitFor();
+    } finally { await page.context().close(); }
+  });
+
+  // axe cannot see the canvas that paints the dark bands' solid color under their half see-through
+  // fill, so it reads the band as grey. With the bands left solid (as they are before the canvas
+  // paints), what axe measures is what a visitor sees.
+  test(`Home page (${mode}): passes WCAG 2.1 AA with the dark bands solid`, async (tt) => {
+    if (!srv.siteBuilt) return tt.skip("site not built");
+    const { axe } = require("./helpers");
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: mode });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+    const page = await ctx.newPage();
+    try {
+      await page.goto(`${srv.base}/`);
+      await page.getByRole("heading", { level: 1 }).waitFor();
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => document.documentElement.removeAttribute("data-blocks-bands"));
+      await settle(page);
+      assert.deepEqual(await axe(page, "body"), [], "axe violations");
+    } finally { await ctx.close(); }
+  });
+}

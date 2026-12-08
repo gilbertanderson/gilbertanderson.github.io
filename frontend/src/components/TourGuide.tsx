@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import { alpha } from '@mui/material/styles';
+import { colors } from '../design/tokens';
 import { CHAPTERS, goToChapter } from '../motion';
 import { mono } from '../theme';
 
@@ -53,12 +55,12 @@ export default function TourGuide({ active }: { active: number }) {
         border: 1,
         borderColor: 'divider',
         borderRadius: 3,
-        bgcolor: 'rgba(255,255,255,0.9)',
+        bgcolor: alpha(colors.light.surface, 0.9),
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
         boxShadow: '0 8px 28px rgba(0,0,0,0.18)',
         '@media print': { display: 'none' },
-        ...theme.applyStyles('dark', { bgcolor: 'rgba(26,27,30,0.9)' }),
+        ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.9) }),
       })}
     >
       <Box sx={{ flex: 1, minWidth: 0 }}>

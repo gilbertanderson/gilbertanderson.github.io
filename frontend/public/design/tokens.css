@@ -1,0 +1,95 @@
+/* Generated from src/design/tokens.json by scripts/tokens-css.mjs. Do not edit by hand.
+   Light is the default. With no data-theme the OS setting decides; data-theme="light" or
+   "dark" on <html> (or MUI's data-mui-color-scheme) overrides it either way. */
+:root {
+  --ga-bg: #FAFAF7;
+  --ga-surface: #FFFFFF;
+  --ga-ink: #111214;
+  --ga-muted: #5A5B55;
+  --ga-line: #DBDAD3;
+  --ga-hover: #EFEEE9;
+  --ga-accent: #0B63CE;
+  --ga-warm: #BF7300;
+  --ga-accent-ink: #FFFFFF;
+  --ga-bg-alt: #EFEEE9;
+  --ga-soft: #34352F;
+  --ga-faint: #8C8B84;
+  --ga-accent-strong: #094FA6;
+  --ga-accent-tint: #EAF1FB;
+  --ga-ok-bg: #EAFAF0;
+  --ga-ok-line: #B7EBC9;
+  --ga-ok-ink: #146C3F;
+  --ga-bad-bg: #FDECEC;
+  --ga-bad-line: #F5C2C2;
+  --ga-bad-ink: #A12626;
+  --ga-inverse-bg: #101113;
+  --ga-inverse-bg-on-dark: #17191D;
+  --ga-inverse-ink: #F4F4F1;
+  --ga-inverse-muted: #A9AAA4;
+  --ga-inverse-line: #3A3D44;
+  --ga-inverse-accent: #6CB2FF;
+  --ga-inverse-warm: #FFC266;
+  --ga-inverse-accent-ink: #0E1020;
+  --ga-hue-blue: #0B63CE;
+  --ga-hue-violet: #7C4DDB;
+  --ga-hue-teal: #0F9D7A;
+  --ga-hue-orange: #D9822B;
+  --ga-hue-magenta: #C2407A;
+  --ga-font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --ga-font-text: Inter, system-ui, -apple-system, sans-serif;
+  --ga-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ga-radius-sm: 4px;
+  --ga-radius-lg: 12px;
+  --ga-size-touch: 44px;
+  --ga-size-cta: 52px;
+  --ga-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ga-rise: 900ms;
+  --ga-stagger: 70ms;
+  --ga-fade: 700ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-mui-color-scheme="light"]) {
+    --ga-bg: #101113;
+    --ga-surface: #1A1B1E;
+    --ga-ink: #ECECEA;
+    --ga-muted: #A9A9A3;
+    --ga-line: #2B2D31;
+    --ga-hover: #1A1B1E;
+    --ga-accent: #6CB2FF;
+    --ga-warm: #FFC266;
+    --ga-accent-ink: #0E1020;
+    --ga-bg-alt: #16171A;
+    --ga-soft: #CACAC5;
+    --ga-faint: #75756F;
+    --ga-accent-strong: #9CCBFF;
+    --ga-accent-tint: #14233A;
+    --ga-ok-bg: #10281A;
+    --ga-ok-line: #1F5236;
+    --ga-ok-ink: #7EE0A6;
+    --ga-bad-bg: #2B1416;
+    --ga-bad-line: #5C2429;
+    --ga-bad-ink: #F5A6A6;
+  }
+}
+:root[data-theme="dark"], :root[data-mui-color-scheme="dark"] {
+  --ga-bg: #101113;
+  --ga-surface: #1A1B1E;
+  --ga-ink: #ECECEA;
+  --ga-muted: #A9A9A3;
+  --ga-line: #2B2D31;
+  --ga-hover: #1A1B1E;
+  --ga-accent: #6CB2FF;
+  --ga-warm: #FFC266;
+  --ga-accent-ink: #0E1020;
+  --ga-bg-alt: #16171A;
+  --ga-soft: #CACAC5;
+  --ga-faint: #75756F;
+  --ga-accent-strong: #9CCBFF;
+  --ga-accent-tint: #14233A;
+  --ga-ok-bg: #10281A;
+  --ga-ok-line: #1F5236;
+  --ga-ok-ink: #7EE0A6;
+  --ga-bad-bg: #2B1416;
+  --ga-bad-line: #5C2429;
+  --ga-bad-ink: #F5A6A6;
+}
