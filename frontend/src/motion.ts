@@ -95,30 +95,66 @@ export function useInView<T extends Element>(threshold = 0) {
 /** The easing every story animation shares. */
 export const EASE = motion.ease;
 
+/** The step whose box contains `mid`, or the nearest step when the midline is in a gap. */
+export function stepAt(boxes: Array<{ top: number; bottom: number } | null>, mid: number): number {
+  let nearest = 0;
+  let nearestDist = Infinity;
+  for (let i = 0; i < boxes.length; i++) {
+    const box = boxes[i];
+    if (!box) continue;
+    if (box.top <= mid && box.bottom >= mid) return i;
+    const dist = box.bottom < mid ? mid - box.bottom : box.top - mid;
+    if (dist < nearestDist) {
+      nearestDist = dist;
+      nearest = i;
+    }
+  }
+  return nearest;
+}
+
 /**
  * Scrollytelling: which of a list of steps is crossing the middle of the screen. Each step registers
  * with `stepRef(i)`. Keyboard focus inside a step also makes it active, so tabbing reads like scrolling.
- * Without IntersectionObserver (tests, old browsers) the first step stays active.
+ * Measured from layout on scroll, so a step that mounts later (after a resize) is still tracked.
  */
 export function useActiveStep(count: number) {
   const [active, setActive] = useState(0);
   const els = useRef<(HTMLElement | null)[]>([]);
+  const measureRef = useRef<() => void>(() => {});
   useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.step));
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    );
-    els.current.slice(0, count).forEach((el) => el && io.observe(el));
-    return () => io.disconnect();
+    if (typeof window === 'undefined') return;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const boxes = els.current.slice(0, count).map((el) => {
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom };
+      });
+      if (boxes.every((box) => !box)) return;
+      const next = stepAt(boxes, window.innerHeight / 2);
+      setActive((prev) => (prev === next ? prev : next));
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measureRef.current = schedule;
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      measureRef.current = () => {};
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [count]);
   const stepRef = (i: number) => (el: HTMLElement | null) => {
     els.current[i] = el;
-    if (el) el.dataset.step = String(i);
+    if (el) {
+      el.dataset.step = String(i);
+      measureRef.current();
+    }
   };
   const onFocusStep = (i: number) => () => setActive(i);
   return { active, stepRef, onFocusStep };
