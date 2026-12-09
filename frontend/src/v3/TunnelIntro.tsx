@@ -1,8 +1,9 @@
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import { mono } from '../theme';
 
-type Props = { name: string; tagline: string; projectCount: number };
+type Props = { name: string; avatar?: string | null; tagline: string; projectCount: number };
 
 /**
  * The page opening: a tall section whose sticky title sits over the 3D tunnel of project screenshots
@@ -10,7 +11,7 @@ type Props = { name: string; tagline: string; projectCount: number };
  * so it is hidden from screen readers. Until WebGL draws behind it, it keeps a solid dark background
  * so the white title stays readable.
  */
-export default function TunnelIntro({ name, tagline, projectCount }: Props) {
+export default function TunnelIntro({ name, avatar, tagline, projectCount }: Props) {
   return (
     <Box
       component="section"
@@ -34,6 +35,7 @@ export default function TunnelIntro({ name, tagline, projectCount }: Props) {
         }}
       >
         <Box>
+          {avatar ? <Avatar src={avatar} alt="" sx={{ width: 64, height: 64, mx: 'auto', mb: 2.5 }} /> : null}
           <Typography sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#A9AAA4', mb: 2.5 }}>
             {projectCount} projects · scroll to fly through
           </Typography>

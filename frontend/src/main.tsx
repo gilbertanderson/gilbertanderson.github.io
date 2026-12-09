@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')!).render(
     <Provider store={makeStore()}>
       <App
         content={content}
-        intro={<TunnelIntro name={content.site.name} tagline={content.site.headline ?? content.site.title} projectCount={content.projects.length} />}
+        intro={<TunnelIntro name={content.site.name} avatar={content.site.avatar} tagline={content.site.headline ?? content.site.title} projectCount={content.projects.length} />}
         background={<Background />}
         guided
       />

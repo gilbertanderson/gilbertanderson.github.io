@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
@@ -11,7 +12,7 @@ import ChapterMenu from './ChapterMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
 
-type Props = { name: string; progress: number; active: number };
+type Props = { name: string; avatar?: string | null; progress: number; active: number };
 
 /** Chapters shown as tabs in the bar: every chapter after the intro. */
 const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top');
@@ -20,7 +21,7 @@ const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top')
  * The sticky top bar. On wider screens a pill glides to the chapter being read; on every screen a
  * thin line along the bottom fills as the story is read, and the menu button opens the chapter menu.
  */
-export default function Header({ name, progress, active }: Props) {
+export default function Header({ name, avatar, progress, active }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
@@ -72,8 +73,9 @@ export default function Header({ name, progress, active }: Props) {
             component="a"
             href="#top"
             onClick={chapterClick('top')}
-            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 1.25, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
           >
+            {avatar ? <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28 }} /> : null}
             {name}
           </Typography>
 

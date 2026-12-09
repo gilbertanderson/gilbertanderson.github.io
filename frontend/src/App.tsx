@@ -68,7 +68,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       </Box>
       <ChapterTint active={active} />
       {background ?? <BlocksBackground />}
-      <Header name={site.name} progress={progress} active={active} />
+      <Header name={site.name} avatar={site.avatar} progress={progress} active={active} />
       <ChapterRail active={active} />
       {guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
       <BuildContext.Provider value={guided}>
