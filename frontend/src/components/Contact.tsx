@@ -8,7 +8,7 @@ import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
 import { useSendContactMutation, type ContactSection, type Link } from '../client/siteApi';
 import { inverse } from '../design/tokens';
-import { mono } from '../theme';
+import { mono, shape } from '../theme';
 import { ArrowRight } from './Icons';
 import Wrap from './Wrap';
 
@@ -18,7 +18,7 @@ export const BAND_ALPHA = 0.55;
 /** Set on <html> by BlocksBackground once it has painted the bands' solid colour; until then they stay solid. */
 export const BANDS_ON = '[data-blocks-bands="on"]';
 
-export const INV = { bg: inverse.bg, bgDark: inverse['bg-on-dark'], fg: inverse.ink, mut: inverse.muted, line: inverse.line, acc: inverse.accent } as const;
+export const INV = { bg: inverse.bg, bgDark: inverse['bg-on-dark'], fg: inverse.ink, mut: inverse.muted, line: inverse.line, control: inverse.control, acc: inverse.accent } as const;
 
 type Props = { contact: ContactSection; links: Link[]; formEnabled: boolean };
 
@@ -38,7 +38,7 @@ function PhoneReveal({ phone }: { phone: string }) {
   return (
     <Button
       onClick={() => setShown(true)}
-      sx={{ alignSelf: 'flex-start', minHeight: 44, px: 1.75, border: '1.5px solid', borderColor: INV.line, borderRadius: '4px', color: INV.fg, fontFamily: mono, fontSize: 13, fontWeight: 400 }}
+      sx={{ alignSelf: 'flex-start', minHeight: 44, px: 1.75, border: '1px solid', borderColor: INV.control, borderRadius: shape.sm, color: INV.fg, fontFamily: mono, fontSize: 13, fontWeight: 400 }}
     >
       Show phone number
     </Button>
@@ -59,7 +59,7 @@ function CopyEmail({ email }: { email: string }) {
   return (
     <Button
       onClick={copy}
-      sx={{ minHeight: 44, px: 1.75, border: '1.5px solid', borderColor: INV.line, borderRadius: '4px', color: INV.fg, fontFamily: mono, fontSize: 13, fontWeight: 400 }}
+      sx={{ minHeight: 44, px: 1.75, border: '1px solid', borderColor: INV.control, borderRadius: shape.sm, color: INV.fg, fontFamily: mono, fontSize: 13, fontWeight: 400 }}
     >
       {copied ? 'Copied' : 'Copy email'}
     </Button>
@@ -114,7 +114,7 @@ export default function Contact({ contact, links, formEnabled }: Props) {
                 href={l.url}
                 target="_blank"
                 rel="noreferrer"
-                sx={{ minHeight: 44, px: 2.5, border: '1.5px solid', borderColor: INV.line, borderRadius: '4px', color: INV.fg }}
+                sx={{ minHeight: 44, px: 2.5, border: '1px solid', borderColor: INV.control, borderRadius: shape.sm, color: INV.fg }}
               >
                 {l.label}
               </Button>
@@ -128,7 +128,7 @@ export default function Contact({ contact, links, formEnabled }: Props) {
 }
 
 const field = {
-  '& .MuiInputBase-root': { color: INV.fg, borderRadius: '4px' },
+  '& .MuiInputBase-root': { color: INV.fg, borderRadius: shape.sm },
   '& .MuiOutlinedInput-notchedOutline': { borderColor: INV.line, borderWidth: 1.5 },
   '& .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline': { borderColor: INV.mut },
   '& .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: INV.acc },

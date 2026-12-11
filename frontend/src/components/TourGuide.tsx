@@ -5,10 +5,7 @@ import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { colors } from '../design/tokens';
 import { CHAPTERS, goToChapter } from '../motion';
-import { mono } from '../theme';
-
-/** The design system's 44px touch target on touch screens, 36px for a mouse. */
-const TARGET = { minHeight: 36, '@media (pointer: coarse)': { minHeight: 44 } } as const;
+import { mono, shape } from '../theme';
 
 /** True while the 3D intro still fills the screen, before the profile reaches the reading line. */
 function useInIntro() {
@@ -57,11 +54,10 @@ export default function TourGuide({ active }: { active: number }) {
         pl: 2,
         border: 1,
         borderColor: 'divider',
-        borderRadius: 3,
+        borderRadius: shape.lg,
         bgcolor: alpha(colors.light.surface, 0.9),
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
-        boxShadow: '0 8px 28px rgba(0,0,0,0.18)',
         '@media print': { display: 'none' },
         ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.9) }),
       })}
@@ -79,11 +75,11 @@ export default function TourGuide({ active }: { active: number }) {
         </Box>
       </Box>
       {!inIntro && active > 0 ? (
-        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0, ...TARGET }}>
+        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0 }}>
           Back
         </Button>
       ) : null}
-      <Button size="small" variant="contained" disableElevation onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap', ...TARGET }}>
+      <Button size="small" variant="contained" onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap' }}>
         {label}
       </Button>
     </Box>

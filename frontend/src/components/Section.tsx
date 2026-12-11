@@ -22,7 +22,7 @@ export default function Section({ id, title, n, action, children }: Props) {
               <Box component="span" aria-hidden="true" sx={{ width: 24, height: '1.5px', bgcolor: 'primary.main' }} />
               {n}
             </Typography>
-            <Typography variant="h2" component="h2" id={`${id}-h`} sx={{ fontSize: { xs: '2.25rem', md: '2.75rem' } }}>{title}</Typography>
+            <Typography variant="h2" component="h2" id={`${id}-h`}>{title}</Typography>
             {action ? <Box sx={{ mt: 2 }}>{action}</Box> : null}
           </Box>
         </Reveal>

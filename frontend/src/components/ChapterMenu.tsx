@@ -5,7 +5,7 @@ import IconButton from '@mui/material/IconButton';
 import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import { CHAPTERS, EASE, goToChapter, prefersReducedMotion } from '../motion';
-import { mono } from '../theme';
+import { mono, dur, shape } from '../theme';
 import Wrap from './Wrap';
 
 const TAGLINES: Record<string, string> = {
@@ -54,7 +54,7 @@ export default function ChapterMenu({ open, active, onClose }: Props) {
           overflowY: 'auto',
           bgcolor: 'background.default',
           clipPath: shown ? 'circle(150% at calc(100% - 40px) 38px)' : 'circle(0% at calc(100% - 40px) 38px)',
-          transition: `clip-path 650ms ${EASE}`,
+          transition: `clip-path ${dur.slow} ${EASE}`,
           outline: 'none',
           '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
         }}
@@ -78,7 +78,7 @@ export default function ChapterMenu({ open, active, onClose }: Props) {
                 sx={{
                   opacity: shown ? 1 : 0,
                   transform: shown ? 'none' : 'translateY(32px)',
-                  transition: `opacity 500ms ${EASE} ${shown ? 180 + i * 60 : 0}ms, transform 700ms ${EASE} ${shown ? 180 + i * 60 : 0}ms`,
+                  transition: `opacity ${dur.slow} ${EASE} ${shown ? 180 + i * 60 : 0}ms, transform ${dur.slow} ${EASE} ${shown ? 180 + i * 60 : 0}ms`,
                   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                 }}
               >
@@ -97,10 +97,9 @@ export default function ChapterMenu({ open, active, onClose }: Props) {
                     gap: { xs: 2, md: 3 },
                     py: 0.5,
                     textAlign: 'left',
-                    borderRadius: 1,
-                    '& .title': { transition: `transform 400ms ${EASE}, color 250ms` },
+                    borderRadius: shape.sm,
+                    '& .title': { transition: `transform ${dur.base} ${EASE}, color ${dur.fast}` },
                     '&:hover .title, &.Mui-focusVisible .title': { transform: 'translateX(12px)', color: c.hue },
-                    '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 4 },
                   }}
                 >
                   <Typography component="span" sx={{ fontFamily: mono, fontSize: 14, color: 'text.secondary', minWidth: 28 }}>

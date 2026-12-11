@@ -7,7 +7,7 @@ import { keyframes } from '@mui/material/styles';
 import type { Link, Site, Stat } from '../client/siteApi';
 import { chapterClick } from '../chapterClick';
 import { EASE } from '../motion';
-import { mono } from '../theme';
+import { mono, dur, shape, srOnly } from '../theme';
 import { ArrowDown } from './Icons';
 import ResumeMenu from './ResumeMenu';
 import TextLink from './TextLink';
@@ -20,7 +20,7 @@ const spin = keyframes`to { transform: rotate(360deg); }`;
 const bob = keyframes`0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(3px); }`;
 
 const still = { '@media (prefers-reduced-motion: reduce)': { animation: 'none', opacity: 1, transform: 'none' } };
-const enter = (delay: number) => ({ opacity: 0, animation: `${fadeUp} 700ms ${EASE} ${delay}ms forwards`, ...still });
+const enter = (delay: number) => ({ opacity: 0, animation: `${fadeUp} ${dur.fade} ${EASE} ${delay}ms forwards`, ...still });
 
 /**
  * The headline, one word at a time: each word rises out of a mask, and the configured highlight
@@ -39,7 +39,7 @@ export function Headline({ text, highlights, warm = [] }: { text: string; highli
             <Box component="span" sx={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top', pb: '0.08em', mb: '-0.08em' }}>
               <Box
                 component="span"
-                sx={{ display: 'inline-block', transform: 'translateY(105%)', animation: `${rise} 900ms ${EASE} ${250 + i * 70}ms forwards`, color: marked.has(bare) ? 'primary.main' : warmed.has(bare) ? 'secondary.main' : undefined, ...still }}
+                sx={{ display: 'inline-block', transform: 'translateY(105%)', animation: `${rise} ${dur.rise} ${EASE} ${250 + i * 70}ms forwards`, color: marked.has(bare) ? 'primary.main' : warmed.has(bare) ? 'secondary.main' : undefined, ...still }}
               >
                 {word}
               </Box>
@@ -72,9 +72,9 @@ function ScrollCue() {
       component="a"
       href="#work"
       onClick={chapterClick('work')}
-      aria-label="Start the story"
-      sx={{ position: 'relative', display: { xs: 'none', sm: 'grid' }, placeItems: 'center', width: 116, height: 116, color: 'text.primary', borderRadius: '50%', ...enter(1400), '&:hover .ring': { animationDuration: '6s' }, '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 4 } }}
+      sx={{ position: 'relative', display: { xs: 'none', sm: 'grid' }, placeItems: 'center', width: 116, height: 116, color: 'text.primary', borderRadius: shape.round, ...enter(1400), '&:hover .ring': { animationDuration: '6s' } }}
     >
+      <Box component="span" sx={srOnly}>Scroll to read the story</Box>
       <Box component="svg" className="ring" viewBox="0 0 100 100" aria-hidden="true" sx={{ position: 'absolute', inset: 0, width: 1, height: 1, animation: `${spin} 18s linear infinite`, ...still }}>
         <defs>
           <path id="cue-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
@@ -83,7 +83,7 @@ function ScrollCue() {
           <textPath href="#cue-circle">{label}</textPath>
         </text>
       </Box>
-      <Box sx={{ width: 44, height: 44, borderRadius: '50%', bgcolor: 'primary.main', color: 'primary.contrastText', display: 'grid', placeItems: 'center' }}>
+      <Box sx={{ width: 44, height: 44, borderRadius: shape.round, bgcolor: 'primary.main', color: 'primary.contrastText', display: 'grid', placeItems: 'center' }}>
         <Box sx={{ display: 'grid', animation: `${bob} 1.8s ease-in-out infinite`, ...still }}>
           <ArrowDown width={18} height={18} />
         </Box>
@@ -103,7 +103,7 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
     >
       <Stack direction="row" spacing={2} alignItems="center">
         {site.avatar ? (
-          <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72, opacity: 0, animation: `${pop} 700ms ${EASE} 100ms forwards`, ...still }} />
+          <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72, opacity: 0, animation: `${pop} ${dur.fade} ${EASE} 100ms forwards`, ...still }} />
         ) : null}
         <Box sx={{ minWidth: 0 }}>
         <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5, ...enter(200) }}>
@@ -114,7 +114,7 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
         {credentials.length ? (
           <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, mt: 1, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(300) }}>
             {credentials.map((c) => (
-              <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: 99, fontSize: 13, color: 'text.secondary' }}>
+              <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: shape.sm, fontSize: 13, color: 'text.secondary' }}>
                 <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
                 <BreakBeforeWith text={c.label} />
               </Box>

@@ -5,7 +5,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Typography from '@mui/material/Typography';
 import { alpha, useTheme } from '@mui/material/styles';
 import type { Role } from '../client/siteApi';
-import { mono } from '../theme';
+import { mono, dur, shape } from '../theme';
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
@@ -80,7 +80,7 @@ function Logo({ src, size, ring }: { src: string; size: number; ring: string }) 
       src={src}
       alt=""
       loading="lazy"
-      sx={{ flex: '0 0 auto', width: size, height: size, borderRadius: '50%', bgcolor: '#FFFFFF', objectFit: 'contain', p: '2px', boxSizing: 'border-box', border: `2px solid ${ring}` }}
+      sx={{ flex: '0 0 auto', width: size, height: size, borderRadius: shape.round, bgcolor: '#FFFFFF', objectFit: 'contain', p: '2px', boxSizing: 'border-box', border: `2px solid ${ring}` }}
     />
   );
 }
@@ -123,7 +123,7 @@ export default function Timeline({ roles, onSelect, highlight }: Props) {
         <Box component="ul" aria-label="Legend" sx={{ m: 0, mb: 2, p: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '6px 20px' }}>
           {used.map((s) => (
             <Box component="li" key={s.key} sx={{ display: 'flex', alignItems: 'center', gap: 1, fontSize: 13, color: 'text.secondary' }}>
-              <Box aria-hidden="true" sx={{ width: 12, height: 12, borderRadius: '50%', bgcolor: dark ? s.dark : s.light }} />
+              <Box aria-hidden="true" sx={{ width: 12, height: 12, borderRadius: shape.round, bgcolor: dark ? s.dark : s.light }} />
               {s.label}
             </Box>
           ))}
@@ -159,7 +159,7 @@ export default function Timeline({ roles, onSelect, highlight }: Props) {
                     width: dot ? BAR : pct(from + months),
                     height: BAR,
                     opacity: dimmed ? 0.18 : 1,
-                    transition: 'opacity 160ms',
+                    transition: `opacity ${dur.fast}`,
                   }}
                 >
                   <Tooltip
@@ -181,7 +181,7 @@ export default function Timeline({ roles, onSelect, highlight }: Props) {
                     }
                   >
                     <ButtonBase
-                      aria-label={`${s.role.company}, ${titleOf(s.role)}, ${s.role.period}${sectorLabel ? `, ${sectorLabel}` : ''}`}
+                      aria-label={`${showName ? `${name}: ` : ''}${s.role.company}, ${titleOf(s.role)}, ${s.role.period}${sectorLabel ? `, ${sectorLabel}` : ''}`}
                       onClick={() => onSelect(s.index)}
                       sx={{
                         width: 1,
@@ -189,19 +189,19 @@ export default function Timeline({ roles, onSelect, highlight }: Props) {
                         justifyContent: 'flex-start',
                         gap: 0.75,
                         pr: dot ? 0 : 1,
-                        borderRadius: `${BAR / 2}px`,
+                        borderRadius: shape.sm,
                         overflow: 'hidden',
                         bgcolor: dot ? 'transparent' : alpha(color, dark ? 0.28 : 0.18),
                         border: dot ? 'none' : `1px solid ${alpha(color, 0.7)}`,
                         color: 'text.primary',
-                        transition: 'box-shadow 160ms, background-color 160ms',
+                        transition: `box-shadow ${dur.fast}, background-color ${dur.fast}`,
                         '&:hover, &.Mui-focusVisible': { bgcolor: dot ? 'transparent' : alpha(color, dark ? 0.42 : 0.3), boxShadow: `0 0 0 2px ${color}` },
                       }}
                     >
                       {s.role.logo ? (
                         <Logo src={s.role.logo} size={BAR} ring={color} />
                       ) : dot ? (
-                        <Box sx={{ width: BAR, height: BAR, borderRadius: '50%', bgcolor: color }} />
+                        <Box sx={{ width: BAR, height: BAR, borderRadius: shape.round, bgcolor: color }} />
                       ) : null}
                       {showName ? (
                         <Typography component="span" sx={{ fontSize: 12, fontWeight: 500, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>

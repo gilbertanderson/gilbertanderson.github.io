@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import type { Role, SkillTrack, Stat } from '../client/siteApi';
 import { prefersReducedMotion } from '../motion';
-import { mono } from '../theme';
+import { mono, shape } from '../theme';
 import ResumeMenu from './ResumeMenu';
 import Section from './Section';
 import SkillPicker, { matchRoles } from './SkillPicker';
@@ -31,7 +31,7 @@ function Logo({ role }: { role: Role }) {
   return (
     <Box
       aria-hidden="true"
-      sx={{ flex: '0 0 auto', width: 44, height: 44, borderRadius: '6px', border: 1, borderColor: 'divider', bgcolor: role.logo ? '#FFFFFF' : 'action.hover', display: 'grid', placeItems: 'center', overflow: 'hidden' }}
+      sx={{ flex: '0 0 auto', width: 44, height: 44, borderRadius: shape.sm, border: 1, borderColor: 'divider', bgcolor: role.logo ? '#FFFFFF' : 'action.hover', display: 'grid', placeItems: 'center', overflow: 'hidden' }}
     >
       {role.logo ? (
         <Box component="img" src={role.logo} alt="" loading="lazy" sx={{ width: 1, height: 1, objectFit: 'contain', p: '5px', boxSizing: 'border-box' }} />
@@ -124,7 +124,7 @@ export default function Experience({ roles, tracks = [], resume, resumePdf }: Pr
           <Button
             onClick={() => setShowAll((v) => !v)}
             aria-expanded={showAll}
-            sx={{ mt: 2, minHeight: 44, px: 2.5, border: '1.5px solid', borderColor: 'divider', borderRadius: '4px', color: 'text.primary' }}
+            sx={{ mt: 2, minHeight: 44, px: 2.5, border: '1px solid', borderColor: 'divider', borderRadius: shape.sm, color: 'text.primary' }}
           >
             {showAll ? 'Show less' : 'Show more'}
           </Button>

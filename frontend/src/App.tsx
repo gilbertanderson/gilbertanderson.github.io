@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import Box from '@mui/material/Box';
 import { CHAPTERS, EASE, useStory } from './motion';
+import SkipLink from './components/SkipLink';
 import CssBaseline from '@mui/material/CssBaseline';
 import GlobalStyles from '@mui/material/GlobalStyles';
 import { ThemeProvider } from '@mui/material/styles';
@@ -24,7 +25,7 @@ import { ChapterRail, StoryScrubber } from './components/StoryNav';
 import Tools from './components/Tools';
 import TourGuide from './components/TourGuide';
 import Writing from './components/Writing';
-import { makeTheme } from './theme';
+import { makeTheme, dur } from './theme';
 
 type Props = {
   content: SiteContent;
@@ -59,13 +60,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       {/* The page color lives on <html> so the chapter glow can sit between it and the content. */}
       {/* Keyboard focus is scrolled clear of the sticky header and, when guided, the tour bar. */}
       <GlobalStyles styles={{ body: { backgroundColor: 'transparent' }, html: { scrollPaddingTop: '76px', scrollPaddingBottom: guided ? '100px' : '24px' }, '[tabindex="-1"]:focus': { outline: 'none' } }} />
-      <Box
-        component="a"
-        href={intro ? '#top' : '#main'}
-        sx={{ position: 'absolute', left: 8, top: -48, zIndex: 2000, bgcolor: 'background.paper', p: 1, borderRadius: 1, '&:focus': { top: 8 } }}
-      >
-        Skip to content
-      </Box>
+      <SkipLink href={intro ? '#top' : '#main'} />
       <ChapterTint active={active} />
       {background ?? <BlocksBackground />}
       <Header name={site.name} avatar={site.avatar} progress={progress} active={active} />
@@ -115,7 +110,7 @@ function ChapterTint({ active }: { active: number }) {
             position: 'absolute',
             inset: 0,
             opacity: i === active ? 1 : 0,
-            transition: `opacity 1200ms ${EASE}`,
+            transition: `opacity ${dur.ambient} ${EASE}`,
             background: `radial-gradient(60vmax 50vmax at ${i % 2 ? '8%' : '92%'} 12%, color-mix(in srgb, ${c.hue} 13%, transparent), transparent 70%)`,
           }}
         />

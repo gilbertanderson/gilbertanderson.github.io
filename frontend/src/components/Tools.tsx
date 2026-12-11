@@ -3,8 +3,9 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import type { SkillLevel, ToolGroup } from '../client/siteApi';
-import { mono } from '../theme';
+import { mono, dur, shape } from '../theme';
 import Section from './Section';
+import { EASE } from '../motion';
 
 /** How many items a skills row shows before tucking the rest behind "+N more". */
 const VISIBLE = 8;
@@ -99,10 +100,10 @@ function SkillCards({ skills }: { skills: SkillLevel[] }) {
               flexDirection: 'column',
               border: 1,
               borderColor: 'divider',
-              borderRadius: 2,
+              borderRadius: shape.lg,
               bgcolor: 'background.paper',
-              transition: 'transform .2s, box-shadow .2s, border-color .2s',
-              '&:hover': { transform: 'translateY(-3px)', boxShadow: 3, borderColor: 'primary.main' },
+              transition: `transform ${dur.fast} ${EASE}, border-color ${dur.fast} ${EASE}`,
+              '&:hover': { transform: 'translateY(-3px)', borderColor: 'primary.main' },
               '@media (prefers-reduced-motion: reduce)': { transition: 'none', '&:hover': { transform: 'none' } },
             }}
           >
@@ -116,15 +117,15 @@ function SkillCards({ skills }: { skills: SkillLevel[] }) {
               aria-valuenow={s.level}
               aria-valuemin={0}
               aria-valuemax={100}
-              sx={{ mt: 'auto', height: 8, borderRadius: 4, bgcolor: 'divider', overflow: 'hidden' }}
+              sx={{ mt: 'auto', height: 8, borderRadius: shape.sm, bgcolor: 'divider', overflow: 'hidden' }}
             >
               <Box
                 sx={{
                   height: '100%',
                   width: shown ? `${s.level}%` : 0,
-                  borderRadius: 4,
+                  borderRadius: shape.sm,
                   bgcolor: 'primary.main',
-                  transition: 'width .9s cubic-bezier(.2,.7,.2,1)',
+                  transition: `width ${dur.rise} ${EASE}`,
                   '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
                 }}
               />

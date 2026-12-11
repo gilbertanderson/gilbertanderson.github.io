@@ -4,6 +4,7 @@ import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import MuiLink from '@mui/material/Link';
 import { ArrowDown, Download } from './Icons';
+import { size } from '../design/tokens';
 
 export type Choice = { label: string; href: string; hint?: string; download?: boolean; external?: boolean };
 
@@ -11,36 +12,22 @@ type Props = {
   label: string;
   choices: Choice[];
   fontSize?: number;
+  /** A longer accessible name that begins with the visible label, for pages that repeat the same label. */
+  ariaLabel?: string;
   /** 'button' renders a solid button with a download icon on the right, for the main call to action. */
   look?: 'link' | 'button';
 };
-
-/** The hero's main call to action: a solid, high-contrast button with a download icon. */
-export const buttonLook = {
-  minHeight: 52,
-  px: 3.25,
-  fontWeight: 600,
-  bgcolor: 'text.primary',
-  color: 'background.default',
-  // Accent blue on hover only — click/focus/open menu keep the ink fill so it returns to white when the pointer leaves.
-  '&:hover': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
-  '&:focus, &:active, &[aria-expanded="true"]': { bgcolor: 'text.primary', color: 'background.default', opacity: 1 },
-  '&:focus:hover, &:active:hover, &[aria-expanded="true"]:hover': { bgcolor: 'primary.main', color: 'primary.contrastText', opacity: 1 },
-  '&.Mui-focusVisible': { outlineColor: 'text.primary' },
-} as const;
 
 const linkLook = (fontSize?: number) => ({
   display: 'inline-flex',
   alignItems: 'center',
   gap: 0.75,
-  minHeight: 44,
+  minHeight: size.touch,
   fontFamily: 'inherit',
   fontWeight: 600,
   fontSize: fontSize ?? 'inherit',
   lineHeight: 'inherit',
   textDecorationColor: 'var(--mui-palette-divider)',
-  textUnderlineOffset: '5px',
-  textDecorationThickness: '1.5px',
   '&:hover': { textDecorationColor: 'currentColor' },
 });
 
@@ -55,7 +42,7 @@ export function ChoicePopup({ id, anchor, onClose, choices }: { id: string; anch
   return (
     <Menu id={`${id}-menu`} anchorEl={anchor} open={Boolean(anchor)} onClose={onClose} slotProps={{ list: { 'aria-labelledby': `${id}-button` } }}>
       {choices.map((c) => (
-        <MenuItem key={c.href} component="a" {...choiceLinkProps(c)} onClick={onClose} sx={{ minHeight: 44, gap: 1.5 }}>
+        <MenuItem key={c.href} component="a" {...choiceLinkProps(c)} onClick={onClose} sx={{ minHeight: size.touch, gap: 1.5 }}>
           <span style={{ fontWeight: 600 }}>{c.label}</span>
           {c.hint ? <span style={{ opacity: 0.7, fontSize: 13 }}>{c.hint}</span> : null}
         </MenuItem>
@@ -68,7 +55,7 @@ export function ChoicePopup({ id, anchor, onClose, choices }: { id: string; anch
  * An underlined text control that opens a small menu of choices, styled like the other
  * text links. With a single choice there is nothing to pick, so it renders a plain link.
  */
-export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: Props) {
+export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look = 'link' }: Props) {
   const id = useId();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
@@ -94,7 +81,7 @@ export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: 
                 onClick: (e: MouseEvent<HTMLElement>) => setAnchor(e.currentTarget),
               })}
           endIcon={<Download width={18} height={18} />}
-          sx={buttonLook}
+          size="large"
         >
           {label}
         </Button>
@@ -105,7 +92,7 @@ export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: 
 
   if (choices.length === 1) {
     return (
-      <MuiLink {...linkProps(choices[0])} underline="always" color="inherit" sx={linkLook(fontSize)}>
+      <MuiLink {...linkProps(choices[0])} aria-label={ariaLabel} underline="always" color="inherit" sx={linkLook(fontSize)}>
         {label}
       </MuiLink>
     );
@@ -117,6 +104,7 @@ export default function ChoiceMenu({ label, choices, fontSize, look = 'link' }: 
         component="button"
         type="button"
         id={`${id}-button`}
+        aria-label={ariaLabel}
         aria-haspopup="menu"
         aria-controls={open ? `${id}-menu` : undefined}
         aria-expanded={open ? 'true' : undefined}
