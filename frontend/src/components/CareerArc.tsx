@@ -5,7 +5,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import type { Role, StoryAct } from '../client/siteApi';
 import { EASE, prefersReducedMotion, useActiveStep } from '../motion';
 import { hues } from '../design/tokens';
-import { mono } from '../theme';
+import { mono, dur, shape } from '../theme';
 import { DOT_MONTHS, SECTORS, layout, type Span } from './Timeline';
 import Wrap from './Wrap';
 
@@ -51,7 +51,7 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
     const s = SECTORS.find((x) => x.key === sector);
     return s ? (dark ? s.dark : s.light) : theme.palette.text.secondary;
   };
-  const move = still ? 'none' : `transform 1100ms ${EASE}, width 1100ms ${EASE}`;
+  const move = still ? 'none' : `transform ${dur.ambient} ${EASE}, width ${dur.ambient} ${EASE}`;
   const years = Array.from({ length: Math.ceil(total / 12) }, (_, i) => Math.floor(from / 12) + i);
 
   return (
@@ -69,12 +69,12 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
           display: 'flex',
           alignItems: 'center',
           gap: 2,
-          '&::before': { content: '""', width: 10, alignSelf: 'stretch', borderRadius: 5, bgcolor: hue, transition: still ? 'none' : 'background-color 600ms ease' },
+          '&::before': { content: '""', width: 10, alignSelf: 'stretch', borderRadius: shape.sm, bgcolor: hue, transition: still ? 'none' : `background-color ${dur.slow} ${EASE}` },
         }}
       >
         {act.years.replace(' to ', '–').replace('today', 'now')}
       </Typography>
-      <Box ref={viewport} sx={{ position: 'relative', overflow: 'hidden', height: lanes * LANE + AXIS, borderRadius: 2, border: 1, borderColor: 'divider', bgcolor: alpha(hue, dark ? 0.06 : 0.04), transition: still ? 'none' : 'background-color 600ms ease' }}>
+      <Box ref={viewport} sx={{ position: 'relative', overflow: 'hidden', height: lanes * LANE + AXIS, borderRadius: shape.lg, border: 1, borderColor: 'divider', bgcolor: alpha(hue, dark ? 0.06 : 0.04), transition: still ? 'none' : `background-color ${dur.slow} ${EASE}` }}>
         <Box sx={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: world, transform: `translateX(${-offset}px)`, transition: move, '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }}>
           {years.map((y) => (
             <Box key={y} sx={{ position: 'absolute', top: 0, bottom: 0, left: `${((y * 12 - from) / total) * 100}%`, borderLeft: '1px dashed', borderColor: 'divider' }}>
@@ -103,20 +103,20 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
                   alignItems: 'center',
                   gap: 0.75,
                   pr: dot ? 0 : 1,
-                  borderRadius: `${BAR / 2}px`,
+                  borderRadius: shape.sm,
                   overflow: 'hidden',
                   bgcolor: dot ? 'transparent' : alpha(color, dark ? 0.32 : 0.2),
                   border: dot ? 'none' : `1px solid ${alpha(color, 0.75)}`,
                   opacity: on ? 1 : 0.14,
                   transform: on ? 'scale(1)' : 'scale(0.92)',
                   transformOrigin: 'left center',
-                  transition: still ? 'none' : `opacity 500ms ease, transform 700ms ${EASE}`,
+                  transition: still ? 'none' : `opacity ${dur.slow} ${EASE}, transform ${dur.slow} ${EASE}`,
                 }}
               >
                 {s.role.logo ? (
-                  <Box component="img" src={s.role.logo} alt="" loading="lazy" sx={{ flex: '0 0 auto', width: BAR, height: BAR, borderRadius: '50%', bgcolor: '#fff', objectFit: 'contain', p: '2px', boxSizing: 'border-box', border: `2px solid ${color}` }} />
+                  <Box component="img" src={s.role.logo} alt="" loading="lazy" sx={{ flex: '0 0 auto', width: BAR, height: BAR, borderRadius: shape.round, bgcolor: '#fff', objectFit: 'contain', p: '2px', boxSizing: 'border-box', border: `2px solid ${color}` }} />
                 ) : (
-                  <Box sx={{ flex: '0 0 auto', width: BAR, height: BAR, borderRadius: '50%', bgcolor: color }} />
+                  <Box sx={{ flex: '0 0 auto', width: BAR, height: BAR, borderRadius: shape.round, bgcolor: color }} />
                 )}
                 {on && !dot && px > BAR + 20 + name.length * 6.5 ? (
                   <Typography component="span" sx={{ fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -135,7 +135,7 @@ function ArcStage({ act, actIndex, spans, lanes, from, total, still }: { act: St
 function StepCard({ act, index, count }: { act: StoryAct; index: number; count: number }) {
   const hue = ACT_HUES[index % ACT_HUES.length];
   return (
-    <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderTop: `3px solid ${hue}`, borderRadius: '10px', p: { xs: 2.5, md: 3.5 }, maxWidth: { md: 460 } }}>
+    <Box sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderTop: `3px solid ${hue}`, borderRadius: shape.lg, p: { xs: 2.5, md: 3.5 }, maxWidth: { md: 460 } }}>
       <Typography sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', mb: 1 }}>
         Act {index + 1} of {count} · {act.years}
       </Typography>
@@ -176,7 +176,7 @@ export default function CareerArc({ acts, roles }: Props) {
         <Box component="span" aria-hidden="true" sx={{ width: 24, height: '1.5px', bgcolor: 'primary.main' }} />
         Chapter 04
       </Typography>
-      <Typography variant="h2" component="h2" id="story-h" sx={{ fontSize: { xs: '2.25rem', md: '2.75rem' } }}>
+      <Typography variant="h2" component="h2" id="story-h">
         The story so far
       </Typography>
       <Typography color="text.secondary" sx={{ mt: 1.5, maxWidth: '60ch' }}>
@@ -227,7 +227,7 @@ export default function CareerArc({ acts, roles }: Props) {
               sx={{ minHeight: { xs: '75svh', md: '90svh' }, display: 'flex', alignItems: { xs: 'flex-end', md: 'center' }, pb: { xs: 6, md: 0 } }}
             >
               <Wrap sx={{ width: 1 }}>
-                <Box sx={{ width: { md: '36%' }, transform: i === active ? 'none' : 'scale(0.96)', filter: i === active ? 'none' : 'saturate(0.4)', transformOrigin: 'left center', transition: 'transform 500ms cubic-bezier(.2,.8,.2,1), filter 400ms ease' }}>
+                <Box sx={{ width: { md: '36%' }, transform: i === active ? 'none' : 'scale(0.96)', filter: i === active ? 'none' : 'saturate(0.4)', transformOrigin: 'left center', transition: `transform ${dur.slow} ${EASE}, filter ${dur.base} ${EASE}` }}>
                   <StepCard act={act} index={i} count={acts.length} />
                 </Box>
               </Wrap>

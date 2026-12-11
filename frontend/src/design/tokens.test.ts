@@ -5,11 +5,21 @@ import raw from './tokens.json';
 // @ts-expect-error plain .mjs script, no types
 import { tokensCss } from '../../scripts/tokens-css.mjs';
 import { REIGN } from './sites';
+import { execFileSync } from 'node:child_process';
 
 describe('design tokens', () => {
   it('public/design/tokens.css is generated from tokens.json (run npm run tokens:css)', () => {
     const file = readFileSync(resolve(__dirname, '../../public/design/tokens.css'), 'utf8');
     expect(file).toBe(tokensCss(raw));
+  });
+
+  it('the design2code output (theme.mui.ts, theme.css, theme.ts) is generated from tokens.json (run npm run design2code)', () => {
+    expect(() => execFileSync('node', [resolve(__dirname, '../../scripts/design2code/generate.mjs'), '--check'])).not.toThrow();
+  });
+
+  it('the design2code MUI palette carries the brand status colors, not MUI defaults', () => {
+    const mui = readFileSync(resolve(__dirname, 'generated/theme.mui.ts'), 'utf8');
+    for (const hex of [raw.color.light['ok-ink'].$value, raw.color.light['bad-ink'].$value, raw.color.light['warn-ink'].$value, raw.color.light['info-ink'].$value]) expect(mui).toContain(hex);
   });
 
   it('light and dark define the same color names, each with a description', () => {

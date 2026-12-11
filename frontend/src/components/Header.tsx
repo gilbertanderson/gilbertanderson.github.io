@@ -6,11 +6,12 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
-import { colors } from '../design/tokens';
+import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
+import { dur, shape } from '../theme';
 
 type Props = { name: string; avatar?: string | null; progress: number; active: number };
 
@@ -52,7 +53,7 @@ export default function Header({ name, avatar, progress, active }: Props) {
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         borderBottom: 1,
         borderColor: scrolled ? 'divider' : 'transparent',
-        transition: `border-color 300ms ${EASE}`,
+        transition: `border-color ${dur.base} ${EASE}`,
         ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.bg, 0.9) }),
       })}
     >
@@ -63,9 +64,9 @@ export default function Header({ name, avatar, progress, active }: Props) {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 2,
+            gap: { xs: 1, md: 2 },
             height: { xs: 60, md: scrolled ? 60 : 76 },
-            transition: `height 400ms ${EASE}`,
+            transition: `height ${dur.base} ${EASE}`,
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           }}
         >
@@ -90,10 +91,10 @@ export default function Header({ name, avatar, progress, active }: Props) {
                 width: pill?.width ?? 0,
                 transform: `translateX(${pill?.left ?? 0}px)`,
                 opacity: pill ? 1 : 0,
-                borderRadius: 99,
+                borderRadius: shape.sm,
                 bgcolor: 'action.selected',
-                transition: `transform 500ms ${EASE}, width 500ms ${EASE}, opacity 300ms ease`,
-                '@media (prefers-reduced-motion: reduce)': { transition: 'opacity 150ms' },
+                transition: `transform ${dur.slow} ${EASE}, width ${dur.slow} ${EASE}, opacity ${dur.base} ${EASE}`,
+                '@media (prefers-reduced-motion: reduce)': { transition: `opacity ${dur.fast}` },
               }}
             />
             {TABS.map((t, n) => (
@@ -109,14 +110,13 @@ export default function Header({ name, avatar, progress, active }: Props) {
                 sx={{
                   position: 'relative',
                   px: 1.75,
-                  height: 38,
-                  borderRadius: 99,
+                  minHeight: size.touch,
+                  borderRadius: shape.sm,
                   fontSize: 15,
                   fontWeight: 500,
                   color: active === t.i ? 'text.primary' : 'text.secondary',
-                  transition: 'color 250ms ease',
+                  transition: `color ${dur.fast} ${EASE}`,
                   '&:hover': { color: 'text.primary' },
-                  '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
                 }}
               >
                 {t.label}

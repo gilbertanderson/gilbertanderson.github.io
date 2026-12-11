@@ -5,9 +5,9 @@ import type { Stat } from '../client/siteApi';
 import { useScrollProgress } from '../motion';
 import { hues } from '../design/tokens';
 import Section from './Section';
+import { shape, srOnly } from '../theme';
 
 // px units on purpose: in MUI sx a bare 1 means 100%.
-const srOnly = { position: 'absolute', width: '1px', height: '1px', m: '-1px', p: 0, border: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' } as const;
 const HUES = [hues.blue, hues.orange, hues.teal, hues.magenta, hues.violet];
 const NUMERIC = /^(\d+)(.*)$/;
 
@@ -53,7 +53,7 @@ export default function Stats({ stats }: { stats: Stat[] }) {
               <Typography component="dd" sx={{ order: 1, m: 0, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1, fontSize: 'clamp(32px, 30cqi, 64px)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', color: 'text.primary' }}>
                 <Scrubbed value={s.value} t={t} />
               </Typography>
-              <Box aria-hidden="true" sx={{ order: 2, mt: 1.25, height: 4, borderRadius: 2, bgcolor: alpha(hue, 0.18), overflow: 'hidden' }}>
+              <Box aria-hidden="true" sx={{ order: 2, mt: 1.25, height: 4, borderRadius: shape.sm, bgcolor: alpha(hue, 0.18), overflow: 'hidden' }}>
                 <Box sx={{ height: 1, width: 1, bgcolor: hue, transformOrigin: 'left', transform: `scaleX(${t})` }} />
               </Box>
             </Box>

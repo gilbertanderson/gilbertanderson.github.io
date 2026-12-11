@@ -4,9 +4,9 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
-import { colors } from '../design/tokens';
+import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
-import { mono } from '../theme';
+import { mono, dur, shape } from '../theme';
 
 type Props = { progress: number; active: number };
 
@@ -36,19 +36,17 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
             sx={{
               position: 'relative',
               justifyContent: 'flex-end',
-              minWidth: 24,
-              minHeight: 24,
-              py: 0.75,
-              borderRadius: 1,
+              minWidth: size.touch,
+              minHeight: size.touch,
+              borderRadius: shape.sm,
               '& .label': { opacity: on ? 1 : 0, transform: on ? 'translateY(-50%)' : 'translate(8px, -50%)' },
               '&:hover .label, &.Mui-focusVisible .label': { opacity: 1, transform: 'translateY(-50%)' },
-              '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main' },
             }}
           >
             <Typography
               component="span"
               className="label"
-              sx={{ position: 'absolute', right: '100%', top: '50%', mr: 0.5, whiteSpace: 'nowrap', pointerEvents: 'none', fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: on ? 'text.primary' : 'text.secondary', bgcolor: 'background.default', px: 0.75, borderRadius: 0.5, transition: `opacity 300ms ${EASE}, transform 400ms ${EASE}`, ...reduce }}
+              sx={{ position: 'absolute', right: '100%', top: '50%', mr: 0.5, whiteSpace: 'nowrap', pointerEvents: 'none', fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: on ? 'text.primary' : 'text.secondary', bgcolor: 'background.default', px: 0.75, borderRadius: shape.sm, transition: `opacity ${dur.base} ${EASE}, transform ${dur.base} ${EASE}`, ...reduce }}
             >
               {c.label}
             </Typography>
@@ -58,9 +56,9 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
                 display: 'block',
                 width: on ? 8 : 6,
                 height: on ? 28 : 6,
-                borderRadius: 4,
+                borderRadius: shape.sm,
                 bgcolor: i <= active ? 'primary.main' : 'text.disabled',
-                transition: `height 450ms ${EASE}, width 450ms ${EASE}, background-color 300ms`,
+                transition: `height ${dur.slow} ${EASE}, width ${dur.slow} ${EASE}, background-color ${dur.base}`,
                 ...reduce,
               }}
             />
@@ -112,26 +110,25 @@ export function StoryScrubber({ progress, active }: Props) {
         px: 2.5,
         pt: 1,
         pb: 1.25,
-        borderRadius: 99,
+        borderRadius: shape.lg,
         border: 1,
         borderColor: 'divider',
         bgcolor: alpha(colors.light.surface, 0.86),
         backdropFilter: 'saturate(1.4) blur(14px)',
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
-        boxShadow: '0 8px 28px rgba(0,0,0,0.12)',
         transform: visible ? 'none' : 'translateY(140%)',
         visibility: visible ? 'visible' : 'hidden',
-        transition: `transform 500ms ${EASE}, visibility 500ms`,
+        transition: `transform ${dur.slow} ${EASE}, visibility ${dur.slow}`,
         ...reduce,
-        ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.86), boxShadow: '0 8px 28px rgba(0,0,0,0.5)' }),
+        ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.86) }),
       })}
     >
       <Typography aria-hidden="true" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', textAlign: 'center', mb: 0.5 }}>
         {String(active).padStart(2, '0')} / {String(last).padStart(2, '0')} · <Box component="span" sx={{ color: 'text.primary' }}>{CHAPTERS[active].label}</Box>
       </Typography>
       <Box sx={{ position: 'relative', height: 24 }}>
-        <Box sx={{ position: 'absolute', left: 0, right: 0, top: 10, height: 4, borderRadius: 2, bgcolor: 'action.selected' }} />
-        <Box sx={{ position: 'absolute', left: 0, right: 0, top: 10, height: 4, borderRadius: 2, bgcolor: 'primary.main', transformOrigin: 'left', transform: `scaleX(${progress})` }} />
+        <Box sx={{ position: 'absolute', left: 0, right: 0, top: 10, height: 4, borderRadius: shape.sm, bgcolor: 'action.selected' }} />
+        <Box sx={{ position: 'absolute', left: 0, right: 0, top: 10, height: 4, borderRadius: shape.sm, bgcolor: 'primary.main', transformOrigin: 'left', transform: `scaleX(${progress})` }} />
         {CHAPTERS.map((c, i) => {
           const on = i === active;
           return (
@@ -142,18 +139,18 @@ export function StoryScrubber({ progress, active }: Props) {
               aria-label={`${c.label} chapter`}
               aria-current={on ? 'location' : undefined}
               onClick={chapterClick(c.id)}
-              sx={{ position: 'absolute', top: -10, left: `${(i / last) * 100}%`, transform: 'translateX(-50%)', width: 44, height: 44, borderRadius: '50%' }}
+              sx={{ position: 'absolute', top: -10, left: `${(i / last) * 100}%`, transform: 'translateX(-50%)', width: 44, height: 44, borderRadius: shape.round }}
             >
               <Box
                 component="span"
                 sx={{
                   width: on ? 14 : 8,
                   height: on ? 14 : 8,
-                  borderRadius: '50%',
+                  borderRadius: shape.round,
                   bgcolor: i <= active ? 'primary.main' : 'background.paper',
                   border: 2,
                   borderColor: i <= active ? 'primary.main' : 'text.disabled',
-                  transition: `width 400ms ${EASE}, height 400ms ${EASE}, background-color 300ms`,
+                  transition: `width ${dur.base} ${EASE}, height ${dur.base} ${EASE}, background-color ${dur.base}`,
                   ...reduce,
                 }}
               />
