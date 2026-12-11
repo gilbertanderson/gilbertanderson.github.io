@@ -83,6 +83,16 @@ describe('App', () => {
     expect(within(menu).getByRole('menuitem', { name: /word/i })).toHaveAttribute('href', content.site.resume);
   });
 
+  it('keeps a resume control in the sticky navigation', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    await user.click(within(nav).getByRole('button', { name: /download resume/i }));
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getByRole('menuitem', { name: /pdf/i })).toHaveAttribute('href', content.site.resume_pdf);
+    expect(within(menu).getByRole('menuitem', { name: /word/i })).toHaveAttribute('href', content.site.resume);
+  });
+
   it('tucks long skill rows behind a "more" button', async () => {
     renderApp();
     const user = userEvent.setup();

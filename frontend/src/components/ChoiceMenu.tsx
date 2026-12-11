@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
+import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
 import MuiLink from '@mui/material/Link';
-import { ArrowDown, Download } from './Icons';
+import { ArrowDown, Download, FileDown } from './Icons';
 import { size } from '../design/tokens';
 
 export type Choice = { label: string; href: string; hint?: string; download?: boolean; external?: boolean };
@@ -14,8 +15,12 @@ type Props = {
   fontSize?: number;
   /** A longer accessible name that begins with the visible label, for pages that repeat the same label. */
   ariaLabel?: string;
-  /** 'button' renders a solid button with a download icon on the right, for the main call to action. */
-  look?: 'link' | 'button';
+  /**
+   * 'button' — solid CTA with a download icon (hero).
+   * 'nav' — sticky-header control: icon-only on phones, label + document-download icon from md up.
+   * 'link' — underlined text control.
+   */
+  look?: 'link' | 'button' | 'nav';
 };
 
 const linkLook = (fontSize?: number) => ({
@@ -79,32 +84,63 @@ export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look =
   const linkProps = choiceLinkProps;
 
   const menu = <ChoicePopup id={id} anchor={anchor} onClose={() => setAnchor(null)} choices={choices} />;
+  const single = choices.length === 1;
+  const name = ariaLabel ?? label;
+  const triggerProps = single
+    ? { component: 'a' as const, ...linkProps(choices[0]), 'aria-label': name }
+    : {
+        id: `${id}-button`,
+        'aria-label': name,
+        'aria-haspopup': 'menu' as const,
+        'aria-controls': open ? `${id}-menu` : undefined,
+        'aria-expanded': open ? ('true' as const) : undefined,
+        onClick: (e: MouseEvent<HTMLElement>) => {
+          // The click that opens the menu comes from a pointer that is on the button (a keyboard click has no coordinates).
+          setPointerOver(e.detail > 0);
+          setAnchor(e.currentTarget);
+        },
+      };
 
   if (look === 'button') {
-    const single = choices.length === 1;
     return (
       <>
         <Button
           variant="contained"
           ref={buttonRef}
           data-pointer-over={open && pointerOver ? 'true' : undefined}
-          {...(single
-            ? { component: 'a', ...linkProps(choices[0]) }
-            : {
-                id: `${id}-button`,
-                'aria-haspopup': 'menu' as const,
-                'aria-controls': open ? `${id}-menu` : undefined,
-                'aria-expanded': open ? ('true' as const) : undefined,
-                onClick: (e: MouseEvent<HTMLElement>) => {
-                  // The click that opens the menu comes from a pointer that is on the button (a keyboard click has no coordinates).
-                  setPointerOver(e.detail > 0);
-                  setAnchor(e.currentTarget);
-                },
-              })}
+          {...triggerProps}
           endIcon={<Download width={18} height={18} />}
           size="large"
         >
           {label}
+        </Button>
+        {single ? null : menu}
+      </>
+    );
+  }
+
+  if (look === 'nav') {
+    return (
+      <>
+        <Button
+          variant="contained"
+          ref={buttonRef}
+          data-pointer-over={open && pointerOver ? 'true' : undefined}
+          {...triggerProps}
+          startIcon={<FileDown width={18} height={18} />}
+          sx={{
+            flex: '0 0 auto',
+            minWidth: size.touch,
+            width: { xs: size.touch, md: 'auto' },
+            height: size.touch,
+            px: { xs: 0, md: 2 },
+            // Icon-only on phones: drop the start-icon side margins so the glyph centers in the 44px hit target.
+            '& .MuiButton-startIcon': { margin: { xs: 0, md: undefined } },
+          }}
+        >
+          <Box component="span" sx={{ display: { xs: 'none', md: 'inline' } }}>
+            {label}
+          </Box>
         </Button>
         {single ? null : menu}
       </>

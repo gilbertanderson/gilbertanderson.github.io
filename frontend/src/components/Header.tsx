@@ -9,11 +9,19 @@ import { chapterClick } from '../chapterClick';
 import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
+import ResumeMenu from './ResumeMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
 import { dur, shape } from '../theme';
 
-type Props = { name: string; avatar?: string | null; progress: number; active: number };
+type Props = {
+  name: string;
+  avatar?: string | null;
+  progress: number;
+  active: number;
+  resume?: string | null;
+  resumePdf?: string | null;
+};
 
 /** Chapters shown as tabs in the bar: every chapter after the intro. */
 const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top');
@@ -22,7 +30,7 @@ const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top')
  * The sticky top bar. On wider screens a pill glides to the chapter being read; on every screen a
  * thin line along the bottom fills as the story is read, and the menu button opens the chapter menu.
  */
-export default function Header({ name, avatar, progress, active }: Props) {
+export default function Header({ name, avatar, progress, active, resume, resumePdf }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
@@ -124,6 +132,9 @@ export default function Header({ name, avatar, progress, active }: Props) {
             ))}
           </Box>
 
+          {resume || resumePdf ? (
+            <ResumeMenu pdf={resumePdf} docx={resume} label="Resume" look="nav" ariaLabel="Download resume" />
+          ) : null}
           <ThemeToggle sx={{ borderColor: 'divider' }} />
           <IconButton
             ref={menuButton}

@@ -11,5 +11,9 @@ export default meta;
 type Story = StoryObj<typeof ResumeMenu>;
 
 export const Button: Story = { args: { look: 'button' } };
+export const Nav: Story = {
+  name: 'Nav (icon-only on phones)',
+  args: { look: 'nav', ariaLabel: 'Download resume' },
+};
 export const Link: Story = { args: { look: 'link' } };
 export const SingleFile: Story = { name: 'Single file (no menu)', args: { look: 'button', docx: null } };
