@@ -72,7 +72,7 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: { xs: 1, md: 2 },
+            gap: { xs: 0.5, md: 2 },
             height: { xs: 60, md: scrolled ? 60 : 76 },
             transition: `height ${dur.base} ${EASE}`,
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
@@ -82,10 +82,28 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
             component="a"
             href="#top"
             onClick={chapterClick('top')}
-            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 1.25, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            sx={{
+              mr: 'auto',
+              minWidth: 0,
+              minHeight: 44,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1.25,
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: { xs: 16, md: 19 },
+              letterSpacing: '-0.01em',
+              color: 'text.primary',
+              textDecoration: 'none',
+              overflow: 'hidden',
+            }}
           >
-            {avatar ? <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28 }} /> : null}
-            {name}
+            {avatar ? (
+              <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28, flex: '0 0 auto', display: { xs: 'none', sm: 'flex' } }} />
+            ) : null}
+            <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {name}
+            </Box>
           </Typography>
 
           <Box sx={{ position: 'relative', display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.25 }}>

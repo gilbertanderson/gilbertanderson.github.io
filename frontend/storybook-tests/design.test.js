@@ -92,7 +92,8 @@ test("The live site's Resume button matches its story", async (t) => {
   const page = await ctx.newPage();
   try {
     await page.goto(`${srv.base}/`);
-    const button = page.getByRole("button", { name: "Resume" }).first();
+    // Exact name: the sticky nav also has a Resume control ("Download resume") that would substring-match "Resume".
+    const button = page.locator("#top").getByRole("button", { name: /^Resume$/ });
     await button.waitFor();
     const site = await button.evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
     const story = await openStory(browser, srv.sb, "components-resumemenu--button", "light");
