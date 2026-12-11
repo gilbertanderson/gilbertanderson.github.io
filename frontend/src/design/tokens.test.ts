@@ -17,6 +17,12 @@ describe('design tokens', () => {
     expect(() => execFileSync('node', [resolve(__dirname, '../../scripts/design2code/generate.mjs'), '--check'])).not.toThrow();
   });
 
+  it('every app\'s design2code output is in sync with tokens.json (run node design-sync/sync.mjs --all)', () => {
+    const sync = resolve(__dirname, '../../../design-sync/tokens.json');
+    expect(readFileSync(sync, 'utf8')).toBe(readFileSync(resolve(__dirname, 'tokens.json'), 'utf8'));
+    expect(() => execFileSync('node', [resolve(__dirname, '../../../design-sync/sync.mjs'), '--all', '--check'])).not.toThrow();
+  });
+
   it('the design2code MUI palette carries the brand status colors, not MUI defaults', () => {
     const mui = readFileSync(resolve(__dirname, 'generated/theme.mui.ts'), 'utf8');
     for (const hex of [raw.color.light['ok-ink'].$value, raw.color.light['bad-ink'].$value, raw.color.light['warn-ink'].$value, raw.color.light['info-ink'].$value]) expect(mui).toContain(hex);

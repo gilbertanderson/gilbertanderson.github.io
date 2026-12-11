@@ -8,7 +8,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "design2code": "node ../design-sync/sync.mjs sharecrops",
+    "design2code:check": "node ../design-sync/sync.mjs sharecrops --check",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static --quiet"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.0",
@@ -19,10 +23,12 @@
     "react-router": "7.18.7"
   },
   "devDependencies": {
+    "@storybook/react-vite": "^10.1.0",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "4.7.0",
+    "storybook": "^10.1.0",
     "typescript": "~5.6.3",
     "vite": "^6.4.2"
   }
