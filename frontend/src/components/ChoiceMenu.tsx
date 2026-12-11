@@ -1,4 +1,4 @@
-import { useId, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Button from '@mui/material/Button';
@@ -59,6 +59,21 @@ export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look =
   const id = useId();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const open = Boolean(anchor);
+  // While the menu is open, MUI lays an invisible backdrop over the page, so the button under the
+  // pointer no longer matches :hover. Follow the pointer instead and mark the button while it is over it,
+  // so the hover color lasts exactly as long as the pointer is on the button, menu open or not.
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const [pointerOver, setPointerOver] = useState(false);
+  useEffect(() => {
+    if (!open) { setPointerOver(false); return; }
+    const over = (x: number, y: number) => {
+      const r = buttonRef.current?.getBoundingClientRect();
+      return Boolean(r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+    };
+    const move = (e: PointerEvent) => { if (e.pointerType !== 'touch') setPointerOver(over(e.clientX, e.clientY)); };
+    window.addEventListener('pointermove', move, true);
+    return () => window.removeEventListener('pointermove', move, true);
+  }, [open]);
   if (!choices.length) return null;
 
   const linkProps = choiceLinkProps;
@@ -71,6 +86,8 @@ export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look =
       <>
         <Button
           variant="contained"
+          ref={buttonRef}
+          data-pointer-over={open && pointerOver ? 'true' : undefined}
           {...(single
             ? { component: 'a', ...linkProps(choices[0]) }
             : {
@@ -78,7 +95,11 @@ export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look =
                 'aria-haspopup': 'menu' as const,
                 'aria-controls': open ? `${id}-menu` : undefined,
                 'aria-expanded': open ? ('true' as const) : undefined,
-                onClick: (e: MouseEvent<HTMLElement>) => setAnchor(e.currentTarget),
+                onClick: (e: MouseEvent<HTMLElement>) => {
+                  // The click that opens the menu comes from a pointer that is on the button (a keyboard click has no coordinates).
+                  setPointerOver(e.detail > 0);
+                  setAnchor(e.currentTarget);
+                },
               })}
           endIcon={<Download width={18} height={18} />}
           size="large"
