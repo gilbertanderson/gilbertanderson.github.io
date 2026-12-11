@@ -27,7 +27,11 @@ const px = (d) => `${d.$value.value}${d.$value.unit}`;
 function schemeColors(c, mode) {
   const tone = (key) => ({ main: c[`${key}-ink`].$value, contrast: c['accent-ink'].$value });
   return {
-    primary: mode === 'light' ? { main: c.accent.$value } : { main: c.accent.$value, contrast: c['accent-ink'].$value },
+    primary: {
+      ...(mode === 'light' ? { main: c.accent.$value } : { main: c.accent.$value, contrast: c['accent-ink'].$value }),
+      hover: c['primary-hover'].$value,
+      hoverContrast: c['primary-hover-ink'].$value,
+    },
     secondary: { main: c.warm.$value },
     success: tone('ok'),
     error: tone('bad'),
@@ -73,7 +77,14 @@ files[OUT + 'theme.ts'] = `${header}// design2code "figma-extract" token shape (
 const light = generateMuiTheme(tokens.light);
 const dark = generateMuiTheme(tokens.dark);
 const rename = (src, suffix) => src.replace(/^import .*$\n/m, '').replace(/export const themeOptions/g, `export const themeOptions${suffix}`).replace(/export const theme = createTheme\(themeOptions\);/g, '').replace(/export default theme;/g, '');
-files[OUT + 'theme.mui.ts'] = header + "import type { ThemeOptions } from '@mui/material/styles';\n\n" + rename(light.ts, 'Light') + '\n' + rename(dark.ts, 'Dark');
+const augment = `// Extra palette fields carried by the design tokens (not used by MUI itself).
+declare module '@mui/material/styles' {
+  interface PaletteColor { hover?: string; hoverContrast?: string }
+  interface SimplePaletteColorOptions { hover?: string; hoverContrast?: string }
+}
+
+`;
+files[OUT + 'theme.mui.ts'] = header + "import type { ThemeOptions } from '@mui/material/styles';\n\n" + augment + rename(light.ts, 'Light') + '\n' + rename(dark.ts, 'Dark');
 files[OUT + 'theme.mui.json'] = JSON.stringify({ light: JSON.parse(light.json), dark: JSON.parse(dark.json) }, null, 2) + '\n';
 
 // CSS: design2code's generator writes :root { --color-<group>-<key> }. Run it once per scheme.
@@ -83,7 +94,7 @@ const extra = `\n  /* Not MUI palette groups: the site's other tokens */\n  --ra
   ['fast', 'base', 'slow', 'fade', 'rise', 'ambient', 'stagger'].map((k) => `  --motion-${k}: ${px(t.motion[k])};`).join('\n') + '\n';
 const css = cssLight.replace(/\n}\n?$/, `${extra}}\n`) +
   `\n@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]):not([data-mui-color-scheme="light"]) {\n${cssDark}\n  }\n}\n:root[data-theme="dark"], :root[data-mui-color-scheme="dark"] {\n${cssDark.replace(/^  /gm, '')}\n}\n`;
-files[here('../../public/design/theme.css')] = css;
+files[here('../../public/design/theme.css')] = css.replace(/--color-primary-hoverContrast/g, '--color-primary-hover-contrast');
 
 let stale = 0;
 for (const [path, content] of Object.entries(files)) {

@@ -2,6 +2,8 @@
 :root {
   /* Colors */
   --color-primary-main: #0B63CE;
+  --color-primary-hover: #0B63CE;
+  --color-primary-hover-contrast: #FFFFFF;
   --color-secondary-main: #BF7300;
   --color-success-main: #146C3F;
   --color-success-contrast: #FFFFFF;
@@ -41,6 +43,8 @@
   :root:not([data-theme="light"]):not([data-mui-color-scheme="light"]) {
     --color-primary-main: #6CB2FF;
     --color-primary-contrast: #0E1020;
+    --color-primary-hover: #6CB2FF;
+    --color-primary-hover-contrast: #0E1020;
     --color-secondary-main: #FFC266;
     --color-success-main: #7EE0A6;
     --color-success-contrast: #0E1020;
@@ -61,6 +65,8 @@
 :root[data-theme="dark"], :root[data-mui-color-scheme="dark"] {
   --color-primary-main: #6CB2FF;
   --color-primary-contrast: #0E1020;
+  --color-primary-hover: #6CB2FF;
+  --color-primary-hover-contrast: #0E1020;
   --color-secondary-main: #FFC266;
   --color-success-main: #7EE0A6;
   --color-success-contrast: #0E1020;

@@ -29,9 +29,6 @@ export const dur = {
 } as const;
 export const ease = motion.ease;
 
-/** Whether the main call to action turns accent blue while the pointer is over it. Reign's CSS keeps it ink; set to 'ink' to match. */
-const CTA_HOVER: 'accent' | 'ink' = 'accent';
-
 /** One status per MUI severity, mapped onto the tokens' note colors (all 4.5:1 or better for text). */
 const STATUS = [
   { severity: 'success', key: 'ok' },
@@ -129,12 +126,20 @@ export function makeTheme(accent = L.accent, accentOnDark = D.accent) {
           sizeLarge: { minHeight: size.cta, padding: `0 26px`, fontSize: '1rem' },
           sizeSmall: { minHeight: size.touch, padding: `0 16px` },
           // The solid ink button: ink fill, page-colored label, the same in light and dark.
-          containedPrimary: ({ theme }) => ({
+          // The solid ink button: ink fill, page-colored label, the same in light and dark. Every primary
+          // action button turns the accent blue while the pointer is over it (tokens primary-hover and
+          // primary-hover-ink, generated into the palette by design2code), in light and dark.
+          contained: ({ theme }) => ({
             backgroundColor: theme.vars.palette.text.primary,
             color: theme.vars.palette.background.default,
-            ...(CTA_HOVER === 'accent'
-              ? { '@media (hover: hover)': { '&:hover, &[data-pointer-over="true"]': { backgroundColor: theme.vars.palette.primary.main, color: theme.vars.palette.primary.contrastText } } }
-              : { '&:hover': { backgroundColor: theme.vars.palette.text.primary } }),
+            '@media (hover: hover)': {
+              '&:hover, &[data-pointer-over="true"]': { backgroundColor: L['primary-hover'], color: L['primary-hover-ink'] },
+            },
+            ...theme.applyStyles('dark', {
+              '@media (hover: hover)': {
+                '&:hover, &[data-pointer-over="true"]': { backgroundColor: D['primary-hover'], color: D['primary-hover-ink'] },
+              },
+            }),
           }),
           outlined: ({ theme }) => ({
             color: theme.vars.palette.text.primary,
