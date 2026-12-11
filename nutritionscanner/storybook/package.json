@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "devDependencies": {
-    "@storybook/html-vite": "10.1.0",
+    "@storybook/html-vite": "10.6.10",
     "storybook": "10.1.0",
     "vite": "6.4.6"
   },
