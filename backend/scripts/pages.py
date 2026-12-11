@@ -38,6 +38,7 @@ h1{font:600 clamp(40px,7vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.0
 .lede{font:500 clamp(20px,2.4vw,24px)/1.45 "Space Grotesk",sans-serif;letter-spacing:-.01em;color:var(--fg);margin:0 0 26px;text-wrap:pretty}
 .ctas{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:34px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:var(--fg);color:var(--bg);font-weight:600;font-size:16px;text-decoration:none}
+@media (hover:hover){.btn:hover{background:var(--acc);color:#fff}html[data-mui-color-scheme=dark] .btn:hover{color:#0E1020}}
 .ctas a:not(.btn){font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
 figure{margin:0 0 34px}
 figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;background:var(--chip)}

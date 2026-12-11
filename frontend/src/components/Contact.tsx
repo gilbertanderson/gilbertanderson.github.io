@@ -166,7 +166,7 @@ export function ContactForm() {
           type="submit"
           disabled={isLoading}
           endIcon={<ArrowRight width={16} height={16} />}
-          sx={{ minHeight: 52, px: 3.5, bgcolor: INV.acc, color: inverse['accent-ink'], '&:hover': { bgcolor: INV.acc, opacity: 0.88 }, '&.Mui-disabled': { bgcolor: INV.line, color: INV.mut } }}
+          sx={{ minHeight: 52, px: 3.5, bgcolor: INV.acc, color: inverse['accent-ink'], '&:hover': { bgcolor: INV.acc }, '&.Mui-disabled': { bgcolor: INV.line, color: INV.mut } }}
         >
           {isLoading ? 'Sending…' : 'Send message'}
         </Button>

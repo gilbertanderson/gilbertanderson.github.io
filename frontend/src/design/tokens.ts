@@ -6,7 +6,8 @@ type SchemeKey =
   | 'bg' | 'bg-alt' | 'surface' | 'ink' | 'soft' | 'muted' | 'faint' | 'line' | 'hover'
   | 'accent' | 'accent-strong' | 'accent-tint' | 'warm' | 'accent-ink'
   | 'ok-bg' | 'ok-line' | 'ok-ink' | 'bad-bg' | 'bad-line' | 'bad-ink'
-  | 'warn-bg' | 'warn-line' | 'warn-ink' | 'info-bg' | 'info-line' | 'info-ink';
+  | 'warn-bg' | 'warn-line' | 'warn-ink' | 'info-bg' | 'info-line' | 'info-ink'
+  | 'primary-hover' | 'primary-hover-ink';
 type Scheme = Record<SchemeKey, ColorToken>;
 type InverseKey = 'bg' | 'bg-on-dark' | 'ink' | 'muted' | 'line' | 'control' | 'accent' | 'warm' | 'accent-ink';
 type HueKey = 'blue' | 'violet' | 'teal' | 'orange' | 'magenta';

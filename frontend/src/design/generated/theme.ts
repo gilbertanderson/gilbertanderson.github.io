@@ -2,7 +2,9 @@
 // design2code "figma-extract" token shape (no Figma access: built from tokens.json).
 export const colors = {
   "primary": {
-    "main": "#0B63CE"
+    "main": "#0B63CE",
+    "hover": "#0B63CE",
+    "hoverContrast": "#FFFFFF"
   },
   "secondary": {
     "main": "#BF7300"
@@ -40,7 +42,9 @@ export const colors = {
 export const colorsDark = {
   "primary": {
     "main": "#6CB2FF",
-    "contrast": "#0E1020"
+    "contrast": "#0E1020",
+    "hover": "#6CB2FF",
+    "hoverContrast": "#0E1020"
   },
   "secondary": {
     "main": "#FFC266"

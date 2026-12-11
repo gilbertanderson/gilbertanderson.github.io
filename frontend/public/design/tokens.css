@@ -11,6 +11,8 @@
   --ga-accent: #0B63CE;
   --ga-warm: #BF7300;
   --ga-accent-ink: #FFFFFF;
+  --ga-primary-hover: #0B63CE;
+  --ga-primary-hover-ink: #FFFFFF;
   --ga-bg-alt: #EFEEE9;
   --ga-soft: #34352F;
   --ga-faint: #8C8B84;
@@ -71,6 +73,8 @@
     --ga-accent: #6CB2FF;
     --ga-warm: #FFC266;
     --ga-accent-ink: #0E1020;
+    --ga-primary-hover: #6CB2FF;
+    --ga-primary-hover-ink: #0E1020;
     --ga-bg-alt: #16171A;
     --ga-soft: #CACAC5;
     --ga-faint: #75756F;
@@ -100,6 +104,8 @@
   --ga-accent: #6CB2FF;
   --ga-warm: #FFC266;
   --ga-accent-ink: #0E1020;
+  --ga-primary-hover: #6CB2FF;
+  --ga-primary-hover-ink: #0E1020;
   --ga-bg-alt: #16171A;
   --ga-soft: #CACAC5;
   --ga-faint: #75756F;
