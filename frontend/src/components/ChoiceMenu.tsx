@@ -6,6 +6,7 @@ import Button from '@mui/material/Button';
 import MuiLink from '@mui/material/Link';
 import { ArrowDown, Download, FileDown } from './Icons';
 import { size } from '../design/tokens';
+import { shape } from '../theme';
 
 export type Choice = { label: string; href: string; hint?: string; download?: boolean; external?: boolean };
 
@@ -17,7 +18,7 @@ type Props = {
   ariaLabel?: string;
   /**
    * 'button' — solid CTA with a download icon (hero).
-   * 'nav' — sticky-header control: icon-only on phones, label + document-download icon from md up.
+   * 'nav' — sticky-header control: circular icon-only on phones (matches ThemeToggle), label + document-download icon from md up.
    * 'link' — underlined text control.
    */
   look?: 'link' | 'button' | 'nav';
@@ -134,6 +135,8 @@ export default function ChoiceMenu({ label, choices, fontSize, ariaLabel, look =
             width: { xs: size.touch, md: 'auto' },
             height: size.touch,
             px: { xs: 0, md: 2 },
+            // Phones: same circular hit area as ThemeToggle / chapter-menu IconButtons. md+: labeled contained button.
+            borderRadius: { xs: shape.round, md: shape.sm },
             // Icon-only on phones: drop the start-icon side margins so the glyph centers in the 44px hit target.
             '& .MuiButton-startIcon': { margin: { xs: 0, md: undefined } },
           }}

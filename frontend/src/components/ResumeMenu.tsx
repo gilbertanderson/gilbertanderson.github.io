@@ -6,7 +6,7 @@ type Props = {
   label?: string;
   fontSize?: number;
   look?: 'link' | 'button' | 'nav';
-  /** Accessible name when the visible label is hidden (nav icon-only on phones). */
+  /** Accessible name when the visible label is hidden (nav circular icon on phones). */
   ariaLabel?: string;
 };
 

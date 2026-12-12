@@ -12,7 +12,7 @@ type Story = StoryObj<typeof ResumeMenu>;
 
 export const Button: Story = { args: { look: 'button' } };
 export const Nav: Story = {
-  name: 'Nav (icon-only on phones)',
+  name: 'Nav (circular icon on phones)',
   args: { look: 'nav', ariaLabel: 'Download resume' },
 };
 export const Link: Story = { args: { look: 'link' } };
