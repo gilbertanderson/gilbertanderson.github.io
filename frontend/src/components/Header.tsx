@@ -9,11 +9,19 @@ import { chapterClick } from '../chapterClick';
 import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
+import ResumeMenu from './ResumeMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
 import { dur, shape } from '../theme';
 
-type Props = { name: string; avatar?: string | null; progress: number; active: number };
+type Props = {
+  name: string;
+  avatar?: string | null;
+  progress: number;
+  active: number;
+  resume?: string | null;
+  resumePdf?: string | null;
+};
 
 /** Chapters shown as tabs in the bar: every chapter after the intro. */
 const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top');
@@ -22,7 +30,7 @@ const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top')
  * The sticky top bar. On wider screens a pill glides to the chapter being read; on every screen a
  * thin line along the bottom fills as the story is read, and the menu button opens the chapter menu.
  */
-export default function Header({ name, avatar, progress, active }: Props) {
+export default function Header({ name, avatar, progress, active, resume, resumePdf }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
@@ -64,7 +72,7 @@ export default function Header({ name, avatar, progress, active }: Props) {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: { xs: 1, md: 2 },
+            gap: { xs: 0.5, md: 2 },
             height: { xs: 60, md: scrolled ? 60 : 76 },
             transition: `height ${dur.base} ${EASE}`,
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
@@ -74,10 +82,28 @@ export default function Header({ name, avatar, progress, active }: Props) {
             component="a"
             href="#top"
             onClick={chapterClick('top')}
-            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 1.25, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            sx={{
+              mr: 'auto',
+              minWidth: 0,
+              minHeight: 44,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1.25,
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: { xs: 16, md: 19 },
+              letterSpacing: '-0.01em',
+              color: 'text.primary',
+              textDecoration: 'none',
+              overflow: 'hidden',
+            }}
           >
-            {avatar ? <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28 }} /> : null}
-            {name}
+            {avatar ? (
+              <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28, flex: '0 0 auto', display: { xs: 'none', sm: 'flex' } }} />
+            ) : null}
+            <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {name}
+            </Box>
           </Typography>
 
           <Box sx={{ position: 'relative', display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.25 }}>
@@ -124,6 +150,9 @@ export default function Header({ name, avatar, progress, active }: Props) {
             ))}
           </Box>
 
+          {resume || resumePdf ? (
+            <ResumeMenu pdf={resumePdf} docx={resume} label="Resume" look="nav" ariaLabel="Download resume" />
+          ) : null}
           <ThemeToggle sx={{ borderColor: 'divider' }} />
           <IconButton
             ref={menuButton}

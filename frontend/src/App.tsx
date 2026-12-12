@@ -63,7 +63,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       <SkipLink href={intro ? '#top' : '#main'} />
       <ChapterTint active={active} />
       {background ?? <BlocksBackground />}
-      <Header name={site.name} avatar={site.avatar} progress={progress} active={active} />
+      <Header name={site.name} avatar={site.avatar} progress={progress} active={active} resume={site.resume} resumePdf={site.resume_pdf} />
       <ChapterRail active={active} />
       {guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
       <BuildContext.Provider value={guided}>
