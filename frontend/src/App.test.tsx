@@ -336,7 +336,9 @@ describe('Questions', () => {
   });
 });
 
-describe('Contact form', () => {
+// Typing into the form re-renders the whole page in jsdom, which already took ~4.6s of the 5s default
+// before this content change, so give these two a little more room.
+describe('Contact form', { timeout: 15000 }, () => {
   it('sends the message through the API and confirms', async () => {
     renderApp();
     await fillForm();

@@ -12,7 +12,7 @@ headline_warm = ["interfaces", "software"]
 bio = """
 I'm a Forward Deployed Engineer and UI/UX & AI/Automation lead with 10+ years of experience building secure, data-driven applications for the U.S. Department of Defense and Intelligence Community.
 
-I embed directly with mission customers, most recently on a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
+I embed directly with mission customers, now supporting the U.S. Army's CECOM at Eagle Integrated Services and before that a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
 
 My strongest work is frontend and full-stack development with React, Angular, Vue, TypeScript, REST APIs with OpenAPI, and GraphQL, along with Grafana dashboards, and I also integrate LLMs and agentic tooling with Anthropic Claude, OpenAI GPT, and AWS Bedrock. I've used Docker and Kubernetes since 2016 and Podman more recently, and I'm a Certified ScrumMaster and Certified Scrum Professional who has worked as both a Scrum Master and a Scrum instructor. On top of that I bring general IT experience in cybersecurity, Linux, setting up AWS environments, and Tier 1 and Tier 2 support, and I hold an active TS/SCI clearance with CI polygraph.
 """
@@ -808,15 +808,26 @@ match = ["\\(Navy\\)", "\\(DHS\\)", "Plarium", "\\(DTRA\\)", "CJIS", "^GE Transp
 title = "Now: UI lead and AI"
 years = "2026 to today"
 start = 2026
-body = "Today I'm a senior software engineer and UI team lead at CACI, embedded with a U.S. Navy program, and I run StrikeWorks Studio alongside it. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
-match = ["^CACI", "StrikeWorks Studio"]
+body = "Today I'm a senior software and AI developer at Eagle Integrated Services supporting the U.S. Army's CECOM, after most of 2026 as a UI team lead at CACI on a U.S. Navy program, and I run StrikeWorks Studio alongside it. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
+match = ["^Eagle Integrated", "^CACI", "StrikeWorks Studio"]
+
+[[experience]]
+company = "Eagle Integrated Services, LLC (EIS)"
+sector = "defense"
+title = "Senior Software / AI Developer"
+period = "Dec 2026 – Present"
+highlights = [
+  "Supporting the U.S. Army Communications-Electronics Command (CECOM) ASIC program through Quadrant Inc., building and maintaining software, automation scripts, and AI capabilities with Python, React, C#, SQL Server, and Google Cloud.",
+  "Leading a development team and designing with security in mind from the start, including code reviews, unit tests, risk analysis, and vulnerability scans with Fortify, Code DX, and Burp Suite, along with applying STIGs and patches.",
+  "Managing version control in a government-hosted GitLab repository and keeping documentation current, following Agile and continuous cyber risk management practices.",
+]
 
 [[experience]]
 company = "CACI International Inc"
 sector = "defense"
 logo = "/logos/caci.svg"
 title = "Senior Software Engineer, UI Team Lead"
-period = "Feb 2026 – Present"
+period = "Feb 2026 – Dec 2026"
 highlights = [
   "Designed and deployed 15+ automated Grafana-like dashboards, connected to React interfaces and backend APIs for real-time operational metrics, so Navy stakeholders spend less time on manual reporting.",
   "Built self-service analytics portals that let 100+ non-technical users search, filter, drill down, and visualize mission data on their own instead of waiting on engineers.",
@@ -1394,9 +1405,9 @@ Lately that has grown to include AI, because I think tools like Claude and GPT, 
 [[questions]]
 question = "Tell us about your current responsibilities."
 answer = """
-Right now I'm a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program. Day to day I lead the UI side of a React and TypeScript app with a Go backend, which means building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything is tested with Playwright before it goes out through Jenkins.
+I just started as a Senior Software / AI Developer at Eagle Integrated Services, supporting the U.S. Army's CECOM, so I'm still getting settled into that work. Before that I was a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program, where I led the UI side of a React and TypeScript app with a Go backend, which meant building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything was tested with Playwright before it went out through Jenkins.
 
-I also build Grafana-like dashboards and self-service portals that let Navy stakeholders find and export their own data, and I've been helping bring generative AI into our workflow and teaching my team and CACI's knowledge groups how to use it well. Alongside that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
+I also built Grafana-like dashboards and self-service portals that let Navy stakeholders find and export their own data, and I helped bring generative AI into our workflow and taught my team and CACI's knowledge groups how to use it well. Alongside all of that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
 """
 
 [[questions]]
