@@ -1378,6 +1378,9 @@ points = [
   "GitHub Actions runs both test suites and deploys to GitHub Pages on every merge.",
   "Claude's large language models assisted with development, including code, tests and content, with every change reviewed before it shipped.",
 ]
+video = "/video/tour.mp4"
+video_poster = "/video/tour.jpg"
+video_caption = "A 34-second tour of this site, filmed from the real pages: the 3D project tunnel, selected work, a case study, the numbers, the career timeline, skills and contact."
 
 # Questions people ask, answered in my own words. Shown near the bottom of the page, above Contact.
 [[questions]]

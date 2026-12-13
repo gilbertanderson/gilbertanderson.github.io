@@ -203,6 +203,9 @@ class HowBuilt(Strict):
     heading: str = Field(min_length=1)
     blurb: str = ""
     points: list[str] = Field(min_length=1)
+    video: str | None = Field(default=None, description="Short silent tour of the site, path under frontend/public.")
+    video_poster: str | None = Field(default=None, description="Still shown before the tour plays, path under frontend/public.")
+    video_caption: str = Field(default="", description="What the tour shows, for screen readers and as a caption.")
 
 
 class ContactSection(Strict):
