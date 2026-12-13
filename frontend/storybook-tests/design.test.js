@@ -85,17 +85,19 @@ for (const mode of ["light", "dark"]) {
   });
 }
 
-test("The live site's Resume button matches its story", async (t) => {
+test("The live site's hero Resume control matches its link story", async (t) => {
   if (!srv.siteBuilt) return t.skip("site not built");
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
   const page = await ctx.newPage();
   try {
     await page.goto(`${srv.base}/`);
-    const button = page.getByRole("button", { name: "Resume" }).first();
-    await button.waitFor();
-    const site = await button.evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
-    const story = await openStory(browser, srv.sb, "components-resumemenu--button", "light");
+    // Sticky nav owns the solid Resume CTA; the hero keeps a demoted link-style download among the outbound links.
+    // Exact name: the sticky nav also has a Resume control ("Download resume") that would substring-match "Resume".
+    const control = page.locator("#top").getByRole("button", { name: /^Resume$/ });
+    await control.waitFor();
+    const site = await control.evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
+    const story = await openStory(browser, srv.sb, "components-resumemenu--link", "light");
     const sb = await story.getByRole("button", { name: "Resume" }).evaluate((el) => { const s = getComputedStyle(el); return { bg: s.backgroundColor, fg: s.color, h: el.getBoundingClientRect().height, radius: s.borderRadius }; });
     await story.context().close();
     assert.deepEqual(site, sb);

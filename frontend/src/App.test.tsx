@@ -55,11 +55,38 @@ describe('App', () => {
   it('toggles dark mode from the header', async () => {
     renderApp();
     const user = userEvent.setup();
+    // jsdom has no layout width; ThemeToggle stays in the sticky bar from sm up (xs uses the chapter menu).
     const toggle = screen.getByRole('button', { name: /switch to (light|dark) mode/i });
     const toDark = /dark/i.test(toggle.getAttribute('aria-label') ?? '');
     await user.click(toggle);
     expect(screen.getByRole('button', { name: toDark ? 'Switch to light mode' : 'Switch to dark mode' })).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('data-mui-color-scheme', toDark ? 'dark' : 'light');
+  });
+
+  it('moves the theme toggle into the chapter menu on phones', async () => {
+    const original = window.matchMedia;
+    window.matchMedia = (query: string) =>
+      ({
+        matches: /max-width:\s*599\.95px/.test(query) || query.includes('max-width: 599.95px'),
+        media: query,
+        onchange: null,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+        dispatchEvent: () => false,
+      }) as MediaQueryList;
+    try {
+      renderApp();
+      const user = userEvent.setup();
+      const nav = screen.getByRole('navigation', { name: 'Main' });
+      expect(within(nav).queryByRole('button', { name: /switch to (light|dark) mode/i })).toBeNull();
+      await user.click(screen.getByRole('button', { name: /open the chapter menu/i }));
+      const menu = await screen.findByRole('presentation');
+      expect(within(menu).getByRole('button', { name: /switch to (light|dark) mode/i })).toBeInTheDocument();
+    } finally {
+      window.matchMedia = original;
+    }
   });
 
   it('lists writing with a link to each article', () => {
@@ -78,6 +105,16 @@ describe('App', () => {
     const user = userEvent.setup();
     const hero = screen.getByRole('region', { name: new RegExp(content.site.name) });
     await user.click(within(hero).getByRole('button', { name: /resume/i }));
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getByRole('menuitem', { name: /pdf/i })).toHaveAttribute('href', content.site.resume_pdf);
+    expect(within(menu).getByRole('menuitem', { name: /word/i })).toHaveAttribute('href', content.site.resume);
+  });
+
+  it('keeps a resume control in the sticky navigation', async () => {
+    renderApp();
+    const user = userEvent.setup();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    await user.click(within(nav).getByRole('button', { name: /download resume/i }));
     const menu = await screen.findByRole('menu');
     expect(within(menu).getByRole('menuitem', { name: /pdf/i })).toHaveAttribute('href', content.site.resume_pdf);
     expect(within(menu).getByRole('menuitem', { name: /word/i })).toHaveAttribute('href', content.site.resume);
@@ -187,7 +224,10 @@ describe('Story navigation', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: /open the chapter menu/i }));
     const menu = await screen.findByRole('presentation');
-    for (const label of ['Intro', 'Work', 'About', 'Numbers', 'Story', 'Skills', 'Contact']) {
+    for (const label of ['Intro', 'Work', 'About', 'Numbers', 'Story', 'Experience', 'Skills', 'Contact']) {
+      expect(within(menu).getByRole('link', { name: new RegExp(label) })).toBeInTheDocument();
+    }
+    for (const label of ['Writing', 'How this is built', 'LinkedIn', 'Q&A']) {
       expect(within(menu).getByRole('link', { name: new RegExp(label) })).toBeInTheDocument();
     }
     await user.click(within(menu).getByRole('button', { name: /close the chapter menu/i }));
@@ -199,7 +239,7 @@ describe('Story navigation', () => {
     renderApp();
     for (const name of ['Chapters', 'Story progress']) {
       const nav = screen.getByRole('navigation', { name });
-      expect(within(nav).getAllByRole('link')).toHaveLength(7);
+      expect(within(nav).getAllByRole('link')).toHaveLength(8);
     }
   });
 

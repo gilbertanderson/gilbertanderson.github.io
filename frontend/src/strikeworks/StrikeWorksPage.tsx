@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 import { Headline } from '../components/Profile';
 import TextLink from '../components/TextLink';
 import ThemeToggle from '../components/ThemeToggle';
-import { buttonLook } from '../components/ChoiceMenu';
-import { fonts, radius } from '../design/tokens';
+import SkipLink from '../components/SkipLink';
+import { radius, size } from '../design/tokens';
 
 const SITE = 'https://gilbertanderson.com';
 const CONTACT = `${SITE}/#contact`;
@@ -37,10 +37,13 @@ const faq = [
   { q: 'What does a first project look like?', a: 'Usually a short, fixed-scope piece: one dashboard, one interface rebuild or one prototype. It is the fastest way to see if we work well together.' },
 ];
 
+/** Vertical space around a section: 56px on a phone up to 112px on a wide screen (Reign's rhythm). */
+const SECTION_PAD = 'clamp(56px, 8vw, 112px)';
+
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <Box component="section" aria-labelledby={`${id}-title`} id={id} sx={{ borderTop: 1, borderColor: 'divider' }}>
-      <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 3, sm: 4 }, py: { xs: 5, sm: 7 } }}>
+      <Box sx={{ maxWidth: 1200, mx: 'auto', px: 3, py: SECTION_PAD }}>
         <Typography id={`${id}-title`} variant="h2" sx={{ mb: 3 }}>{title}</Typography>
         {children}
       </Box>
@@ -53,7 +56,7 @@ function Cards({ items, min = 260 }: { items: { title: string; body: string }[];
     <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}>
       {items.map((c) => (
         <Box key={c.title} sx={{ bgcolor: 'background.paper', border: 1, borderColor: 'divider', borderRadius: `${radius.lg}px`, p: 3 }}>
-          <Typography variant="h3" component="h3" sx={{ fontSize: 20, mb: 1 }}>{c.title}</Typography>
+          <Typography variant="h5" component="h3" sx={{ mb: 1 }}>{c.title}</Typography>
           <Typography color="text.secondary">{c.body}</Typography>
         </Box>
       ))}
@@ -65,9 +68,10 @@ function Cards({ items, min = 260 }: { items: { title: string; body: string }[];
 export default function StrikeWorksPage() {
   return (
     <Box sx={{ bgcolor: 'background.default', color: 'text.primary', minHeight: '100vh' }}>
+      <SkipLink href="#top" />
       <Box component="header" sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2} sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 3, sm: 4 }, py: 1.5 }}>
-          <Stack direction="row" alignItems="center" spacing={1.5} component="a" href="#top" sx={{ color: 'inherit', textDecoration: 'none', minHeight: 44 }}>
+        <Stack component="nav" aria-label="Site" direction="row" alignItems="center" justifyContent="space-between" spacing={2} sx={{ maxWidth: 1200, mx: 'auto', px: 3, py: 1.5 }}>
+          <Stack direction="row" alignItems="center" spacing={1.5} component="a" href="#top" sx={{ color: 'inherit', textDecoration: 'none', minHeight: size.touch }}>
             <Box component="img" src="/strikeworks/logo.jpg" alt="" width={40} height={40} sx={{ borderRadius: `${radius.sm}px`, bgcolor: '#000' }} />
             <Typography component="span" sx={{ fontWeight: 600 }}>StrikeWorks Studio</Typography>
           </Stack>
@@ -79,18 +83,18 @@ export default function StrikeWorksPage() {
       </Box>
 
       <Box component="main" id="top">
-        <Box sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 3, sm: 4 }, pt: { xs: 7, sm: 10 }, pb: { xs: 6, sm: 8 } }}>
-          <Typography sx={{ fontFamily: fonts.mono, fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'text.secondary', mb: 2 }}>
+        <Box sx={{ maxWidth: 1200, mx: 'auto', px: 3, py: SECTION_PAD }}>
+          <Typography variant="overline" component="p" sx={{ mb: 2 }}>
             A small, cleared technical consultancy
           </Typography>
           <Typography variant="h1" sx={{ fontSize: { xs: 44, sm: 64 }, maxWidth: 900, mb: 3 }}>
             <Headline text="We design and build the dashboards and interfaces missions run on." highlights={['design', 'build']} />
           </Typography>
-          <Typography sx={{ fontSize: { xs: 18, sm: 20 }, color: 'text.secondary', maxWidth: 680, mb: 4 }}>
+          <Typography variant="subtitle1" component="p" sx={{ maxWidth: 680, mb: 4 }}>
             StrikeWorks Studio takes on the focused dashboard, interface and prototype projects the big primes are too big to move fast on, and we bring on vetted engineers as the work needs them.
           </Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }}>
-            <Button variant="contained" href={CONTACT} sx={buttonLook}>Start a project</Button>
+            <Button variant="contained" size="large" href={CONTACT}>Start a project</Button>
             <TextLink href="#contracting">For prime contractors</TextLink>
           </Stack>
         </Box>
@@ -140,7 +144,7 @@ export default function StrikeWorksPage() {
           <Stack spacing={3} sx={{ maxWidth: 820 }}>
             {faq.map((f) => (
               <Box key={f.q}>
-                <Typography variant="h3" component="h3" sx={{ fontSize: 20, mb: 1 }}>{f.q}</Typography>
+                <Typography variant="h5" component="h3" sx={{ mb: 1 }}>{f.q}</Typography>
                 <Typography color="text.secondary">{f.a}</Typography>
               </Box>
             ))}
@@ -155,7 +159,7 @@ export default function StrikeWorksPage() {
       </Box>
 
       <Box component="footer" sx={{ borderTop: 1, borderColor: 'divider' }}>
-        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1} sx={{ maxWidth: 1240, mx: 'auto', px: { xs: 3, sm: 4 }, py: 4, color: 'text.secondary' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" spacing={1} sx={{ maxWidth: 1200, mx: 'auto', px: 3, py: 4, color: 'text.secondary' }}>
           <Typography variant="body2">© {new Date().getFullYear()} StrikeWorks Studio</Typography>
           <Typography variant="body2"><TextLink href={CONTACT}>Contact</TextLink></Typography>
         </Stack>

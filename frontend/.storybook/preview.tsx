@@ -1,3 +1,4 @@
+import '../public/design/theme.css';
 import type { Preview } from '@storybook/react-vite';
 import { useEffect, type ReactNode } from 'react';
 import CssBaseline from '@mui/material/CssBaseline';

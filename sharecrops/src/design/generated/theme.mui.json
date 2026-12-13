@@ -1,0 +1,193 @@
+{
+  "light": {
+    "palette": {
+      "primary": {
+        "main": "#0B63CE",
+        "hover": "#0B63CE",
+        "hoverContrast": "#FFFFFF"
+      },
+      "secondary": {
+        "main": "#BF7300"
+      },
+      "success": {
+        "main": "#146C3F",
+        "contrastText": "#FFFFFF"
+      },
+      "error": {
+        "main": "#A12626",
+        "contrastText": "#FFFFFF"
+      },
+      "warning": {
+        "main": "#7A4A00",
+        "contrastText": "#FFFFFF"
+      },
+      "info": {
+        "main": "#094FA6",
+        "contrastText": "#FFFFFF"
+      },
+      "background": {
+        "default": "#FAFAF7",
+        "paper": "#FFFFFF"
+      },
+      "text": {
+        "primary": "#111214",
+        "secondary": "#5A5B55"
+      },
+      "divider": "#DBDAD3",
+      "action": {
+        "hover": "#EFEEE9"
+      }
+    },
+    "typography": {
+      "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
+      "h1": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontWeight": 600,
+        "lineHeight": 0.98
+      },
+      "h2": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "44px",
+        "fontWeight": 600,
+        "lineHeight": 1.06,
+        "letterSpacing": "-1.32px"
+      },
+      "h3": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "26px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.39px"
+      },
+      "h4": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "32px",
+        "fontWeight": 600,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.64px"
+      },
+      "h5": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "22.4px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.448px"
+      },
+      "subtitle1": {
+        "fontSize": "18.4px",
+        "lineHeight": 1.6
+      },
+      "body1": {
+        "fontSize": "17px",
+        "lineHeight": 1.6
+      },
+      "button": {
+        "fontSize": "15.2px",
+        "fontWeight": 600
+      },
+      "overline": {
+        "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "fontSize": "12.48px",
+        "fontWeight": 500,
+        "lineHeight": 1.6,
+        "letterSpacing": "0.998px"
+      }
+    }
+  },
+  "dark": {
+    "palette": {
+      "primary": {
+        "main": "#6CB2FF",
+        "contrastText": "#0E1020",
+        "hover": "#6CB2FF",
+        "hoverContrast": "#0E1020"
+      },
+      "secondary": {
+        "main": "#FFC266"
+      },
+      "success": {
+        "main": "#7EE0A6",
+        "contrastText": "#0E1020"
+      },
+      "error": {
+        "main": "#F5A6A6",
+        "contrastText": "#0E1020"
+      },
+      "warning": {
+        "main": "#FFC266",
+        "contrastText": "#0E1020"
+      },
+      "info": {
+        "main": "#9CCBFF",
+        "contrastText": "#0E1020"
+      },
+      "background": {
+        "default": "#101113",
+        "paper": "#1A1B1E"
+      },
+      "text": {
+        "primary": "#ECECEA",
+        "secondary": "#A9A9A3"
+      },
+      "divider": "#2B2D31",
+      "action": {
+        "hover": "#1A1B1E"
+      }
+    },
+    "typography": {
+      "fontFamily": "Inter, system-ui, -apple-system, sans-serif",
+      "h1": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontWeight": 600,
+        "lineHeight": 0.98
+      },
+      "h2": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "44px",
+        "fontWeight": 600,
+        "lineHeight": 1.06,
+        "letterSpacing": "-1.32px"
+      },
+      "h3": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "26px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.39px"
+      },
+      "h4": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "32px",
+        "fontWeight": 600,
+        "lineHeight": 1.1,
+        "letterSpacing": "-0.64px"
+      },
+      "h5": {
+        "fontFamily": "\"Space Grotesk\", Inter, system-ui, sans-serif",
+        "fontSize": "22.4px",
+        "fontWeight": 600,
+        "lineHeight": 1.2,
+        "letterSpacing": "-0.448px"
+      },
+      "subtitle1": {
+        "fontSize": "18.4px",
+        "lineHeight": 1.6
+      },
+      "body1": {
+        "fontSize": "17px",
+        "lineHeight": 1.6
+      },
+      "button": {
+        "fontSize": "15.2px",
+        "fontWeight": 600
+      },
+      "overline": {
+        "fontFamily": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+        "fontSize": "12.48px",
+        "fontWeight": 500,
+        "lineHeight": 1.6,
+        "letterSpacing": "0.998px"
+      }
+    }
+  }
+}

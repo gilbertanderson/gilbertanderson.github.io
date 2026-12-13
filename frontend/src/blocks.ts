@@ -139,7 +139,7 @@ export function monogram(rows = WALL_ROWS): Set<string> {
 }
 
 /** How many pieces each chapter drops, by chapter id. Chapters not listed drop none. */
-export const SHARE: Record<string, number> = { work: 7, about: 4, numbers: 6, story: 12, tools: 7, contact: 4 };
+export const SHARE: Record<string, number> = { work: 7, about: 4, numbers: 6, story: 8, experience: 4, tools: 7, contact: 4 };
 
 export type Scheduled = Piece & {
   /** Chapter index (into CHAPTERS) the piece belongs to. */

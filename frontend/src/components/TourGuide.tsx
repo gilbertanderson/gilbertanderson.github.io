@@ -4,11 +4,11 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { colors } from '../design/tokens';
-import { CHAPTERS, goToChapter } from '../motion';
-import { mono } from '../theme';
+import { CHAPTERS, EASE, goToChapter } from '../motion';
+import { mono, dur, shape } from '../theme';
+import { useScrollingDown } from './StoryNav';
 
-/** The design system's 44px touch target on touch screens, 36px for a mouse. */
-const TARGET = { minHeight: 36, '@media (pointer: coarse)': { minHeight: 44 } } as const;
+const reduce = { '@media (prefers-reduced-motion: reduce)': { transition: 'none' } };
 
 /** True while the 3D intro still fills the screen, before the profile reaches the reading line. */
 function useInIntro() {
@@ -31,13 +31,17 @@ function useInIntro() {
 
 /**
  * The tour guide: a bar along the bottom that says which part of the site is being built and takes
- * the reader to the next one. It never scrolls by itself.
+ * the reader to the next one. It never scrolls by itself. Like the story scrubber, it steps aside
+ * while the reader scrolls down and returns on scroll-up or at the end of the page.
  */
 export default function TourGuide({ active }: { active: number }) {
   const inIntro = useInIntro();
+  const down = useScrollingDown();
   const last = CHAPTERS.length - 1;
   const next = inIntro ? CHAPTERS[0] : CHAPTERS[active === last ? 0 : active + 1];
   const label = inIntro ? 'Start the tour' : active === last ? 'Back to top' : `Next: ${next.label}`;
+  // Stay put through the intro (Start the tour) and at the end; otherwise mirror StoryScrubber.
+  const visible = inIntro || !down || active === last;
 
   return (
     <Box
@@ -46,7 +50,8 @@ export default function TourGuide({ active }: { active: number }) {
       sx={(theme) => ({
         position: 'fixed',
         left: '50%',
-        transform: 'translateX(-50%)',
+        transform: visible ? 'translateX(-50%)' : 'translate(-50%, 140%)',
+        visibility: visible ? 'visible' : 'hidden',
         bottom: 'calc(12px + env(safe-area-inset-bottom))',
         zIndex: 1001,
         width: 'min(440px, calc(100vw - 24px))',
@@ -57,11 +62,12 @@ export default function TourGuide({ active }: { active: number }) {
         pl: 2,
         border: 1,
         borderColor: 'divider',
-        borderRadius: 3,
+        borderRadius: shape.lg,
         bgcolor: alpha(colors.light.surface, 0.9),
         backdropFilter: 'blur(14px)',
         WebkitBackdropFilter: 'blur(14px)',
-        boxShadow: '0 8px 28px rgba(0,0,0,0.18)',
+        transition: `transform ${dur.slow} ${EASE}, visibility ${dur.slow}`,
+        ...reduce,
         '@media print': { display: 'none' },
         ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.surface, 0.9) }),
       })}
@@ -79,11 +85,11 @@ export default function TourGuide({ active }: { active: number }) {
         </Box>
       </Box>
       {!inIntro && active > 0 ? (
-        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0, ...TARGET }}>
+        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0 }}>
           Back
         </Button>
       ) : null}
-      <Button size="small" variant="contained" disableElevation onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap', ...TARGET }}>
+      <Button size="small" variant="contained" onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap' }}>
         {label}
       </Button>
     </Box>

@@ -5,7 +5,8 @@ import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import type { Project } from '../client/siteApi';
-import { mono } from '../theme';
+import { mono, shape, dur } from '../theme';
+import { EASE } from '../motion';
 import ChoiceMenu, { ChoicePopup, type Choice } from './ChoiceMenu';
 import Reveal from './Reveal';
 import Section from './Section';
@@ -37,14 +38,14 @@ const webp = (src: string, size = '') => src.replace(/\.jpe?g$/, `${size}.webp`)
 function Thumb({ project }: { project: Project }) {
   const popupId = useId();
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
-  const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: '6px', overflow: 'hidden' } as const;
+  const frame = { aspectRatio: '16 / 10', bgcolor: 'action.hover', borderRadius: shape.lg, overflow: 'hidden' } as const;
   const picture = project.image ? (
     <Box sx={frame}>
       <picture>
         {/\.jpe?g$/.test(project.image) ? (
           <source type="image/webp" srcSet={`${webp(project.image, '-800')} 800w, ${webp(project.image)} 1600w`} sizes="(min-width: 900px) 560px, 100vw" />
         ) : null}
-        <Box component="img" src={project.image} alt="" loading="lazy" decoding="async" width={1600} height={1000} sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: 'transform 700ms cubic-bezier(.2,.8,.2,1)', '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
+        <Box component="img" src={project.image} alt="" loading="lazy" decoding="async" width={1600} height={1000} sx={{ width: 1, height: 1, objectFit: 'cover', display: 'block', transition: `transform ${dur.slow} ${EASE}`, '@media (prefers-reduced-motion: reduce)': { transition: 'none' } }} />
       </picture>
     </Box>
   ) : (
@@ -64,7 +65,7 @@ function Thumb({ project }: { project: Project }) {
           tabIndex={-1}
           aria-hidden="true"
           onClick={(e: React.MouseEvent<HTMLElement>) => setAnchor(e.currentTarget)}
-          sx={{ display: 'block', width: 1, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', borderRadius: '6px', '&:hover img': { transform: 'scale(1.06)' } }}
+          sx={{ display: 'block', width: 1, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', borderRadius: shape.lg, '&:hover img': { transform: 'scale(1.06)' } }}
         >
           {picture}
         </Box>
@@ -82,7 +83,7 @@ function Thumb({ project }: { project: Project }) {
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden="true"
-      sx={{ display: 'block', borderRadius: '6px', '&:hover img': { transform: 'scale(1.06)' } }}
+      sx={{ display: 'block', borderRadius: shape.lg, '&:hover img': { transform: 'scale(1.06)' } }}
     >
       {picture}
     </Box>
@@ -137,7 +138,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
               <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px' }}>
                 {p.url ? <TextLink href={p.url} external>{p.link_label ?? 'View on GitHub'}</TextLink> : null}
                 {p.demos?.length ? (
-                  <ChoiceMenu label="Try it" choices={demoChoices(p)} />
+                  <ChoiceMenu label="Try it" ariaLabel={`Try it: ${p.title}`} choices={demoChoices(p)} />
                 ) : null}
                 <ReadLinks project={p} />
               </Stack>
@@ -158,6 +159,7 @@ function ReadLinks({ project: p }: { project: Project }) {
     return (
       <ChoiceMenu
         label="Read more"
+        ariaLabel={`Read more about ${p.title}`}
         choices={[
           { label: 'Case study', hint: 'on this site', href: study },
           { label: 'Write-up', hint: host, href: article, external: true },
@@ -165,8 +167,8 @@ function ReadLinks({ project: p }: { project: Project }) {
       />
     );
   }
-  if (study) return <TextLink href={study}>Read more</TextLink>;
-  if (article) return <TextLink href={article} external>Read the write-up</TextLink>;
+  if (study) return <TextLink href={study} aria-label={`Read more about ${p.title}`}>Read more</TextLink>;
+  if (article) return <TextLink href={article} external aria-label={`Read the write-up for ${p.title}`}>Read the write-up</TextLink>;
   return null;
 }
 
@@ -185,7 +187,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
       value={layout}
       onChange={(_, v: Layout | null) => v && setLayout(v)}
       aria-label="Project layout"
-      sx={{ '& .MuiToggleButton-root': { px: 1.75, minHeight: 40, textTransform: 'none', fontWeight: 500, color: 'text.primary' } }}
+      sx={{ '& .MuiToggleButton-root': { px: 1.75, color: 'text.primary' } }}
     >
       <ToggleButton value="grid">Grid</ToggleButton>
       <ToggleButton value="list">List</ToggleButton>

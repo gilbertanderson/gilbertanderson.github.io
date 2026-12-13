@@ -11,11 +11,12 @@
     "dev:vite": "vite",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "tokens:css": "node scripts/tokens-css.mjs",
+    "tokens:css": "node scripts/tokens-css.mjs && node scripts/design2code/generate.mjs",
     "build": "npm run gen && tsc --noEmit && vite build",
     "preview": "vite preview",
     "build-storybook": "storybook build -o dist/storybook --quiet",
-    "storybook": "storybook dev -p 6006"
+    "storybook": "storybook dev -p 6006",
+    "design2code": "node scripts/design2code/generate.mjs"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

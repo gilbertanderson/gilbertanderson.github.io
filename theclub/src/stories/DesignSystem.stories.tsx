@@ -1,0 +1,61 @@
+import type React from 'react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Avatar } from '@/components/atoms/Avatar';
+import { Seal } from '@/components/atoms/Seal';
+
+/**
+ * The shared design system (gilbertanderson.com/storybook) synced into this app by design2code.
+ * src/design/theme.css and src/design/generated/theme.mui.* are generated from design-sync/tokens.json;
+ * CI fails if they are stale. This app keeps its own club themes; the shared tokens are available as
+ * --color-*, --radius-*, --size-* and --motion-* custom properties.
+ */
+const meta: Meta = { title: 'Design system/Shared tokens', parameters: { layout: 'padded' } };
+export default meta;
+
+const panel: React.CSSProperties = { fontFamily: 'var(--font-family, Inter, system-ui, sans-serif)', color: 'var(--color-text-primary)', background: 'var(--color-background-default)', padding: 24, borderRadius: 'var(--radius-lg)' };
+
+export const PrimaryButtons: StoryObj = {
+  name: 'Primary buttons',
+  render: () => (
+    <section aria-label="Primary buttons" style={panel}>
+      <h2 style={{ marginTop: 0 }}>Primary action buttons</h2>
+      <p>Solid ink at rest, accent blue while the pointer is over them. Hover a button to see it.</p>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <button type="button" className="ds-primary">Primary action</button>
+        <button type="button" className="btn btn-primary">The Club primary button</button>
+        <button type="button" className="btn btn-quiet">Quiet button</button>
+      </div>
+    </section>
+  ),
+};
+
+export const SharedTokens: StoryObj = {
+  name: 'Shared tokens',
+  render: () => {
+    const swatches = ['--color-primary-main', '--color-primary-hover', '--color-background-default', '--color-text-primary', '--color-success-main', '--color-error-main', '--color-warning-main', '--color-info-main'];
+    return (
+      <section aria-label="Shared design tokens" style={panel}>
+        <h2 style={{ marginTop: 0 }}>Shared tokens</h2>
+        <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 8, gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))' }}>
+          {swatches.map((s) => (
+            <li key={s} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span aria-hidden="true" style={{ width: 32, height: 32, borderRadius: 'var(--radius-sm)', border: '1px solid var(--color-divider)', background: `var(${s})` }} />
+              <code>{s}</code>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  },
+};
+
+export const AppComponents: StoryObj = {
+  name: 'App components',
+  render: () => (
+    <section aria-label="The Club components" style={{ display: 'flex', gap: 16, alignItems: 'center', padding: 24 }}>
+      <Avatar name="Gilbert Anderson" />
+      <Avatar name="StrikeWorks Studio" size={56} />
+      <Seal color="#7A1F2E" monogram="TC" label="The Club seal" />
+    </section>
+  ),
+};

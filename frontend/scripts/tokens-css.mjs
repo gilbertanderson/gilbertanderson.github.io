@@ -27,6 +27,12 @@ ${vars('hue-', t.color.hue)}
   --ga-rise: ${t.motion.rise.$value.value}ms;
   --ga-stagger: ${t.motion.stagger.$value.value}ms;
   --ga-fade: ${t.motion.fade.$value.value}ms;
+  --ga-fast: ${t.motion.fast.$value.value}ms;
+  --ga-base: ${t.motion.base.$value.value}ms;
+  --ga-slow: ${t.motion.slow.$value.value}ms;
+  --ga-ambient: ${t.motion.ambient.$value.value}ms;
+  --ga-focus-width: ${t.focus.width.$value.value}px;
+  --ga-focus-offset: ${t.focus.offset.$value.value}px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]):not([data-mui-color-scheme="light"]) {

@@ -110,7 +110,7 @@ export const Hues: Story = { render: () => <Swatches label="Hue tokens" group={d
 export const Motion: Story = {
   render: () => (
     <Box component="section" aria-label="Motion tokens" sx={{ display: 'grid', gap: 1 }}>
-      {[['ease', motion.ease], ['rise', `${motion.rise}ms`], ['stagger', `${motion.stagger}ms`], ['fade', `${motion.fade}ms`]].map(([k, v]) => (
+      {[['ease', motion.ease], ['fast', `${motion.fast}ms`], ['base', `${motion.base}ms`], ['slow', `${motion.slow}ms`], ['fade', `${motion.fade}ms`], ['rise', `${motion.rise}ms`], ['ambient', `${motion.ambient}ms`], ['stagger', `${motion.stagger}ms`]].map(([k, v]) => (
         <Typography key={k} data-token={`motion-${k}`} sx={{ fontFamily: fonts.mono, fontSize: 14 }}>
           motion.{k}: {v}
         </Typography>

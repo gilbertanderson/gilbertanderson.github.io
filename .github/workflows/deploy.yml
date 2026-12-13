@@ -135,6 +135,14 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - name: design2code output is in sync with the shared tokens
+        working-directory: nutritionscanner/storybook
+        run: npm run design2code:check
+      - name: Build Nutrition Scanner's Storybook
+        working-directory: nutritionscanner/storybook
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build-storybook
 
   sharecrops:
     name: Share Crops tests (features, Section 508, security)
@@ -153,6 +161,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Type-check and build
         run: npm run build
+      - name: design2code output is in sync with the shared tokens
+        run: npm run design2code:check
+      - name: Build the Share Crops Storybook
+        run: npm run build-storybook
       - name: Install test browser
         working-directory: sharecrops/tests
         run: |
@@ -179,6 +191,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Type-check and build
         run: npm run build
+      - name: design2code output is in sync with the shared tokens
+        run: npm run design2code:check
+      - name: Build The Club's Storybook
+        run: npm run build-storybook
       - name: Install test browser
         working-directory: theclub/tests
         run: |
@@ -205,6 +221,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Type-check and build
         run: npm run build
+      - name: design2code output is in sync with the shared tokens
+        run: npm run design2code:check
+      - name: Build FoundFrame's Storybook
+        run: npm run build-storybook
       - name: Install test browser
         working-directory: foundframe/tests
         run: |

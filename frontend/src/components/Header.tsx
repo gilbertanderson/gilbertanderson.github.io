@@ -4,15 +4,25 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { alpha } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { alpha, useTheme } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
-import { colors } from '../design/tokens';
+import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
+import ResumeMenu from './ResumeMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
+import { dur, shape } from '../theme';
 
-type Props = { name: string; avatar?: string | null; progress: number; active: number };
+type Props = {
+  name: string;
+  avatar?: string | null;
+  progress: number;
+  active: number;
+  resume?: string | null;
+  resumePdf?: string | null;
+};
 
 /** Chapters shown as tabs in the bar: every chapter after the intro. */
 const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top');
@@ -21,12 +31,15 @@ const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top')
  * The sticky top bar. On wider screens a pill glides to the chapter being read; on every screen a
  * thin line along the bottom fills as the story is read, and the menu button opens the chapter menu.
  */
-export default function Header({ name, avatar, progress, active }: Props) {
+export default function Header({ name, avatar, progress, active, resume, resumePdf }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const scrolled = progress > 0.005;
+  const mui = useTheme();
+  // Phones: sticky bar is Resume + Menu; theme moves into the chapter menu. defaultMatches false keeps the bar toggle in jsdom tests.
+  const phoneCluster = useMediaQuery(mui.breakpoints.down('sm'), { defaultMatches: false });
 
   // Measure the active tab so the pill can slide to it. Re-measured on resize and when fonts load.
   useLayoutEffect(() => {
@@ -52,7 +65,7 @@ export default function Header({ name, avatar, progress, active }: Props) {
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
         borderBottom: 1,
         borderColor: scrolled ? 'divider' : 'transparent',
-        transition: `border-color 300ms ${EASE}`,
+        transition: `border-color ${dur.base} ${EASE}`,
         ...theme.applyStyles('dark', { bgcolor: alpha(colors.dark.bg, 0.9) }),
       })}
     >
@@ -63,9 +76,9 @@ export default function Header({ name, avatar, progress, active }: Props) {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            gap: 2,
+            gap: { xs: 0.5, md: 2 },
             height: { xs: 60, md: scrolled ? 60 : 76 },
-            transition: `height 400ms ${EASE}`,
+            transition: `height ${dur.base} ${EASE}`,
             '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
           }}
         >
@@ -73,10 +86,28 @@ export default function Header({ name, avatar, progress, active }: Props) {
             component="a"
             href="#top"
             onClick={chapterClick('top')}
-            sx={{ mr: 'auto', minHeight: 44, display: 'inline-flex', alignItems: 'center', gap: 1.25, fontFamily: '"Space Grotesk", sans-serif', fontWeight: 700, fontSize: 19, letterSpacing: '-0.01em', color: 'text.primary', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            sx={{
+              mr: 'auto',
+              minWidth: 0,
+              minHeight: 44,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 1.25,
+              fontFamily: '"Space Grotesk", sans-serif',
+              fontWeight: 700,
+              fontSize: { xs: 16, md: 19 },
+              letterSpacing: '-0.01em',
+              color: 'text.primary',
+              textDecoration: 'none',
+              overflow: 'hidden',
+            }}
           >
-            {avatar ? <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28 }} /> : null}
-            {name}
+            {avatar ? (
+              <Avatar src={avatar} alt="" aria-hidden="true" sx={{ width: 28, height: 28, flex: '0 0 auto', display: { xs: 'none', sm: 'flex' } }} />
+            ) : null}
+            <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {name}
+            </Box>
           </Typography>
 
           <Box sx={{ position: 'relative', display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.25 }}>
@@ -90,10 +121,10 @@ export default function Header({ name, avatar, progress, active }: Props) {
                 width: pill?.width ?? 0,
                 transform: `translateX(${pill?.left ?? 0}px)`,
                 opacity: pill ? 1 : 0,
-                borderRadius: 99,
+                borderRadius: shape.sm,
                 bgcolor: 'action.selected',
-                transition: `transform 500ms ${EASE}, width 500ms ${EASE}, opacity 300ms ease`,
-                '@media (prefers-reduced-motion: reduce)': { transition: 'opacity 150ms' },
+                transition: `transform ${dur.slow} ${EASE}, width ${dur.slow} ${EASE}, opacity ${dur.base} ${EASE}`,
+                '@media (prefers-reduced-motion: reduce)': { transition: `opacity ${dur.fast}` },
               }}
             />
             {TABS.map((t, n) => (
@@ -109,14 +140,13 @@ export default function Header({ name, avatar, progress, active }: Props) {
                 sx={{
                   position: 'relative',
                   px: 1.75,
-                  height: 38,
-                  borderRadius: 99,
+                  minHeight: size.touch,
+                  borderRadius: shape.sm,
                   fontSize: 15,
                   fontWeight: 500,
                   color: active === t.i ? 'text.primary' : 'text.secondary',
-                  transition: 'color 250ms ease',
+                  transition: `color ${dur.fast} ${EASE}`,
                   '&:hover': { color: 'text.primary' },
-                  '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 },
                 }}
               >
                 {t.label}
@@ -124,7 +154,10 @@ export default function Header({ name, avatar, progress, active }: Props) {
             ))}
           </Box>
 
-          <ThemeToggle sx={{ borderColor: 'divider' }} />
+          {resume || resumePdf ? (
+            <ResumeMenu pdf={resumePdf} docx={resume} label="Resume" look="nav" ariaLabel="Download resume" />
+          ) : null}
+          {phoneCluster ? null : <ThemeToggle sx={{ borderColor: 'divider' }} />}
           <IconButton
             ref={menuButton}
             aria-label="Open the chapter menu"
@@ -147,6 +180,7 @@ export default function Header({ name, avatar, progress, active }: Props) {
       <ChapterMenu
         open={menuOpen}
         active={active}
+        showTheme={phoneCluster}
         onClose={() => {
           setMenuOpen(false);
           menuButton.current?.focus();
