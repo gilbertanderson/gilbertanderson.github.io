@@ -817,9 +817,12 @@ sector = "defense"
 title = "Senior Software / AI Developer"
 period = "Dec 2026 – Present"
 highlights = [
-  "Supporting the U.S. Army Communications-Electronics Command (CECOM) ASIC program through Quadrant Inc., building and maintaining software, automation scripts, and AI capabilities with Python, React, C#, SQL Server, and Google Cloud.",
-  "Leading a development team and designing with security in mind from the start, including code reviews, unit tests, risk analysis, and vulnerability scans with Fortify, Code DX, and Burp Suite, along with applying STIGs and patches.",
-  "Managing version control in a government-hosted GitLab repository and keeping documentation current, following Agile and continuous cyber risk management practices.",
+  "Supporting the AI integration effort for the U.S. Army Communications-Electronics Command (CECOM) ASIC program through Quadrant Inc., developing and maintaining working software and automation scripts that meet the customer's needs.",
+  "Analyzing job tasks, organizational structure, and user requirements to design system-wide solutions that balance customer needs, technical considerations, and security requirements.",
+  "Leading a development team by identifying the work required, delegating tasks, and overseeing the work to keep quality high by finding and correcting errors.",
+  "Defining, analyzing, validating, and documenting complex operating environments and current processes, and creating and maintaining technical and user documentation.",
+  "Maintaining configuration management and version control in a government-provided Git repository, and automating and running unit tests.",
+  "Conducting code reviews and scans to find and fix vulnerabilities, performing risk analysis, implementing STIGs, testing software patches, and capturing security controls during the requirements phase so security is built in without disrupting schedules.",
 ]
 
 [[experience]]
