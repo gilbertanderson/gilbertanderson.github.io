@@ -22,7 +22,7 @@ describe('guided build', () => {
     const tour = screen.getByRole('navigation', { name: 'Site tour' });
     expect(screen.queryByRole('navigation', { name: 'Story progress' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Next: Work' }));
-    expect(tour.textContent).toContain('1/7 · Intro');
+    expect(tour.textContent).toContain('1/8 · Intro');
     expect(scrolled).toHaveBeenCalled();
     // Keyboard focus moves with the page, so the next Tab starts in that chapter (WCAG 2.4.3).
     expect(document.activeElement).toBe(document.getElementById('work'));

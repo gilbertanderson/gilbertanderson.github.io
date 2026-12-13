@@ -142,12 +142,12 @@ type Props = { groups: ToolGroup[]; skills?: SkillLevel[]; credentials?: ToolGro
 export default function Tools({ groups, skills, credentials }: Props) {
   return (
     <>
-      <Section id="tools" title="Skills" n="Chapter 05">
+      <Section id="tools" title="Skills" n="Chapter 06">
         {skills?.length ? <SkillCards skills={skills} /> : null}
         <Rows groups={groups} slash />
       </Section>
       {credentials?.length ? (
-        <Section id="education" title="Education & certifications" n="Chapter 05, continued"><Rows groups={credentials} /></Section>
+        <Section id="education" title="Education & certifications" n="Chapter 06, continued"><Rows groups={credentials} /></Section>
       ) : null}
     </>
   );

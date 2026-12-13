@@ -8,6 +8,7 @@ export const CHAPTERS = [
   { id: 'about', label: 'About', hue: hues.teal },
   { id: 'numbers', label: 'Numbers', hue: hues.orange },
   { id: 'story', label: 'Story', hue: hues.blue },
+  { id: 'experience', label: 'Experience', hue: hues.orange },
   { id: 'tools', label: 'Skills', hue: hues.magenta },
   { id: 'contact', label: 'Contact', hue: hues.teal },
 ] as const;

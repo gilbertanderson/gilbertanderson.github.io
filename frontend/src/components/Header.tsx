@@ -4,7 +4,8 @@ import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { alpha } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { alpha, useTheme } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
 import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
@@ -36,6 +37,9 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const scrolled = progress > 0.005;
+  const mui = useTheme();
+  // Phones: sticky bar is Resume + Menu; theme moves into the chapter menu. defaultMatches false keeps the bar toggle in jsdom tests.
+  const phoneCluster = useMediaQuery(mui.breakpoints.down('sm'), { defaultMatches: false });
 
   // Measure the active tab so the pill can slide to it. Re-measured on resize and when fonts load.
   useLayoutEffect(() => {
@@ -153,7 +157,7 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
           {resume || resumePdf ? (
             <ResumeMenu pdf={resumePdf} docx={resume} label="Resume" look="nav" ariaLabel="Download resume" />
           ) : null}
-          <ThemeToggle sx={{ borderColor: 'divider' }} />
+          {phoneCluster ? null : <ThemeToggle sx={{ borderColor: 'divider' }} />}
           <IconButton
             ref={menuButton}
             aria-label="Open the chapter menu"
@@ -176,6 +180,7 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
       <ChapterMenu
         open={menuOpen}
         active={active}
+        showTheme={phoneCluster}
         onClose={() => {
           setMenuOpen(false);
           menuButton.current?.focus();
