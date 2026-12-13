@@ -383,6 +383,36 @@
             "type": "array",
             "minItems": 1,
             "title": "Points"
+          },
+          "video": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video",
+            "description": "Short silent tour of the site, path under frontend/public."
+          },
+          "video_poster": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video Poster",
+            "description": "Still shown before the tour plays, path under frontend/public."
+          },
+          "video_caption": {
+            "type": "string",
+            "title": "Video Caption",
+            "description": "What the tour shows, for screen readers and as a caption.",
+            "default": ""
           }
         },
         "additionalProperties": false,

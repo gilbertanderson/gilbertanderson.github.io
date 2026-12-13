@@ -170,6 +170,12 @@ export type HowBuilt = {
   heading: string;
   blurb?: string;
   points: string[];
+  /** Short silent tour of the site, path under frontend/public. */
+  video?: string | null;
+  /** Still shown before the tour plays, path under frontend/public. */
+  video_poster?: string | null;
+  /** What the tour shows, for screen readers and as a caption. */
+  video_caption?: string;
 };
 export type Question = {
   question: string;
