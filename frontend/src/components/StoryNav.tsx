@@ -75,7 +75,7 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
  * It slides up once the reader leaves the intro.
  */
 /** True while the reader is scrolling down, so a floating bar can step out of the way of the text. */
-function useScrollingDown() {
+export function useScrollingDown() {
   const [down, setDown] = useState(false);
   useEffect(() => {
     let last = window.scrollY;

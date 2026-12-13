@@ -108,7 +108,7 @@ export default function Experience({ roles, tracks = [], resume, resumePdf }: Pr
     <Section
       id="experience"
       title="Experience"
-      n="Chapter 04 · Every role"
+      n="Chapter 05 · Every role"
       action={
         resume || resumePdf ? <ResumeMenu pdf={resumePdf} docx={resume} label="Full resume" fontSize={15} /> : undefined
       }

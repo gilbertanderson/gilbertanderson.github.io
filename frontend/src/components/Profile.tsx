@@ -99,28 +99,22 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
       component="section"
       id="top"
       aria-labelledby="name-h"
-      sx={{ minHeight: { md: 'calc(100svh - 76px)' }, pt: { xs: 6, md: 8 }, pb: { xs: 8, md: 8 }, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 5, scrollMarginTop: '60px' }}
+      sx={{ minHeight: { md: 'calc(100svh - 76px)' }, pt: { xs: 6, md: 8 }, pb: { xs: 8, md: 8 }, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: { xs: 3.5, md: 5 }, scrollMarginTop: '60px' }}
     >
       <Stack direction="row" spacing={2} alignItems="center">
         {site.avatar ? (
           <Avatar src={site.avatar} alt={`Photo of ${site.name}`} sx={{ width: 72, height: 72, opacity: 0, animation: `${pop} ${dur.fade} ${EASE} 100ms forwards`, ...still }} />
         ) : null}
         <Box sx={{ minWidth: 0 }}>
-        <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5, ...enter(200) }}>
-          {roleLines.map((line) => (
-            <Box key={line} component="span" sx={{ display: 'block' }}>{line}</Box>
-          ))}
-        </Typography>
-        {credentials.length ? (
-          <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, mt: 1, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(300) }}>
-            {credentials.map((c) => (
-              <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: shape.sm, fontSize: 13, color: 'text.secondary' }}>
-                <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
-                <BreakBeforeWith text={c.label} />
-              </Box>
-            ))}
-          </Box>
-        ) : null}
+          {/* Phones: one role line so the brand and headline reach the first content fold sooner. */}
+          <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'text.secondary', lineHeight: 1.5, ...enter(200) }}>
+            <Box component="span" sx={{ display: { xs: 'block', sm: 'none' } }}>{roleLines[0]}</Box>
+            <Box component="span" sx={{ display: { xs: 'none', sm: 'contents' } }}>
+              {roleLines.map((line) => (
+                <Box key={line} component="span" sx={{ display: 'block' }}>{line}</Box>
+              ))}
+            </Box>
+          </Typography>
         </Box>
       </Stack>
       <Typography variant="h1" component="h1" id="name-h" sx={{ fontSize: 'clamp(46px, 7.6vw, 112px)', maxWidth: '14ch', textWrap: 'balance' }}>
@@ -134,13 +128,25 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
       </Typography>
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
         <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', ...enter(1000) }}>
-          <ResumeMenu pdf={site.resume_pdf} docx={site.resume} label="Resume" look="button" />
+          {/* Sticky nav owns the solid Resume CTA; hero keeps a demoted download path among the links. */}
+          <ResumeMenu pdf={site.resume_pdf} docx={site.resume} label="Resume" look="link" />
           {links.map((l) => (
             <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
           ))}
         </Stack>
         <ScrollCue />
       </Stack>
+      {/* Credentials sit under the CTA row so they leave the first mobile fold to brand + headline + links. */}
+      {credentials.length ? (
+        <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(1100) }}>
+          {credentials.map((c) => (
+            <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: shape.sm, fontSize: 13, color: 'text.secondary' }}>
+              <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
+              <BreakBeforeWith text={c.label} />
+            </Box>
+          ))}
+        </Box>
+      ) : null}
     </Wrap>
   );
 }

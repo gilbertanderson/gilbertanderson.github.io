@@ -79,7 +79,7 @@ export default function Contact({ contact, links, formEnabled }: Props) {
         <Stack spacing={3.5} sx={{ flex: '1 1 460px', minWidth: 0 }}>
           <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: INV.acc, display: 'flex', alignItems: 'center', gap: 1 }}>
             <Box component="span" aria-hidden="true" sx={{ width: 24, height: '1.5px', bgcolor: INV.acc }} />
-            Chapter 06 · What comes next
+            Chapter 07 · What comes next
           </Typography>
           <Typography
             variant="h2"
