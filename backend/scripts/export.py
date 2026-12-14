@@ -5,7 +5,7 @@ runtime the frontend is built from these exports:
 
   frontend/openapi.json       -> TypeScript types (npm run gen:client)
   frontend/src/content.json   -> validated site content, bundled into the page
-  frontend/public/sitemap.xml and robots.txt
+  frontend/public/sitemap.xml, robots.txt and llms.txt
   frontend/public/work/<slug>/index.html   -> one static case-study page per project
 
 Run from backend/:  python -m scripts.export
@@ -18,7 +18,7 @@ import shutil
 
 from app.content import load_content
 from app.main import app
-from scripts.pages import case_study_pages, sitemap_xml
+from scripts.pages import case_study_pages, llms_txt, sitemap_xml
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
@@ -40,6 +40,7 @@ def main() -> None:
     shutil.rmtree(work, ignore_errors=True)  # drop pages for projects that no longer have a case study
     for slug, html in case_study_pages(content).items():
         write(work / slug / "index.html", html)
+    write(FRONTEND / "public" / "llms.txt", llms_txt(content))
     write(FRONTEND / "public" / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
 

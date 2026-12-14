@@ -217,17 +217,55 @@ def case_study_pages(content: SiteContent) -> dict[str, str]:
 
 
 def sitemap_urls(content: SiteContent) -> list[str]:
-    """The home page, every case study, and every demo or write-up hosted on this site."""
+    """The home page, the StrikeWorks page, every case study, and every demo or write-up hosted on this site.
+
+    Only pages: a demo link to a stylesheet or a JSON file is useful to people but not to a search index.
+    """
     base = str(content.site.url).rstrip("/")
-    urls = [base + "/"]
+    urls = [base + "/"] + [base + path for path in EXTRA_PAGES]
     for p in content.projects:
         if p.case_study and p.slug:
             urls.append(f"{base}/work/{p.slug}/")
     for p in content.projects:
         for link in [*(str(d.url) for d in p.demos), str(p.article_url) if p.article_url else None]:
-            if link and link.startswith(base + "/") and link not in urls:
+            if link and link.startswith(base + "/") and is_page(link) and link not in urls:
                 urls.append(link)
     return urls
+
+
+# Pages built from this repository that no project links to.
+EXTRA_PAGES = ["/strikeworks/"]
+
+
+def is_page(url: str) -> bool:
+    path = url.split("#", 1)[0].split("?", 1)[0]
+    last = path.rsplit("/", 1)[-1]
+    return last == "" or "." not in last or last.endswith(".html")
+
+
+def llms_txt(content: SiteContent) -> str:
+    """/llms.txt (llmstxt.org): a plain Markdown map of the site for AI assistants and their crawlers."""
+    site, base = content.site, str(content.site.url).rstrip("/")
+    bio = [" ".join(p.split()) for p in re.split(r"\n\s*\n", site.bio) if p.strip()]
+    out = [f"# {site.name}", "", f"> {site.title}. {site.headline}", ""]
+    out += [p + "\n" for p in bio]
+    out += ["## Work", ""]
+    for p in content.projects:
+        url = f"{base}/work/{p.slug}/" if p.case_study and p.slug else next(
+            (str(d.url) for d in p.demos), str(p.url) if p.url else None
+        )
+        text = " ".join((p.summary or p.description).split())
+        out.append(f"- [{p.title}]({url}): {text}" if url else f"- {p.title}: {text}")
+    out += ["", "## Experience", ""]
+    for job in content.experience:
+        titles = [job.title] if job.title else [x.title for x in job.positions]
+        out.append(f"- {job.company}: {' / '.join(titles)} ({job.period})")
+    out += ["", "## Links", ""]
+    if site.resume_pdf:
+        out.append(f"- [Resume (PDF)]({base}{site.resume_pdf})")
+    out.append(f"- [StrikeWorks Studio]({base}/strikeworks/): my consultancy, now taking clients")
+    out += [f"- [{link.label}]({link.url})" for link in content.links]
+    return "\n".join(out) + "\n"
 
 
 def sitemap_xml(content: SiteContent) -> str:

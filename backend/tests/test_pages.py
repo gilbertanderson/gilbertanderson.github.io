@@ -8,7 +8,7 @@ from pydantic import ValidationError
 
 from app.content import load_content
 from app.schemas import Project
-from scripts.pages import case_study_pages, sitemap_urls, sitemap_xml
+from scripts.pages import case_study_pages, is_page, llms_txt, sitemap_urls, sitemap_xml
 
 DOCX = Path(__file__).resolve().parents[2] / "frontend" / "public" / "Gilbert_Anderson_Resume.docx"
 
@@ -73,7 +73,7 @@ def test_sitemap_lists_home_case_studies_and_hosted_demos(content):
         if p.case_study:
             assert f"https://gilbertanderson.com/work/{p.slug}/" in urls
         for d in p.demos:
-            if str(d.url).startswith("https://gilbertanderson.com/"):
+            if str(d.url).startswith("https://gilbertanderson.com/") and is_page(str(d.url)):
                 assert str(d.url) in urls
     assert not any("github.com" in u or "unity.com" in u for u in urls)
     assert sitemap_xml(content).count("<loc>") == len(urls)
@@ -120,3 +120,20 @@ def test_case_study_json_ld_cannot_close_its_script_tag(content):
     html = next(iter(case_study_pages(content).values()))
     block = html.split('<script type="application/ld+json">', 1)[1].split("</script>", 1)[0]
     assert json.loads(block)  # the whole block survived and is still valid JSON
+
+
+def test_sitemap_lists_only_pages_and_includes_strikeworks(content):
+    urls = sitemap_urls(content)
+    assert "https://gilbertanderson.com/strikeworks/" in urls
+    assert not [u for u in urls if u.endswith((".css", ".json", ".js", ".png", ".svg"))]
+    assert len(urls) == len(set(urls))
+
+
+def test_llms_txt_maps_the_site(content):
+    text = llms_txt(content)
+    assert text.startswith(f"# {content.site.name}\n\n> ")
+    for p in content.projects:
+        assert f"[{p.title}](" in text or f"- {p.title}:" in text
+        if p.case_study and p.slug:
+            assert f"https://gilbertanderson.com/work/{p.slug}/" in text
+    assert content.experience[0].company in text
