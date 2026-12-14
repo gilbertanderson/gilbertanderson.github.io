@@ -14,6 +14,7 @@ frontend/dist/
 frontend/src/content.json
 frontend/public/sitemap.xml
 frontend/public/robots.txt
+frontend/public/llms.txt
 
 .DS_Store
 
