@@ -12,7 +12,7 @@ headline_warm = ["interfaces", "software"]
 bio = """
 I'm a Forward Deployed Engineer and UI/UX & AI/Automation lead with 10+ years of experience building secure, data-driven applications for the U.S. Department of Defense and Intelligence Community.
 
-I embed directly with mission customers, now supporting the U.S. Army's CECOM at Eagle Integrated Services and before that a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
+I embed directly with mission customers, now supporting the National Geospatial-Intelligence Agency (NGA) at CACI and the U.S. Army's CECOM at Eagle Integrated Services, and before that a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
 
 My strongest work is frontend and full-stack development with React, Angular, Vue, TypeScript, REST APIs with OpenAPI, and GraphQL, along with Grafana dashboards, and I also integrate LLMs and agentic tooling with Anthropic Claude, OpenAI GPT, and AWS Bedrock. I've used Docker and Kubernetes since 2016 and Podman more recently, and I'm a Certified ScrumMaster and Certified Scrum Professional who has worked as both a Scrum Master and a Scrum instructor. On top of that I bring general IT experience in cybersecurity, Linux, setting up AWS environments, and Tier 1 and Tier 2 support, and I hold an active TS/SCI clearance with CI polygraph.
 """
@@ -808,8 +808,42 @@ match = ["\\(Navy\\)", "\\(DHS\\)", "Plarium", "\\(DTRA\\)", "CJIS", "^GE Transp
 title = "Now: UI lead and AI"
 years = "2026 to today"
 start = 2026
-body = "Today I'm a senior software and AI developer at Eagle Integrated Services supporting the U.S. Army's CECOM, after most of 2026 as a UI team lead at CACI on a U.S. Navy program, and I run StrikeWorks Studio alongside it. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
+body = "Today I'm a statistician and data scientist at CACI supporting the National Geospatial-Intelligence Agency, where I build full stack applications and data analytics products, and a senior software and AI developer at Eagle Integrated Services supporting the U.S. Army's CECOM, after most of 2026 as a UI team lead at CACI on a U.S. Navy program, and I run StrikeWorks Studio alongside it all. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
 match = ["^Eagle Integrated", "^CACI", "StrikeWorks Studio"]
+
+[[experience]]
+company = "CACI International Inc"
+sector = "defense"
+logo = "/logos/caci.svg"
+period = "Feb 2026 – Present"
+
+[[experience.positions]]
+title = "Statistician / Data Scientist"
+period = "Dec 2026 – Present"
+note = "National Geospatial-Intelligence Agency (NGA)"
+highlights = [
+  "Supporting the National Geospatial-Intelligence Agency (NGA) by designing, developing, testing, deploying, and maintaining full stack applications and data analytics products, including data solutions, APIs, and visualizations.",
+  "Developing and maintaining front-end, back-end, database, and supporting application components, along with the APIs and RESTful CRUD services that tie applications, data, and supporting systems together.",
+  "Handling operations and sustainment for mission applications, troubleshooting application, system, database, and infrastructure issues, and doing corrective, preventive, adaptive, and perfective maintenance as part of Agile development.",
+  "Administering cloud environments, including C2S, AWS, and Cloud Foundry, with continuous monitoring, patching, and software and server upgrades to NGA SWAP-approved versions.",
+  "Managing user account access and provisioning, supporting annual continuity planning and testing, and keeping software and configuration records current in XACTA 360 and the Service+ CMDB under RMF.",
+  "Identifying system enhancements and new capabilities, providing technical training as they move into operational use, and giving technical guidance to project teams while keeping Government stakeholders and leadership informed.",
+]
+
+[[experience.positions]]
+title = "Senior Software Engineer, UI Team Lead"
+period = "Feb 2026 – Dec 2026"
+note = "U.S. Navy program"
+highlights = [
+  "Designed and deployed 15+ automated Grafana-like dashboards, connected to React interfaces and backend APIs for real-time operational metrics, so Navy stakeholders spend less time on manual reporting.",
+  "Built self-service analytics portals that let 100+ non-technical users search, filter, drill down, and visualize mission data on their own instead of waiting on engineers.",
+  "Built responsive React/TypeScript and HTML/CSS/SCSS UI components with MUI theming and Figma design systems, tested them with Playwright, and released them through Jenkins CI/CD pipelines.",
+  "Worked across the full stack of a React/TypeScript app with a Go backend and OpenAPI-defined REST APIs, supported server-side code in Java, Python, and Go, and worked with Chainguard secure container images and Podman.",
+  "Added Okta single sign-on (SSO) with SAML to the MVP dashboard app and set up OAuth 2.0 authorization for its API.",
+  "Brought Anthropic Claude, OpenAI GPT, and AWS Bedrock into our engineering workflow alongside Microsoft Copilot to automate documentation and code review, and increased my own output 10x with generative AI.",
+  "Supported CACI's AI modernization work with LLMs, including Claude, Codex, Grok, Gemini, Ollama, and OpenCode, and taught my team and members of CACI's shared knowledge groups how to use generative AI in their own work.",
+  "Supported ODNI/CIA with UI and API work, building REST and GraphQL integrations and secure API services that let analysts pull, visualize, and export intelligence data through self-service reporting tools.",
+]
 
 [[experience]]
 company = "Eagle Integrated Services, LLC (EIS)"
@@ -823,23 +857,6 @@ highlights = [
   "Defining, analyzing, validating, and documenting complex operating environments and current processes, and creating and maintaining technical and user documentation.",
   "Maintaining configuration management and version control in a government-provided Git repository, and automating and running unit tests.",
   "Conducting code reviews and scans to find and fix vulnerabilities, performing risk analysis, implementing STIGs, testing software patches, and capturing security controls during the requirements phase so security is built in without disrupting schedules.",
-]
-
-[[experience]]
-company = "CACI International Inc"
-sector = "defense"
-logo = "/logos/caci.svg"
-title = "Senior Software Engineer, UI Team Lead"
-period = "Feb 2026 – Dec 2026"
-highlights = [
-  "Designed and deployed 15+ automated Grafana-like dashboards, connected to React interfaces and backend APIs for real-time operational metrics, so Navy stakeholders spend less time on manual reporting.",
-  "Built self-service analytics portals that let 100+ non-technical users search, filter, drill down, and visualize mission data on their own instead of waiting on engineers.",
-  "Built responsive React/TypeScript and HTML/CSS/SCSS UI components with MUI theming and Figma design systems, tested them with Playwright, and released them through Jenkins CI/CD pipelines.",
-  "Worked across the full stack of a React/TypeScript app with a Go backend and OpenAPI-defined REST APIs, supported server-side code in Java, Python, and Go, and worked with Chainguard secure container images and Podman.",
-  "Added Okta single sign-on (SSO) with SAML to the MVP dashboard app and set up OAuth 2.0 authorization for its API.",
-  "Brought Anthropic Claude, OpenAI GPT, and AWS Bedrock into our engineering workflow alongside Microsoft Copilot to automate documentation and code review, and increased my own output 10x with generative AI.",
-  "Supported CACI's AI modernization work with LLMs, including Claude, Codex, Grok, Gemini, Ollama, and OpenCode, and taught my team and members of CACI's shared knowledge groups how to use generative AI in their own work.",
-  "Supported ODNI/CIA with UI and API work, building REST and GraphQL integrations and secure API services that let analysts pull, visualize, and export intelligence data through self-service reporting tools.",
 ]
 
 [[experience]]
@@ -1408,7 +1425,7 @@ Lately that has grown to include AI, because I think tools like Claude and GPT, 
 [[questions]]
 question = "Tell us about your current responsibilities."
 answer = """
-I just started as a Senior Software / AI Developer at Eagle Integrated Services, supporting the U.S. Army's CECOM, so I'm still getting settled into that work. Before that I was a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program, where I led the UI side of a React and TypeScript app with a Go backend, which meant building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything was tested with Playwright before it went out through Jenkins.
+I just started as a Statistician / Data Scientist at CACI, supporting the National Geospatial-Intelligence Agency, where I'll be building, deploying, and sustaining full stack applications and data analytics products and the cloud environments they run on. I also recently started as a Senior Software / AI Developer at Eagle Integrated Services, supporting the U.S. Army's CECOM, so I'm still getting settled into both. Before that I was a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program, where I led the UI side of a React and TypeScript app with a Go backend, which meant building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything was tested with Playwright before it went out through Jenkins.
 
 I also built Grafana-like dashboards and self-service portals that let Navy stakeholders find and export their own data, and I helped bring generative AI into our workflow and taught my team and CACI's knowledge groups how to use it well. Alongside all of that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
 """
