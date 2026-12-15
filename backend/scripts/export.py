@@ -18,7 +18,7 @@ import shutil
 
 from app.content import load_content
 from app.main import app
-from scripts.pages import case_study_pages, llms_txt, sitemap_xml
+from scripts.pages import case_study_pages, llms_txt, render_hire, sitemap_xml
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
 
@@ -40,6 +40,7 @@ def main() -> None:
     shutil.rmtree(work, ignore_errors=True)  # drop pages for projects that no longer have a case study
     for slug, html in case_study_pages(content).items():
         write(work / slug / "index.html", html)
+    write(FRONTEND / "public" / "hire" / "index.html", render_hire(content))
     write(FRONTEND / "public" / "llms.txt", llms_txt(content))
     write(FRONTEND / "public" / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
 
