@@ -87,6 +87,7 @@ class Project(Strict):
     slug: str | None = Field(default=None, pattern=r"^[a-z0-9]+$", description="Lowercase, no hyphens; the case study lives at /work/<slug>/.")
     summary: str | None = Field(default=None, max_length=200, description="One line for the card; the full description moves to the case study.")
     case_study: CaseStudy | None = None
+    featured: bool = Field(default=False, description="One of the top three, shown first with its key figures in the recruiter view.")
 
     @model_validator(mode="after")
     def _case_study_needs_slug(self) -> "Project":
@@ -240,6 +241,9 @@ class SiteContent(Strict):
         dupes = sorted({s for s in slugs if slugs.count(s) > 1})
         if dupes:
             raise ValueError(f"project slugs must be unique: {', '.join(dupes)}")
+        featured = [p.title for p in self.projects if p.featured]
+        if len(featured) > 3:
+            raise ValueError(f"feature at most three projects, not {len(featured)}: {', '.join(featured)}")
         return self
 
 

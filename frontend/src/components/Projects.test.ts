@@ -34,6 +34,13 @@ describe('groupProjects', () => {
     expect(groupProjects(list)[0].items.map((x) => x.n)).toEqual(['02', '04']);
   });
 
+  it('leads the recruiter view with featured projects, left out of the groups below', () => {
+    const withFeatured = [...list, { ...p('Dev B', 'development'), featured: true } as Project];
+    const groups = groupProjects(withFeatured, true);
+    expect(groups[0]).toMatchObject({ label: 'Featured work', featured: true });
+    expect(groups.flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`))).toEqual(['01 Dev B', '02 Design A', '03 Design B', '04 Dev A', '05 Game A']);
+  });
+
   it('numbers in page order for the recruiter view', () => {
     const numbers = groupProjects(list, true).flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`));
     expect(numbers).toEqual(['01 Design A', '02 Design B', '03 Dev A', '04 Game A']);

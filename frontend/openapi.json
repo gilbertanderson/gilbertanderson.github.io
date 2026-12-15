@@ -643,6 +643,12 @@
                 "type": "null"
               }
             ]
+          },
+          "featured": {
+            "type": "boolean",
+            "title": "Featured",
+            "description": "One of the top three, shown first with its key figures in the recruiter view.",
+            "default": false
           }
         },
         "additionalProperties": false,
