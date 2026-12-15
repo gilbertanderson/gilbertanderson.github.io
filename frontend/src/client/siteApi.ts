@@ -35,6 +35,10 @@ export type Site = {
   /** Short role line shown above the headline. */
   title: string;
   headline: string;
+  /** The one role to sell first, shown above the headline in the recruiter view. */
+  role?: string | null;
+  /** One or two sentences under the headline in the recruiter view: years, stack, clearance. */
+  pitch?: string;
   /** Words in the headline shown in the accent color. */
   headline_highlights?: string[];
   /** Words in the headline shown in the warm light yellow-orange. */

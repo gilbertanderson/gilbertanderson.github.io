@@ -36,11 +36,16 @@ type Props = {
   background?: ReactNode;
   /** The guided build: sections assemble as they are reached and a tour bar leads through them. */
   guided?: boolean;
+  /**
+   * The recruiter view (previewed at /v4/): one clear role and pitch up top, projects numbered in page
+   * order, a shorter Experience section, and only the header's progress bar instead of four indicators.
+   */
+  recruiter?: boolean;
 };
 
 const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
-export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background, guided = false }: Props) {
+export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background, guided = false, recruiter = false }: Props) {
   const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts, questions } = content;
   const linkedinProfile = links.find((l) => /linkedin\.com/.test(l.url))?.url;
   const theme = useMemo(() => makeTheme(site.accent, site.accent_on_dark), [site.accent, site.accent_on_dark]);
@@ -64,15 +69,15 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       <ChapterTint active={active} />
       {background ?? <BlocksBackground />}
       <Header name={site.name} avatar={site.avatar} progress={progress} active={active} resume={site.resume} resumePdf={site.resume_pdf} />
-      <ChapterRail active={active} />
-      {guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
+      {recruiter ? null : <ChapterRail active={active} />}
+      {recruiter ? null : guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
       <BuildContext.Provider value={guided}>
       <Box component="main" id="main">
         {intro}
         <Build seed={3}>
-          <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} />
+          <Profile site={site} links={links} credentials={stats?.filter((x) => !isFigure(x))} recruiter={recruiter} email={contact.email} />
         </Build>
-        <Projects projects={projects} />
+        <Projects projects={projects} recruiter={recruiter} />
         {site.bio ? <About bio={site.bio} /> : null}
         {stats?.length ? <Stats stats={stats} /> : null}
         {story_acts?.length && experience?.length ? (
@@ -80,7 +85,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
             <CareerArc acts={story_acts} roles={experience} />
           </Build>
         ) : null}
-        {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} /> : null}
+        {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} recruiter={recruiter} /> : null}
         {writing?.length ? <Writing articles={writing} /> : null}
         <Tools groups={tools} skills={core_skills} credentials={credentials} />
         {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}

@@ -177,9 +177,27 @@ export function defaultLayout(): Layout {
   return typeof window !== 'undefined' && window.matchMedia?.('(max-width: 599.95px)').matches ? 'list' : 'grid';
 }
 
-export default function Projects({ projects }: { projects: Project[] }) {
+const GROUPS = [
+  { label: 'Design work', test: (p: Project) => p.category === 'design' },
+  { label: 'Development work', test: (p: Project) => p.category !== 'design' && p.category !== 'games' },
+  { label: 'Game development', test: (p: Project) => p.category === 'games' },
+];
+
+/**
+ * Projects split into their groups and numbered. By default a number follows the project's place in
+ * site.toml; with `inOrder` the numbers follow the order on the page, so the first card shown is 01.
+ */
+export function groupProjects(projects: Project[], inOrder = false): { label: string; items: Numbered[] }[] {
+  const pad = (i: number) => String(i + 1).padStart(2, '0');
+  const sourceNumbered = projects.map((project, i) => ({ project, n: pad(i) }));
+  const groups = GROUPS.map((g) => ({ label: g.label, items: sourceNumbered.filter((x) => g.test(x.project)) }));
+  if (!inOrder) return groups;
+  let i = 0;
+  return groups.map((g) => ({ ...g, items: g.items.map((x) => ({ ...x, n: pad(i++) })) }));
+}
+
+export default function Projects({ projects, recruiter = false }: { projects: Project[]; recruiter?: boolean }) {
   const [layout, setLayout] = useState<Layout>(defaultLayout);
-  const numbered = projects.map((project, i) => ({ project, n: String(i + 1).padStart(2, '0') }));
   const toggle = (
     <ToggleButtonGroup
       size="small"
@@ -195,9 +213,9 @@ export default function Projects({ projects }: { projects: Project[] }) {
   );
   return (
     <Section id="work" title="Projects" n="Chapter 01" action={toggle}>
-      <Group label="Design work" layout={layout} items={numbered.filter((x) => x.project.category === 'design')} />
-      <Group label="Development work" layout={layout} items={numbered.filter((x) => x.project.category !== 'design' && x.project.category !== 'games')} />
-      <Group label="Game development" layout={layout} items={numbered.filter((x) => x.project.category === 'games')} />
+      {groupProjects(projects, recruiter).map((g) => (
+        <Group key={g.label} label={g.label} layout={layout} items={g.items} />
+      ))}
     </Section>
   );
 }

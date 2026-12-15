@@ -92,8 +92,17 @@ function ScrollCue() {
   );
 }
 
-export default function Profile({ site, links, credentials = [] }: { site: Site; links: Link[]; credentials?: Stat[] }) {
-  const roleLines = site.title.split(' | ');
+type ProfileProps = {
+  site: Site;
+  links: Link[];
+  credentials?: Stat[];
+  /** The recruiter view: one role line, a pitch under the headline and an email link beside the resume. */
+  recruiter?: boolean;
+  email?: string | null;
+};
+
+export default function Profile({ site, links, credentials = [], recruiter = false, email }: ProfileProps) {
+  const roleLines = recruiter && site.role ? [site.role] : site.title.split(' | ');
   return (
     <Wrap
       component="section"
@@ -126,10 +135,16 @@ export default function Profile({ site, links, credentials = [] }: { site: Site;
         </Box>
         <Headline text={site.headline} highlights={site.headline_highlights ?? []} warm={site.headline_warm ?? []} />
       </Typography>
+      {recruiter && site.pitch ? (
+        <Typography sx={{ maxWidth: '62ch', fontSize: { xs: 17, md: 20 }, lineHeight: 1.55, color: 'text.secondary', textWrap: 'pretty', ...enter(900) }}>
+          {site.pitch}
+        </Typography>
+      ) : null}
       <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
         <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', ...enter(1000) }}>
           {/* Sticky nav owns the solid Resume CTA; hero keeps a demoted download path among the links. */}
           <ResumeMenu pdf={site.resume_pdf} docx={site.resume} label="Resume" look="link" />
+          {recruiter && email ? <TextLink href={`mailto:${email}`}>Email me</TextLink> : null}
           {links.map((l) => (
             <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
           ))}

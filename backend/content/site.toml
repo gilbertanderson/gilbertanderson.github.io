@@ -8,6 +8,9 @@ title = "Making Life A Little Less Technically Difficult | AI/UI FDE"
 headline = "I design interfaces and build the software behind them."
 headline_highlights = ["design", "build"]
 headline_warm = ["interfaces", "software"]
+# The recruiter view (/v4/ preview): one clear role and a one-line pitch under the headline.
+role = "Senior Frontend / UI + AI Developer"
+pitch = "10+ years building React and TypeScript apps for DoD and Intelligence Community teams, now adding LLM features with Claude, GPT and AWS Bedrock. Active TS/SCI with CI polygraph."
 # The bio. Separate paragraphs with a blank line; the first is shown larger. Leave empty to hide it.
 bio = """
 I'm a Forward Deployed Engineer and UI/UX & AI/Automation lead with 10+ years of experience building secure, data-driven applications for the U.S. Department of Defense and Intelligence Community.
