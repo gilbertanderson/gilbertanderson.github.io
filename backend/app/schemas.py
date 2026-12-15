@@ -21,6 +21,8 @@ class Site(Strict):
     name: str = Field(min_length=1)
     title: str = Field(min_length=1, description="Short role line shown above the headline.")
     headline: str = Field(min_length=1)
+    role: str | None = Field(default=None, description="The one role to sell first, shown above the headline in the recruiter view.")
+    pitch: str = Field(default="", description="One or two sentences under the headline in the recruiter view: years, stack, clearance.")
     headline_highlights: list[str] = Field(default=[], description="Words in the headline shown in the accent color.")
     headline_warm: list[str] = Field(default=[], description="Words in the headline shown in the warm light yellow-orange.")
     bio: str = ""

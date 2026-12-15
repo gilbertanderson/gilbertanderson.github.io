@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { thumbHref } from './Projects';
+import type { Project } from '../client/siteApi';
+import { groupProjects, thumbHref } from './Projects';
 
 const toml = readFileSync(resolve(__dirname, '../../../backend/content/site.toml'), 'utf8');
 const projects = toml.split('[[projects]]').slice(1).map((block) => block.split(/\n\[\[(?!projects)/)[0]);
@@ -22,5 +23,19 @@ describe('project pictures', () => {
     const base = { title: 't', kind: 'k', description: 'd', category: 'development' };
     expect(thumbHref({ ...base, url: 'https://github.com/x', demos: [{ label: '3D', url: 'https://a/' }, { label: '2D', url: 'https://b/' }] } as never)).toBe('https://a/');
     expect(thumbHref({ ...base, url: 'https://github.com/x' } as never)).toBe('https://github.com/x');
+  });
+});
+
+describe('groupProjects', () => {
+  const p = (title: string, category: 'design' | 'development' | 'games') => ({ title, kind: 'Web', description: 'x', category }) as Project;
+  const list = [p('Dev A', 'development'), p('Design A', 'design'), p('Game A', 'games'), p('Design B', 'design')];
+
+  it('numbers by site.toml order by default', () => {
+    expect(groupProjects(list)[0].items.map((x) => x.n)).toEqual(['02', '04']);
+  });
+
+  it('numbers in page order for the recruiter view', () => {
+    const numbers = groupProjects(list, true).flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`));
+    expect(numbers).toEqual(['01 Design A', '02 Design B', '03 Dev A', '04 Game A']);
   });
 });

@@ -773,6 +773,24 @@
             "minLength": 1,
             "title": "Headline"
           },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role",
+            "description": "The one role to sell first, shown above the headline in the recruiter view."
+          },
+          "pitch": {
+            "type": "string",
+            "title": "Pitch",
+            "description": "One or two sentences under the headline in the recruiter view: years, stack, clearance.",
+            "default": ""
+          },
           "headline_highlights": {
             "items": {
               "type": "string"

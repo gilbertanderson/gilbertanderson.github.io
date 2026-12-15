@@ -16,7 +16,8 @@ export default function Section({ id, title, n, action, children }: Props) {
   return (
     <Box component="section" id={id} aria-labelledby={`${id}-h`} sx={{ position: 'relative', borderTop: 1, borderColor: 'divider', scrollMarginTop: '60px' }}>
       <Wrap sx={{ py: { xs: 8, md: 12 }, display: 'flex', flexWrap: 'wrap', gap: '32px 48px' }}>
-        <Reveal sx={{ flex: '0 0 220px' }}>
+        {/* Wide enough for "Experience" at full size, so long titles never break mid-word. */}
+        <Reveal sx={{ flex: '0 0 260px' }}>
           <Box sx={{ position: { md: 'sticky' }, top: { md: 96 } }}>
             <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'primary.main', mb: 1.25, display: 'flex', alignItems: 'center', gap: 1 }}>
               <Box component="span" aria-hidden="true" sx={{ width: 24, height: '1.5px', bgcolor: 'primary.main' }} />
