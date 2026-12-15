@@ -53,7 +53,6 @@ demos = [
 ]
 image = "/projects/foundframe.jpg"
 slug = "foundframe"
-featured = true
 summary = "Event photos that find the people in them: private guest galleries, filled by face matching that runs on the guest's own device."
 
 [projects.case_study]
@@ -187,6 +186,8 @@ demos = [
 ]
 image = "/projects/sightline-xr.jpg"
 slug = "bucketseat"
+# Featured work shows only what Gilbert is working on now.
+featured = true
 summary = "Step into any seat before you book it: a WebXR seat-booking prototype for PC VR and the browser."
 
 [projects.case_study]
@@ -285,7 +286,6 @@ demos = [
 category = "design"
 image = "/projects/firstpass.jpg"
 slug = "firstpass"
-featured = true
 summary = "Agents prepare the pull request (summary, tests and security scan) and a person approves it. LangGraph on Claude."
 
 [projects.case_study]
@@ -511,7 +511,6 @@ demos = [
 link_label = "View the code"
 image = "/projects/reignpropertyholdings.jpg"
 slug = "reignpropertyholdings"
-featured = true
 summary = "A renter-first redesign of a New Orleans rental company's live site, on my design system, with a crown logo that turns into an R in 3D."
 
 [projects.case_study]
