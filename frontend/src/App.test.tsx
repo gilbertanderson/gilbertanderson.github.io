@@ -62,6 +62,8 @@ describe('App', () => {
     expect(document.documentElement).toHaveAttribute('data-mui-color-scheme', toDark ? 'dark' : 'light');
   });
 
+  // Design rule (see src/design/README.md, "Header"): the theme toggle lives in the sticky header at
+  // every width and never moves into the chapter menu. PR 188 moved it on phones; Gilbert reverted that.
   it('keeps the theme toggle in the header on phones', async () => {
     const original = window.matchMedia;
     window.matchMedia = (query: string) =>
@@ -77,8 +79,12 @@ describe('App', () => {
       }) as MediaQueryList;
     try {
       renderApp();
+      const user = userEvent.setup();
       const nav = screen.getByRole('navigation', { name: 'Main' });
       expect(within(nav).getByRole('button', { name: /switch to (light|dark) mode/i })).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: /open the chapter menu/i }));
+      const menu = await screen.findByRole('presentation');
+      expect(within(menu).queryByRole('button', { name: /switch to (light|dark) mode/i })).toBeNull();
     } finally {
       window.matchMedia = original;
     }

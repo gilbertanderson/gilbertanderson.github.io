@@ -85,6 +85,34 @@ for (const mode of ["light", "dark"]) {
   });
 }
 
+// Design rule (src/design/README.md, "Header and intro"): the theme toggle sits in the sticky header
+// at every width, never only in the chapter menu, and there is no Skip intro button over the tunnel.
+// PR 188 changed both; Gilbert reverted them. Motion is left on, since the old button only showed with it.
+for (const width of [320, 375, 768, 1280]) {
+  test(`Live site at ${width}px: theme toggle in the header, no Skip intro button`, async (t) => {
+    if (!srv.siteBuilt) return t.skip("site not built");
+    const ctx = await browser.newContext({ viewport: { width, height: 800 }, colorScheme: "light" });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+    const page = await ctx.newPage();
+    try {
+      await page.goto(`${srv.base}/`);
+      const nav = page.getByRole("navigation", { name: "Main" });
+      const toggle = nav.getByRole("button", { name: /Switch to (light|dark) mode/ });
+      await toggle.waitFor({ state: "visible" });
+      const box = await toggle.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, `toggle fits in the ${width}px bar`);
+      assert.ok(box.width >= tokens.size.touch.$value.value, `toggle is ${box.width}px wide`);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, "no sideways scroll");
+      await page.waitForTimeout(800);
+      assert.equal(await page.getByText(/skip intro/i).count(), 0, "no Skip intro control");
+      await page.getByRole("button", { name: /open the chapter menu/i }).click();
+      const menu = page.locator('[aria-label="Chapters"]');
+      await menu.getByRole("button", { name: /close the chapter menu/i }).waitFor();
+      assert.equal(await menu.getByRole("button", { name: /Switch to (light|dark) mode/ }).count(), 0, "theme toggle is not moved into the menu");
+    } finally { await ctx.close(); }
+  });
+}
+
 test("The live site's hero Resume control matches its link story", async (t) => {
   if (!srv.siteBuilt) return t.skip("site not built");
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
