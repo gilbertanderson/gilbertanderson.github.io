@@ -137,3 +137,15 @@ def test_llms_txt_maps_the_site(content):
         if p.case_study and p.slug:
             assert f"https://gilbertanderson.com/work/{p.slug}/" in text
     assert content.experience[0].company in text
+
+
+def test_hire_page_has_role_resume_contact_and_featured_work(content):
+    from scripts.pages import render_hire
+
+    html = render_hire(content)
+    assert content.site.role and content.site.role in html
+    assert 'name="robots" content="noindex"' in html  # a preview until it is linked from the home page
+    assert "Download resume" in html and "mailto:" in html
+    featured = [p for p in content.projects if p.featured]
+    assert featured and all(f"/work/{p.slug}/" in html for p in featured)
+    assert "<script src" not in html and 'type="module"' not in html  # plain HTML: no app bundle, no 3D

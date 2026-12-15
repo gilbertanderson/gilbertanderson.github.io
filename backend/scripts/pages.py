@@ -210,6 +210,134 @@ def render_case_study(content: SiteContent, project: Project, next_project: Proj
 """
 
 
+def _head(title: str, description: str, url: str, extra: str = "") -> str:
+    """The shared <head> of the static pages: fonts, theme, styles and link-preview basics."""
+    return f"""<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{E(title)}</title>
+<meta name="description" content="{E(description)}" />
+<link rel="canonical" href="{E(url)}" />
+<meta name="color-scheme" content="light dark" />
+{extra}
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>{THEME_SCRIPT}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+<style>{STYLE}{HIRE_STYLE}</style>"""
+
+
+HIRE_STYLE = """
+.hire .facts{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.hire .facts strong{font-size:28px}
+.hire h3{font:600 22px/1.25 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.cards>li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.cards p{margin:0 0 10px;color:var(--mut);font-size:16px}
+.cards .figs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:14px;color:var(--mut)}
+.cards .figs b{font:500 15px "IBM Plex Mono",monospace;color:var(--fg)}
+.now{list-style:none;padding:0;margin:0}.now li{padding:10px 0;border-top:1px solid var(--line)}.now li:first-child{border-top:0}
+.now small{display:block;font:500 13px "IBM Plex Mono",monospace;color:var(--mut)}
+.creds{padding-left:22px;margin:0 0 16px}.creds li{margin-bottom:6px}
+"""
+
+
+def _current_roles(content: SiteContent) -> list[tuple[str, str, str]]:
+    """(title, company, period) for every role still marked Present, newest title of each company."""
+    out = []
+    for r in content.experience:
+        if "present" not in r.period.lower():
+            continue
+        title, period = (r.positions[0].title, r.positions[0].period) if r.positions else (r.title or "", r.period)
+        out.append((title, r.company, period))
+    return out
+
+
+def render_hire(content: SiteContent) -> str:
+    """A light one-page summary for recruiters at /hire/: role, pitch, resume and contact, the featured
+    work with its key figures, current roles, core skills and credentials. Plain HTML, no 3D, no app."""
+    site = content.site
+    base = str(site.url).rstrip("/")
+    url = f"{base}/hire/"
+    role = site.role or site.title.split(" | ")[-1]
+    title = f"{site.name}, {role} | Recruiter one-pager"
+    description = site.pitch or f"{site.name}, {role}."
+    linkedin = next((str(l.url) for l in content.links if "linkedin.com" in str(l.url)), None)
+
+    ctas = []
+    if site.resume_pdf or site.resume:
+        ctas.append(f'<a class="btn" href="{E(site.resume_pdf or site.resume)}" download>Download resume (PDF)</a>' if site.resume_pdf else f'<a class="btn" href="{E(site.resume)}" download>Download resume</a>')
+    if content.contact.email:
+        ctas.append(f'<a href="mailto:{E(content.contact.email)}">Email me</a>')
+    if linkedin:
+        ctas.append(f'<a href="{E(linkedin)}">LinkedIn ↗</a>')
+    ctas.append('<a href="/">Full portfolio</a>')
+
+    facts = (
+        '<ul class="facts" aria-label="At a glance">' + "".join(f"<li><strong>{E(s.value)}</strong><span>{E(s.label)}</span></li>" for s in content.stats) + "</ul>"
+        if content.stats
+        else ""
+    )
+    now = _current_roles(content)
+    now_html = (
+        '<section><h2>Right now</h2><ul class="now">' + "".join(f"<li><b>{E(t)}</b>, {E(c)}<small>{E(p)}</small></li>" for t, c, p in now) + "</ul></section>"
+        if now
+        else ""
+    )
+    featured = [p for p in content.projects if p.featured]
+    cards = []
+    for p in featured:
+        figs = "".join(f"<span><b>{E(f.value)}</b> {E(f.label)}</span>" for f in (p.case_study.facts[:2] if p.case_study else []))
+        links = []
+        if p.case_study and p.slug:
+            links.append(f'<a href="/work/{E(p.slug)}/">Read the case study</a>')
+        if p.demos:
+            links.append(f'<a href="{E(p.demos[0].url)}">{E(p.demos[0].label)}</a>')
+        cards.append(
+            f'<li><h3>{E(p.title)}</h3><p>{E(p.summary or p.description)}</p>'
+            + (f'<div class="figs">{figs}</div>' if figs else "")
+            + f'<div class="ctas" style="margin:0">{"".join(links)}</div></li>'
+        )
+    work_html = f'<section><h2>Featured work</h2><ul class="cards">{"".join(cards)}</ul></section>' if cards else ""
+    skills_html = (
+        '<section><h2>Core skills</h2><ul class="stack">' + "".join(f"<li>{E(s.name)}</li>" for s in content.core_skills) + "</ul></section>"
+        if content.core_skills
+        else ""
+    )
+    creds_html = "".join(
+        f'<section><h2>{E(g.group)}</h2><ul class="creds">{"".join(f"<li>{E(i)}</li>" for i in g.items)}</ul></section>' for g in content.credentials
+    )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+{_head(title, description, url, '<meta name="robots" content="noindex" />')}
+</head>
+<body class="hire">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="home" href="/">{E(site.name)}</a>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a>{THEME_TOGGLE}</nav>
+</header>
+<main id="main">
+  <p class="kicker">For recruiters and hiring managers</p>
+  <h1>{E(site.name)}</h1>
+  <p class="lede">{E(role)}</p>
+  {f"<p>{E(site.pitch)}</p>" if site.pitch else ""}
+  <div class="ctas">{"".join(ctas)}</div>
+  {facts}
+  {now_html}
+  {work_html}
+  {skills_html}
+  {creds_html}
+</main>
+<footer>© {E(site.name)}. The full story, every role and every project at <a href="/">{E(base.removeprefix("https://"))}</a>.</footer>
+<script>{TOGGLE_SCRIPT}</script>
+</body>
+</html>
+"""
+
+
 def case_study_pages(content: SiteContent) -> dict[str, str]:
     """slug -> HTML for every project with a case study, each linking to the next one."""
     projects = [p for p in content.projects if p.case_study and p.slug]

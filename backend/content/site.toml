@@ -1412,6 +1412,7 @@ points = [
   "FastAPI and Pydantic on the back end, with the content validated at build time.",
   "RTK Query hooks and types generated from FastAPI's OpenAPI schema, so API changes surface as type errors.",
   "Postgres-backed contact endpoint, with pytest, Vitest and MSW tests.",
+  "Storybook is the design system's single source of truth, and Playwright checks every story in light and dark mode, plus the live pages, the way a visitor sees them.",
   "GitHub Actions runs both test suites and deploys to GitHub Pages on every merge.",
   "Claude's large language models assisted with development, including code, tests and content, with every change reviewed before it shipped.",
 ]
