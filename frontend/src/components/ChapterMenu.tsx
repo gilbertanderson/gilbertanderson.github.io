@@ -6,7 +6,6 @@ import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import { CHAPTERS, EASE, goToChapter, prefersReducedMotion } from '../motion';
 import { mono, dur, shape } from '../theme';
-import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
 
 const TAGLINES: Record<string, string> = {
@@ -28,14 +27,13 @@ const MORE = [
   { id: 'questions', label: 'Q&A', tagline: 'In my own words' },
 ] as const;
 
-type Props = { open: boolean; active: number; onClose: () => void; /** When true, Preferences hosts the theme toggle (phones). */ showTheme?: boolean };
+type Props = { open: boolean; active: number; onClose: () => void };
 
 /**
  * A full-screen table of contents. It opens as a circle growing out of the menu button, then the
  * chapter titles rise in one after another. MUI's Modal traps focus and closes on Escape.
- * On phones the theme toggle lives here so the sticky bar stays Resume + Menu.
  */
-export default function ChapterMenu({ open, active, onClose, showTheme = false }: Props) {
+export default function ChapterMenu({ open, active, onClose }: Props) {
   const [mounted, setMounted] = useState(open);
   const [shown, setShown] = useState(false);
 
@@ -180,26 +178,6 @@ export default function ChapterMenu({ open, active, onClose, showTheme = false }
               ))}
             </Box>
           </Box>
-
-          {showTheme ? (
-            <Box
-              sx={{
-                display: 'flex',
-                mt: 'auto',
-                pt: 4,
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 2,
-                borderTop: 1,
-                borderColor: 'divider',
-              }}
-            >
-              <Typography sx={{ fontFamily: mono, fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary' }}>
-                Preferences
-              </Typography>
-              <ThemeToggle sx={{ borderColor: 'divider' }} />
-            </Box>
-          ) : null}
         </Wrap>
       </Box>
     </Modal>

@@ -65,7 +65,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       {/* The page color lives on <html> so the chapter glow can sit between it and the content. */}
       {/* Keyboard focus is scrolled clear of the sticky header and, when guided, the tour bar. */}
       <GlobalStyles styles={{ body: { backgroundColor: 'transparent' }, html: { scrollPaddingTop: '76px', scrollPaddingBottom: guided ? '100px' : '24px' }, '[tabindex="-1"]:focus': { outline: 'none' } }} />
-      <SkipLink href={intro ? '#top' : '#main'}>{intro ? 'Skip intro' : 'Skip to content'}</SkipLink>
+      <SkipLink href={intro ? '#top' : '#main'} />
       <ChapterTint active={active} />
       {background ?? <BlocksBackground />}
       <Header name={site.name} avatar={site.avatar} progress={progress} active={active} resume={site.resume} resumePdf={site.resume_pdf} />

@@ -55,7 +55,6 @@ describe('App', () => {
   it('toggles dark mode from the header', async () => {
     renderApp();
     const user = userEvent.setup();
-    // jsdom has no layout width; ThemeToggle stays in the sticky bar from sm up (xs uses the chapter menu).
     const toggle = screen.getByRole('button', { name: /switch to (light|dark) mode/i });
     const toDark = /dark/i.test(toggle.getAttribute('aria-label') ?? '');
     await user.click(toggle);
@@ -63,7 +62,9 @@ describe('App', () => {
     expect(document.documentElement).toHaveAttribute('data-mui-color-scheme', toDark ? 'dark' : 'light');
   });
 
-  it('moves the theme toggle into the chapter menu on phones', async () => {
+  // Design rule (see src/design/README.md, "Header"): the theme toggle lives in the sticky header at
+  // every width and never moves into the chapter menu. PR 188 moved it on phones; Gilbert reverted that.
+  it('keeps the theme toggle in the header on phones', async () => {
     const original = window.matchMedia;
     window.matchMedia = (query: string) =>
       ({
@@ -80,10 +81,10 @@ describe('App', () => {
       renderApp();
       const user = userEvent.setup();
       const nav = screen.getByRole('navigation', { name: 'Main' });
-      expect(within(nav).queryByRole('button', { name: /switch to (light|dark) mode/i })).toBeNull();
+      expect(within(nav).getByRole('button', { name: /switch to (light|dark) mode/i })).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /open the chapter menu/i }));
       const menu = await screen.findByRole('presentation');
-      expect(within(menu).getByRole('button', { name: /switch to (light|dark) mode/i })).toBeInTheDocument();
+      expect(within(menu).queryByRole('button', { name: /switch to (light|dark) mode/i })).toBeNull();
     } finally {
       window.matchMedia = original;
     }

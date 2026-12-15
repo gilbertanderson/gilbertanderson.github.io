@@ -1,42 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
-import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import { goToChapter, prefersReducedMotion } from '../motion';
-import { mono, shape } from '../theme';
+import { prefersReducedMotion } from '../motion';
+import { mono } from '../theme';
 
 type Props = { name: string; avatar?: string | null; tagline: string; projectCount: number };
-
-/** True once the profile has reached the reading line, so the Skip control can leave. */
-function usePastIntro() {
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    const measure = () => {
-      const top = document.getElementById('top');
-      setPast(!!top && top.getBoundingClientRect().top <= window.innerHeight * 0.45);
-    };
-    measure();
-    window.addEventListener('scroll', measure, { passive: true });
-    window.addEventListener('resize', measure);
-    return () => {
-      window.removeEventListener('scroll', measure);
-      window.removeEventListener('resize', measure);
-    };
-  }, []);
-  return past;
-}
 
 /**
  * The page opening: a tall section whose sticky title sits over the 3D tunnel of project screenshots
  * while you scroll through it. Decorative (the profile below says the same things as real content),
  * so it is hidden from screen readers. Until WebGL draws behind it, it keeps a solid dark background
- * so the white title stays readable. Pointer users get a Skip control; keyboard users use Skip intro.
+ * so the white title stays readable.
  */
 export default function TunnelIntro({ name, avatar, tagline, projectCount }: Props) {
   const [still] = useState(() => prefersReducedMotion());
-  const past = usePastIntro();
-  // Reduced motion: one viewport. Phones: shorter than desktop so the profile is one skip away.
+  // Reduced motion: one viewport. Phones: shorter than desktop.
   const height = still ? '100vh' : { xs: '130vh', md: '260vh' };
 
   return (
@@ -83,40 +62,6 @@ export default function TunnelIntro({ name, avatar, tagline, projectCount }: Pro
           </Box>
         </Box>
       </Box>
-      {/* Sibling of the decorative section so the control is not aria-hidden; keyboard users also have Skip intro. */}
-      {!still && !past ? (
-        <Box
-          sx={{
-            position: 'fixed',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            // Sit above the guided tour bar when it is also on screen.
-            bottom: 'calc(88px + env(safe-area-inset-bottom))',
-            zIndex: 1002,
-            '@media print': { display: 'none' },
-          }}
-        >
-          <ButtonBase
-            onClick={() => goToChapter('top')}
-            sx={{
-              minHeight: 44,
-              px: 2,
-              borderRadius: shape.sm,
-              fontFamily: mono,
-              fontSize: 12,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              color: '#F4F4F1',
-              bgcolor: 'rgba(5,6,8,0.72)',
-              border: '1px solid rgba(244,244,241,0.35)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-            }}
-          >
-            Skip intro
-          </ButtonBase>
-        </Box>
-      ) : null}
     </>
   );
 }
