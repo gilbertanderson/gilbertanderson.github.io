@@ -100,6 +100,8 @@ jobs:
           npm test
           node scripts/copy-xr-profiles.mjs
           npx vite build --base /bucketseat/ --outDir ../frontend/dist/bucketseat --emptyOutDir
+          # BucketSeat's own Storybook, so /bucketseat/storybook/ works (it 404ed before).
+          npx storybook build -o ../frontend/dist/bucketseat/storybook --quiet
       - name: Get the Terminal Guidance source
         uses: actions/checkout@v7
         with:

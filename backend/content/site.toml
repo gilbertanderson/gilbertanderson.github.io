@@ -184,6 +184,7 @@ description = "A seat-booking prototype built for PC VR that also runs in the br
 url = "https://github.com/gilbertanderson/sightline-xr"
 demos = [
   { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/bucketseat/" },
+  { label = "Open Storybook", hint = "Its components and tokens", url = "https://gilbertanderson.com/bucketseat/storybook/" },
 ]
 image = "/projects/sightline-xr.jpg"
 slug = "bucketseat"
