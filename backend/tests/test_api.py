@@ -94,3 +94,11 @@ def test_forwarded_mail_verifies_the_server_certificate(monkeypatch):
     context = smtp.return_value.__enter__.return_value.starttls.call_args.kwargs["context"]
     assert context.verify_mode == ssl.CERT_REQUIRED
     assert context.check_hostname
+
+
+def test_at_most_three_featured_projects():
+    data = load_content().model_dump(mode="json")
+    for p in data["projects"][:4]:
+        p["featured"] = True
+    with pytest.raises(ValidationError, match="at most three"):
+        SiteContent.model_validate(data)

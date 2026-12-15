@@ -150,6 +150,67 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
   );
 }
 
+/**
+ * The top projects in the recruiter view: a wide card each, with the case study's key figures, so a
+ * hiring manager sees what was built and how well before opening anything.
+ */
+function Featured({ label, items }: { label: string; items: Numbered[] }) {
+  if (!items.length) return null;
+  return (
+    <Box sx={{ mb: 8 }}>
+      <Typography
+        variant="h3"
+        component="h3"
+        sx={{ pb: 1.75, mb: 3.5, borderBottom: 1, borderColor: 'divider', fontFamily: mono, fontWeight: 500, fontSize: 13, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary' }}
+      >
+        {label}
+      </Typography>
+      <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: { xs: 6, md: 8 } }}>
+        {items.map(({ project: p, n }) => {
+          const study = caseStudyHref(p);
+          const facts = p.case_study?.facts?.slice(0, 3) ?? [];
+          return (
+            <Reveal
+              key={p.title}
+              component="li"
+              y={48}
+              scale={0.96}
+              sx={{ minWidth: 0, display: 'grid', gap: { xs: 2.5, md: 4 }, gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.1fr) minmax(0, 1fr)' }, alignItems: 'start' }}
+            >
+              <Thumb project={p} />
+              <Stack spacing={1.5}>
+                <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                  <Box component="span" sx={{ color: 'primary.main' }}>{p.kind}</Box>
+                  <Box component="span" sx={{ color: 'text.secondary' }}>{n}</Box>
+                </Stack>
+                <Typography variant="h4" component="h4" sx={{ fontSize: { xs: 24, sm: '2.25rem' } }}>{p.title}</Typography>
+                <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 15, sm: '1.0625rem' } }}>
+                  {p.case_study?.lede ?? p.summary ?? p.description}
+                </Typography>
+                {facts.length ? (
+                  <Box component="dl" sx={{ m: 0, pt: 1, display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', sm: `repeat(${facts.length}, minmax(0, 1fr))` } }}>
+                    {facts.map((f) => (
+                      <Box key={f.label} sx={{ borderTop: 1, borderColor: 'divider', pt: 1.25 }}>
+                        <Box component="dt" sx={{ fontFamily: mono, fontWeight: 500, fontSize: 22, color: 'text.primary', lineHeight: 1.2 }}>{f.value}</Box>
+                        <Box component="dd" sx={{ m: 0, mt: 0.5, fontSize: 14, color: 'text.secondary', lineHeight: 1.45 }}>{f.label}</Box>
+                      </Box>
+                    ))}
+                  </Box>
+                ) : null}
+                <Stack direction="row" useFlexGap sx={{ flexWrap: 'wrap', gap: '4px 24px', pt: 1 }}>
+                  {study ? <TextLink href={study} aria-label={`Read the case study: ${p.title}`}>Read the case study</TextLink> : null}
+                  {p.demos?.length ? <ChoiceMenu label="Try it" ariaLabel={`Try it: ${p.title}`} choices={demoChoices(p)} /> : null}
+                  {p.url ? <TextLink href={p.url} external>{p.link_label ?? 'View on GitHub'}</TextLink> : null}
+                </Stack>
+              </Stack>
+            </Reveal>
+          );
+        })}
+      </Box>
+    </Box>
+  );
+}
+
 /** The case study and the write-up share one "Read more" menu, like "Try it" and "Resume". With only one of them it stays a plain link. */
 function ReadLinks({ project: p }: { project: Project }) {
   const study = caseStudyHref(p);
@@ -187,11 +248,17 @@ const GROUPS = [
  * Projects split into their groups and numbered. By default a number follows the project's place in
  * site.toml; with `inOrder` the numbers follow the order on the page, so the first card shown is 01.
  */
-export function groupProjects(projects: Project[], inOrder = false): { label: string; items: Numbered[] }[] {
+export function groupProjects(projects: Project[], inOrder = false): { label: string; items: Numbered[]; featured?: boolean }[] {
   const pad = (i: number) => String(i + 1).padStart(2, '0');
   const sourceNumbered = projects.map((project, i) => ({ project, n: pad(i) }));
-  const groups = GROUPS.map((g) => ({ label: g.label, items: sourceNumbered.filter((x) => g.test(x.project)) }));
-  if (!inOrder) return groups;
+  if (!inOrder) return GROUPS.map((g) => ({ label: g.label, items: sourceNumbered.filter((x) => g.test(x.project)) }));
+  // The recruiter view leads with the featured projects, and the groups below leave them out.
+  const featured = sourceNumbered.filter((x) => x.project.featured);
+  const rest = sourceNumbered.filter((x) => !x.project.featured);
+  const groups = [
+    ...(featured.length ? [{ label: 'Featured work', items: featured, featured: true }] : []),
+    ...GROUPS.map((g) => ({ label: g.label, items: rest.filter((x) => g.test(x.project)) })),
+  ];
   let i = 0;
   return groups.map((g) => ({ ...g, items: g.items.map((x) => ({ ...x, n: pad(i++) })) }));
 }
@@ -213,9 +280,9 @@ export default function Projects({ projects, recruiter = false }: { projects: Pr
   );
   return (
     <Section id="work" title="Projects" n="Chapter 01" action={toggle}>
-      {groupProjects(projects, recruiter).map((g) => (
-        <Group key={g.label} label={g.label} layout={layout} items={g.items} />
-      ))}
+      {groupProjects(projects, recruiter).map((g) =>
+        g.featured ? <Featured key={g.label} label={g.label} items={g.items} /> : <Group key={g.label} label={g.label} layout={layout} items={g.items} />,
+      )}
     </Section>
   );
 }

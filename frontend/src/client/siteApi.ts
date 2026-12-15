@@ -103,6 +103,8 @@ export type Project = {
   /** One line for the card; the full description moves to the case study. */
   summary?: string | null;
   case_study?: CaseStudy | null;
+  /** One of the top three, shown first with its key figures in the recruiter view. */
+  featured?: boolean;
 };
 export type Position = {
   title: string;
