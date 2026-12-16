@@ -10,6 +10,8 @@
     "build:preview": "tsc --noEmit && FF_BASE=./ FF_OUT=dist-preview vite build",
     "preview": "vite preview",
     "placeholders": "python3 scripts/make-placeholders.py",
+    "wasm": "bash scripts/build-wasm.sh",
+    "bench:facematch": "node bench/facematch.mjs",
     "design2code": "node ../design-sync/sync.mjs foundframe",
     "design2code:check": "node ../design-sync/sync.mjs foundframe --check",
     "storybook": "storybook dev -p 6006",

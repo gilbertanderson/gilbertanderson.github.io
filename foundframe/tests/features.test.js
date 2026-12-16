@@ -255,8 +255,8 @@ test("a gallery open in one tab updates when the studio changes something in ano
   await studio.context().close();
 });
 
-test("face matching finds Gilbert in his real photos by comparing them with his selfie", async () => {
-  const page = await openApp(browser, srv.base, { hash: "#/studio" });
+/** Waits for matching to finish in the studio, then checks who was found (shared by the WebAssembly and JavaScript runs). */
+async function expectGilbertMatched(page) {
   await page.locator(".match-bar", { hasText: "Real photos are checked" }).waitFor({ timeout: 180000 });
   const real = manifest.photos.map((p, i) => ({ ...p, n: i + 1 })).filter(p => p.checkFaces);
   const names = await page.locator(".sheet .frame").evaluateAll(els => els.map(e => e.querySelector(".frame-open img")?.alt || ""));
@@ -277,8 +277,25 @@ test("face matching finds Gilbert in his real photos by comparing them with his 
   await page.locator(".g-grid button").first().click();
   await page.getByRole("button", { name: "Show where I am" }).click();
   assert.equal(await page.locator(".finder").count(), 1);
+}
+
+test("face matching finds Gilbert in his real photos by comparing them with his selfie", async () => {
+  const page = await openApp(browser, srv.base, { hash: "#/studio" });
+  await expectGilbertMatched(page);
+  // The similarity math ran in the Rust/WebAssembly module.
+  assert.ok(page.requests.some(u => /\/assets\/facematch-[\w-]+\.wasm$/.test(u)), "the face-matching module should load");
   assert.deepEqual(page.errors, []);
   await page.context().close();
+});
+
+test("face matching gives the same result in JavaScript when the WebAssembly module can't load", async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  await ctx.route(/\/assets\/facematch-[\w-]+\.wasm$/, r => r.abort());
+  const page = await openApp(browser, srv.base, { hash: "#/studio", ctx });
+  await expectGilbertMatched(page);
+  // The blocked request is the only error allowed.
+  assert.deepEqual(page.errors.filter(e => !/ERR_FAILED|Failed to load resource/.test(e)), []);
+  await ctx.close();
 });
 
 test("a broken or guessed gallery link explains what to do", async () => {
