@@ -37,8 +37,8 @@ export default defineConfig({
   base: '/',
   build: {
     rollupOptions: {
-      // The site, StrikeWorks Studio at /strikeworks/, and the recruiter-view preview at /v4/, built from the same tokens and components.
-      input: { main: 'index.html', strikeworks: 'strikeworks/index.html', v4: 'v4/index.html' },
+      // The site, StrikeWorks Studio at /strikeworks/, and the 3D version at /3d/, built from the same tokens and components.
+      input: { main: 'index.html', strikeworks: 'strikeworks/index.html', threed: '3d/index.html' },
       output: {
         // Libraries change far less often than the content, so each gets its own long-cached file:
         // after a content update, returning visitors re-download only the small app chunk.

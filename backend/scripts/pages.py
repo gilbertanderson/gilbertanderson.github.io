@@ -311,7 +311,7 @@ def render_hire(content: SiteContent) -> str:
     return f"""<!doctype html>
 <html lang="en">
 <head>
-{_head(title, description, url, '<meta name="robots" content="noindex" />')}
+{_head(title, description, url)}
 </head>
 <body class="hire">
 <a class="skip" href="#main">Skip to content</a>
@@ -362,7 +362,7 @@ def sitemap_urls(content: SiteContent) -> list[str]:
 
 
 # Pages built from this repository that no project links to.
-EXTRA_PAGES = ["/strikeworks/"]
+EXTRA_PAGES = ["/strikeworks/", "/hire/"]
 
 
 def is_page(url: str) -> bool:

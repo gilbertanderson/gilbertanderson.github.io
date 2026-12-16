@@ -37,7 +37,7 @@ type Props = {
   /** The guided build: sections assemble as they are reached and a tour bar leads through them. */
   guided?: boolean;
   /**
-   * The recruiter view (previewed at /v4/): one clear role and pitch up top, projects numbered in page
+   * The recruiter view, now the home page: one clear role and pitch up top, projects numbered in page
    * order, a shorter Experience section, and only the header's progress bar instead of four indicators.
    */
   recruiter?: boolean;
