@@ -2,7 +2,7 @@
 // photo that hasn't been checked, and updates who's in it one photo at a time,
 // so open galleries fill up as photos are matched.
 
-import { findFaces, learnFrom, matchPeople } from './faces';
+import { findFaces, learnFrom, loadFaceMath, matchPeople } from './faces';
 import { loadDb, mutate } from './store';
 import { runUpscaling, upscalePending } from './upscale';
 
@@ -36,6 +36,7 @@ export function runMatching({ redo = false } = {}): Promise<void> {
     const photoJobs = db.photos.filter((p) => p.checkFaces && !upscalePending(p) && (redo || !p.faces));
     const total = guestJobs.length + photoJobs.length;
     if (!total) return;
+    await loadFaceMath();
     let done = 0;
     set({ running: true, done, total });
     try {
@@ -81,6 +82,7 @@ export function runMatching({ redo = false } = {}): Promise<void> {
 
 /** Match every checked photo again, e.g. after a guest opts in with a new selfie. */
 export async function rematchAll(): Promise<void> {
+  await loadFaceMath();
   await mutate((d) => {
     // Two passes: learn from strong matches, then match everything with what was learned.
     for (const p of d.photos) if (p.faces) { p.people = matchPeople(p, d.guests); learnFrom(p, d.guests); }

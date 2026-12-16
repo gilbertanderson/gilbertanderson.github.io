@@ -233,6 +233,14 @@ jobs:
           cache: npm
           cache-dependency-path: foundframe/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - name: Rust face-matching module (rust/facematch) passes its tests, lints clean and builds to WebAssembly with SIMD
+        working-directory: foundframe/rust/facematch
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo test --quiet
+          cargo fmt --check
+          RUSTFLAGS="-C target-feature=+simd128" cargo clippy --quiet --release --target wasm32-unknown-unknown -- -D warnings
+          RUSTFLAGS="-C target-feature=+simd128" cargo build --quiet --release --target wasm32-unknown-unknown
       - name: Type-check and build
         run: npm run build
       - name: design2code output is in sync with the shared tokens
