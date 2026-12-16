@@ -151,7 +151,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
 }
 
 /**
- * The top projects in the recruiter view: a wide card each, with the case study's key figures, so a
+ * The featured project, above the groups on the home page and in the recruiter view: a wide card each, with the case study's key figures, so a
  * hiring manager sees what was built and how well before opening anything.
  */
 /** "Dec 16, 2026" in Gilbert's time zone, so the date doesn't shift with the visitor's clock. A plain date stays as written. */
@@ -263,14 +263,15 @@ const GROUPS = [
 export function groupProjects(projects: Project[], inOrder = false): { label: string; items: Numbered[]; featured?: boolean }[] {
   const pad = (i: number) => String(i + 1).padStart(2, '0');
   const sourceNumbered = projects.map((project, i) => ({ project, n: pad(i) }));
-  if (!inOrder) return GROUPS.map((g) => ({ label: g.label, items: sourceNumbered.filter((x) => g.test(x.project)) }));
-  // The recruiter view leads with the featured projects, and the groups below leave them out.
+  // Both the 3D home page and the recruiter view lead with the featured project (the one with the
+  // latest update), and the groups below leave it out.
   const featured = sourceNumbered.filter((x) => x.project.featured);
   const rest = sourceNumbered.filter((x) => !x.project.featured);
   const groups = [
     ...(featured.length ? [{ label: 'Featured work', items: featured, featured: true }] : []),
     ...GROUPS.map((g) => ({ label: g.label, items: rest.filter((x) => g.test(x.project)) })),
   ];
+  if (!inOrder) return groups;
   let i = 0;
   return groups.map((g) => ({ ...g, items: g.items.map((x) => ({ ...x, n: pad(i++) })) }));
 }

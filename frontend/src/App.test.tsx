@@ -219,7 +219,9 @@ describe('App', () => {
   });
 });
 
-describe('Story navigation', () => {
+// Clicking through the full page in jsdom sat just under the 5s default; the Featured work card on the
+// home page tipped it over when the suite runs in parallel, so give it the contact form's room.
+describe('Story navigation', { timeout: 15000 }, () => {
   it('opens a chapter menu listing every chapter and closes it', async () => {
     renderApp();
     const user = userEvent.setup();
@@ -233,7 +235,7 @@ describe('Story navigation', () => {
     }
     await user.click(within(menu).getByRole('button', { name: /close the chapter menu/i }));
     // The menu plays its closing animation before it unmounts and the page is reachable again.
-    expect(await screen.findByRole('button', { name: /open the chapter menu/i }, { timeout: 2000 })).toHaveAttribute('aria-expanded', 'false');
+    expect(await screen.findByRole('button', { name: /open the chapter menu/i }, { timeout: 5000 })).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('gives every chapter a marker on the rail and the scrubber', () => {
@@ -319,7 +321,8 @@ describe('Project groups', () => {
     const work = screen.getByRole('region', { name: 'Projects' });
     const groups: Record<string, string> = { design: 'Design work', development: 'Development work', games: 'Game development' };
     for (const p of content.projects) {
-      const heading = within(work).getByText(groups[p.category ?? 'development']);
+      // The featured project (latest update) leads under its own heading and is left out of its group.
+      const heading = within(work).getByText(p.featured ? 'Featured work' : groups[p.category ?? 'development']);
       const group = heading.closest('[data-group]') ?? heading.parentElement!;
       expect(within(group as HTMLElement).getAllByText(p.title).length).toBeGreaterThan(0);
     }

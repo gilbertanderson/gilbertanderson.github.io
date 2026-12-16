@@ -41,6 +41,13 @@ describe('groupProjects', () => {
     expect(groups.flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`))).toEqual(['01 Dev B', '02 Design A', '03 Design B', '04 Dev A', '05 Game A']);
   });
 
+  it('leads the 3D home page with the featured project too, keeping site.toml numbers', () => {
+    const withFeatured = [...list, { ...p('Dev B', 'development'), featured: true } as Project];
+    const groups = groupProjects(withFeatured);
+    expect(groups[0]).toMatchObject({ label: 'Featured work', featured: true });
+    expect(groups.flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`))).toEqual(['05 Dev B', '02 Design A', '04 Design B', '01 Dev A', '03 Game A']);
+  });
+
   it('numbers in page order for the recruiter view', () => {
     const numbers = groupProjects(list, true).flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`));
     expect(numbers).toEqual(['01 Design A', '02 Design B', '03 Dev A', '04 Game A']);
