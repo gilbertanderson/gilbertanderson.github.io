@@ -5,6 +5,10 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # Rebuild daily so Featured work and /bucketseat/ pick up pushes to BucketSeat and its MCP server
+  # without a site commit (backend/scripts/repo_dates.py reads each repo's newest commit).
+  schedule:
+    - cron: '0 10 * * *'
 
 permissions:
   contents: read
@@ -52,6 +56,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - name: Export schema, regenerate client
+        env:
+          # Lets backend/scripts/repo_dates.py read each featured project's newest commit date.
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run gen
       - name: Generated client is up to date
         run: git diff --exit-code -- openapi.json src/client

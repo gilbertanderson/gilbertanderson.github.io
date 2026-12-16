@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from html import escape
 from zoneinfo import ZoneInfo
 
-from app.schemas import Project, SiteContent
+from app.schemas import Project, SiteContent, featured_projects
 
 E = lambda s: escape(str(s), quote=True)
 
@@ -295,7 +295,7 @@ def render_hire(content: SiteContent) -> str:
         if now
         else ""
     )
-    featured = [p for p in content.projects if p.featured]
+    featured = featured_projects(content.projects)
     cards = []
     for p in featured:
         figs = "".join(f"<span><b>{E(f.value)}</b> {E(f.label)}</span>" for f in (p.case_study.facts[:2] if p.case_study else []))

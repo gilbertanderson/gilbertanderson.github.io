@@ -90,11 +90,14 @@ class Project(Strict):
     case_study: CaseStudy | None = None
     updated: datetime | date | None = Field(
         default=None,
-        description="When the project last shipped a change (its latest merged PR). The newest one is featured on the home page.",
+        description=(
+            "When the project last shipped a change (its latest merged PR). Projects that carry a date compete for Featured work: "
+            "the newest three are featured, newest first. The site build moves it forward to the repo's latest commit (scripts/repo_dates.py)."
+        ),
     )
     featured: bool = Field(
         default=False,
-        description="Set automatically, never by hand: true only for the project with the newest `updated`, shown first as Featured work.",
+        description="Set automatically, never by hand: true for the (up to) three projects with the newest `updated`, shown first as Featured work, newest first.",
     )
 
     @model_validator(mode="after")
@@ -249,18 +252,34 @@ class SiteContent(Strict):
         dupes = sorted({s for s in slugs if slugs.count(s) > 1})
         if dupes:
             raise ValueError(f"project slugs must be unique: {', '.join(dupes)}")
-        # Featured work is the one project with the latest update; ties go to the one listed first.
-        def when(p: "Project") -> datetime:
-            u = p.updated
-            if isinstance(u, datetime):
-                return u if u.tzinfo else u.replace(tzinfo=timezone.utc)
-            return datetime(u.year, u.month, u.day, tzinfo=timezone.utc)
-
-        dated = [p for p in self.projects if p.updated]
-        latest = max(dated, key=when) if dated else None
-        for p in self.projects:
-            p.featured = p is latest
+        mark_featured(self.projects)
         return self
+
+
+FEATURED_COUNT = 3
+
+
+def updated_at(p: Project) -> datetime | None:
+    """A project's `updated` as an aware datetime (a plain date counts as midnight UTC)."""
+    u = p.updated
+    if u is None:
+        return None
+    if isinstance(u, datetime):
+        return u if u.tzinfo else u.replace(tzinfo=timezone.utc)
+    return datetime(u.year, u.month, u.day, tzinfo=timezone.utc)
+
+
+def featured_projects(projects: list[Project]) -> list[Project]:
+    """Featured work: the newest `FEATURED_COUNT` dated projects, newest first; ties keep site.toml order."""
+    dated = [p for p in projects if p.updated]
+    return sorted(dated, key=lambda p: updated_at(p), reverse=True)[:FEATURED_COUNT]
+
+
+def mark_featured(projects: list[Project]) -> None:
+    """Set `featured` from the dates alone, so a flag set by hand in site.toml never sticks."""
+    chosen = {id(p) for p in featured_projects(projects)}
+    for p in projects:
+        p.featured = id(p) in chosen
 
 
 class ContactMessage(Strict):

@@ -54,7 +54,8 @@ demos = [
 image = "/projects/foundframe.jpg"
 slug = "foundframe"
 summary = "Event photos that find the people in them, with face matching in Rust/WebAssembly and diffusion upscaling that both run on the guest's own device."
-# The latest merged PR (208, Rust/WebAssembly face matching). The newest project here is featured on the home page.
+# Latest merged PR (208, Rust/WebAssembly face matching). Projects with a date compete for Featured work (newest
+# three); the build moves this forward to the newest commit in foundframe/ (backend/scripts/repo_dates.py).
 updated = 2026-12-16T07:38:31Z
 
 [projects.case_study]
@@ -200,7 +201,7 @@ summary = "Scan a grocery barcode and see whether it fits your diet, with every 
 [[projects]]
 title = "BucketSeat"
 kind = "WebXR app"
-description = "A showtime finder that saves the 3D for the moment it matters. Search movies, concerts and theater across Alamo Drafthouse, AMC, Cinemark, Ticketmaster and SeatGeek in one list, with live availability, a date strip that shows which nights are filling fast and a map, then pick a seat on a plain 2D seat map. Only once you've picked a seat does the 3D open: a first-person view from that exact seat in a detailed cinema, or a full-scale concert hall you can step into in VR or mixed reality on Meta Quest. Booking hands off to the provider. Built with React, MUI, React Three Fiber and WebXR on a design system that syncs from Figma, with its own Storybook."
+description = "A showtime finder that saves the 3D for the moment it matters. Search movies, concerts and theater across Alamo Drafthouse, AMC, Cinemark, Ticketmaster and SeatGeek in one list, with live availability, a date strip that shows which nights are filling fast and a map, then pick a seat on a plain 2D seat map. Only once you've picked a seat does the 3D open: a first-person view from that exact seat in a detailed cinema, or a full-scale concert hall you can step into in VR or mixed reality on Meta Quest. Booking hands off to the provider. A Live Seat Lookup connects to BucketSeat MCP, its own read-only MCP server, to pull a real seat map from a ticketing page you already have open, even from a Quest headset. Built with React, MUI, React Three Fiber and WebXR on a design system that syncs from Figma, with its own Storybook."
 url = "https://github.com/gilbertanderson/bucketseat"
 demos = [
   { label = "Open it", hint = "Desktop, phone or Meta Quest", url = "https://gilbertanderson.com/bucketseat/" },
@@ -209,8 +210,9 @@ demos = [
 image = "/projects/bucketseat.jpg"
 slug = "bucketseat"
 summary = "Find a showtime in plain 2D, pick a seat, then step into it in 3D, VR or mixed reality before you book."
-# The latest merged PR in the bucketseat repo (10). The newest project here is featured on the home page.
-updated = 2026-12-16T06:53:55Z
+# Latest merged PR in the bucketseat repo (12, the Live Seat Lookup that talks to BucketSeat MCP). The build moves
+# this forward to the repo's newest commit, so Featured work follows real pushes (backend/scripts/repo_dates.py).
+updated = 2026-12-16T11:39:43Z
 
 [projects.case_study]
 lede = "BucketSeat helps you find a showtime with good seats left and then lets you sit in the seat before you book it. The first version opened straight into 3D, so I rebuilt it around a simple finder, and the 3D, VR and mixed reality views now open only once you've picked a seat."
@@ -229,6 +231,7 @@ stack = [
     "Zustand",
     "Hono",
     "Gemini API",
+    "MCP",
     "Storybook",
     "Figma",
     "Playwright",
@@ -264,12 +267,76 @@ Behind the finder there's a small Hono server with adapters for Alamo Drafthouse
 Every result says where it came from and how fresh it is, and anything that's an estimate is labeled as one. The demo on this site runs on a snapshot of Austin showtimes, since GitHub Pages can't host the server."""
 
 [[projects.case_study.sections]]
+heading = "Live seat maps through its own MCP server"
+body = """
+The ticketing APIs only go so far, and the seat maps people actually look at live on Atom, Fandango, Ticketmaster and StubHub. So I built BucketSeat MCP, a separate Python MCP server, and gave BucketSeat a Live Seat Lookup that talks to it. Paste a ticketing link, or tap one of the seat-map tabs you already have open in Chrome, and the server reads that page's seat map, turns it into BucketSeat's own format and sends it back, so it opens in the same 2D map and 3D seat view as everything else.
+
+It's built to work from a Quest headset or Meta glasses with no typing. You start the server's bridge on your laptop, share it through a free Cloudflare tunnel and open BucketSeat with the tunnel address and a token in the link. BucketSeat saves the connection, takes the token back out of the address bar and shows your open ticketing tabs as one-tap buttons. Everything is read-only, and if a site puts up a CAPTCHA the lookup says so instead of trying to get around it."""
+
+[[projects.case_study.sections]]
 heading = "One design system, from Figma to Storybook"
 body = "BucketSeat shares this site's design tokens, which come from a Figma design system. My design2code tool turns them into light and dark CSS variables and an MUI theme, and CI fails if the generated files fall out of date, so the app, its Storybook and Figma all stay in step. The Storybook is published at /bucketseat/storybook/, and Playwright tests check the app on desktop, mobile and in VR."
 
 [[projects.case_study.sections]]
 heading = "Built for every kind of visitor"
 body = "The same flow works with a mouse, with touch on a phone and with Quest controllers or hands. The 3D panels follow a Meta Horizon OS style spatial HUD that can be hidden so the venue fills the screen, the seats are generated from a seeded script so every build is identical, and the controller and hand models ship with the app instead of loading from a CDN."
+
+[[projects]]
+title = "BucketSeat MCP"
+kind = "MCP server"
+description = "A Python Model Context Protocol (MCP) server that gives BucketSeat, and any MCP client like Claude Desktop or Cursor, live seat maps from Alamo Drafthouse, Atom Tickets, Fandango, Ticketmaster and StubHub. It reads a seat map three ways: straight from a provider's JSON API where there is one, by attaching to your own running Chrome over the DevTools protocol, or with a Playwright session that listens for the page's own seat-map data. Every result is normalized into BucketSeat's seat-map schema with strict Pydantic and JSON Schema contracts. It runs as a stdio or streamable HTTP MCP server, or as a small FastAPI bridge that BucketSeat calls from the browser. Viewer, pro and admin roles decide who can do what, daily call and cost budgets are kept in SQLite with an audit log, and each provider has its own cache, retries and circuit breaker. It's strictly read-only and reports a CAPTCHA instead of trying to get past it."
+url = "https://github.com/gilbertanderson/bucketseat-mcp"
+image = "/projects/bucketseatmcp.jpg"
+slug = "bucketseatmcp"
+summary = "A Python MCP server that pulls live seat maps from ticketing sites into BucketSeat and any MCP client, with roles, budgets and an audit log."
+# Newest commit in the bucketseat-mcp repo. The build moves this forward to the repo's newest commit
+# (backend/scripts/repo_dates.py), so Featured work follows real pushes.
+updated = 2026-12-16T10:49:26Z
+
+[projects.case_study]
+lede = "BucketSeat MCP is the server behind BucketSeat's Live Seat Lookup. It reads the live seat map from a ticketing page, turns it into BucketSeat's format and hands it back, to the app or to any AI assistant that speaks MCP, without ever doing more than reading."
+facts = [
+    { value = "8", label = "MCP tools, plus 2 resources with the JSON Schemas and supported sites" },
+    { value = "3", label = "ways to read a seat map: provider API, your own Chrome, or a Playwright session" },
+    { value = "3", label = "roles (viewer, pro, admin) with their own daily budgets" },
+]
+stack = [
+    "Python",
+    "MCP Python SDK",
+    "FastAPI",
+    "Pydantic",
+    "JSON Schema",
+    "Playwright",
+    "Chrome DevTools Protocol",
+    "httpx",
+    "SQLite",
+    "pytest",
+    "Cloudflare Tunnel",
+]
+
+[[projects.case_study.sections]]
+heading = "The problem"
+body = "BucketSeat could show me showtimes and estimate seats, but the real seat maps live behind the ticketing sites, and most of them don't have a public API for it. I wanted live seats in the app without scraping anyone hard, and I wanted the same lookup to be usable by an AI assistant, so it made sense to build it once as an MCP server instead of burying it in the app."
+
+[[projects.case_study.sections]]
+heading = "What it does"
+bullets = [
+    "inspect_live_seat_map reads a ticketing link and returns the seat map, a seat-quality summary and how much of the budget the call used.",
+    "find_best_seats returns the best block of side-by-side seats for your group, and get_seat_optics works out the viewing angle, neck tilt and distance for a single seat.",
+    "list_active_browser_tabs finds the Atom, Fandango, Alamo, Ticketmaster and StubHub seat maps you already have open in Chrome, and skips every other tab.",
+    "get_provider_health, get_budget_status, get_audit_log and reset_provider_circuit let me see what it's doing and recover a provider that's backed off.",
+]
+
+[[projects.case_study.sections]]
+heading = "Built to be safe to leave running"
+body = """
+Each caller gets a role. A viewer can only use cached results and direct APIs, pro adds live browser sessions, and only admin can attach to my own Chrome or reset a provider. Tokens are stored as SHA-256 hashes, and if I don't set any, the bridge prints a one-time admin token when it starts.
+
+Every call is counted against a daily budget for calls, browser sessions and estimated cost, per user and overall, and written to a SQLite audit log with the provider, how it was read and how long it took. Each provider has a short cache, retries with backoff and a circuit breaker that stops calling it after repeated failures, and requests can only go to the ticketing sites on its allowlist."""
+
+[[projects.case_study.sections]]
+heading = "From a headset, with no typing"
+body = "Typing a URL on a Quest is painful, so the bridge is set up for one tap. I start it on my laptop, share it through a free Cloudflare tunnel and open BucketSeat with the tunnel address and token in the link. BucketSeat saves them, removes the token from the address bar and shows my open ticketing tabs as buttons, so picking a seat map is a single tap, and the seats open in BucketSeat's 2D map and 3D view."
 
 [[projects]]
 title = "REST API Example"

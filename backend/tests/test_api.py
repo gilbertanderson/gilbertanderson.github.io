@@ -5,7 +5,7 @@ from sqlmodel import select
 from app.content import load_content
 from app.database import normalize_url
 from app.models import ContactSubmission
-from app.schemas import SiteContent
+from app.schemas import SiteContent, featured_projects
 
 
 def test_content_file_is_valid():
@@ -96,16 +96,19 @@ def test_forwarded_mail_verifies_the_server_certificate(monkeypatch):
     assert context.check_hostname
 
 
-def test_featured_work_is_the_one_project_with_the_latest_update():
+def test_featured_work_is_the_three_projects_with_the_latest_updates():
     content = load_content()
     featured = [p for p in content.projects if p.featured]
     dated = [p for p in content.projects if p.updated]
-    assert len(featured) == 1
+    assert len(featured) == min(3, len(dated))
+    # Gilbert's current work, newest first (Dec 16 2026): BucketSeat, then BucketSeat MCP, then FoundFrame.
+    assert [p.title for p in featured_projects(content.projects)] == ["BucketSeat", "BucketSeat MCP", "FoundFrame"]
     data = content.model_dump(mode="json")
-    # Hand-set flags are ignored, and a newer update moves the spotlight.
+    # Hand-set flags are ignored, and a newer update moves a project into the spotlight, first.
     for p in data["projects"]:
         p["featured"] = True
     data["projects"][-1]["updated"] = "2099-01-01"
     again = SiteContent.model_validate(data)
-    assert [p.title for p in again.projects if p.featured] == [data["projects"][-1]["title"]]
+    assert [p.title for p in featured_projects(again.projects)][0] == data["projects"][-1]["title"]
+    assert sum(p.featured for p in again.projects) == 3
     assert dated  # at least one project carries a date, so the home page always has featured work

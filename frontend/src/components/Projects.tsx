@@ -151,7 +151,7 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
 }
 
 /**
- * The featured project, above the groups on the home page and in the recruiter view: a wide card each, with the case study's key figures, so a
+ * The featured projects, above the groups on the home page and in the recruiter view: a wide card each, with the case study's key figures, so a
  * hiring manager sees what was built and how well before opening anything.
  */
 /** "Dec 16, 2026" in Gilbert's time zone, so the date doesn't shift with the visitor's clock. A plain date stays as written. */
@@ -263,9 +263,10 @@ const GROUPS = [
 export function groupProjects(projects: Project[], inOrder = false): { label: string; items: Numbered[]; featured?: boolean }[] {
   const pad = (i: number) => String(i + 1).padStart(2, '0');
   const sourceNumbered = projects.map((project, i) => ({ project, n: pad(i) }));
-  // Both the 3D home page and the recruiter view lead with the featured project (the one with the
-  // latest update), and the groups below leave it out.
-  const featured = sourceNumbered.filter((x) => x.project.featured);
+  // Both the 3D home page and the recruiter view lead with the featured projects (the three with the
+  // latest updates, newest first), and the groups below leave them out.
+  const time = (p: Project) => (p.updated ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(p.updated) ? `${p.updated}T00:00:00Z` : p.updated) : 0);
+  const featured = sourceNumbered.filter((x) => x.project.featured).sort((a, b) => time(b.project) - time(a.project));
   const rest = sourceNumbered.filter((x) => !x.project.featured);
   const groups = [
     ...(featured.length ? [{ label: 'Featured work', items: featured, featured: true }] : []),
