@@ -1304,7 +1304,7 @@ items = ["HTML", "CSS", "JavaScript", "Angular", "React", "Java", "Python", "Git
 
 [[tools]]
 group = "Other languages & frameworks"
-items = ["Go", "Vue", "C#", ".NET"]
+items = ["Go", "Rust", "Vue", "C#", ".NET"]
 
 [[tools]]
 group = "AI & LLM"
