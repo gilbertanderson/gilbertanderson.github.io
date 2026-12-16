@@ -29,19 +29,124 @@ function useInIntro() {
   return inIntro;
 }
 
+export type TourStop = { id: string; label: string; hue: string };
+
+/**
+ * The tour's stops: every chapter, plus Featured work, which sits inside the Work chapter but is a
+ * stop of its own so the tour doesn't jump straight past it. A stop is only kept when its section is
+ * on the page.
+ */
+export function tourStops(): TourStop[] {
+  const stops: TourStop[] = [];
+  for (const c of CHAPTERS) {
+    stops.push(c);
+    if (c.id === 'work') stops.push({ id: 'featured', label: 'Featured', hue: c.hue });
+  }
+  if (typeof document === 'undefined') return stops;
+  const present = stops.filter((s) => document.getElementById(s.id));
+  return present.length ? present : stops;
+}
+
+/** The tour stop being read, by the same rule as the chapters: its top has passed 40% of the screen. */
+function useTourStop() {
+  const [stops, setStops] = useState<TourStop[]>(() => tourStops());
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const list = tourStops();
+      setStops((prev) => (prev.map((s) => s.id).join() === list.map((s) => s.id).join() ? prev : list));
+      const line = window.innerHeight * 0.4;
+      let current = 0;
+      list.forEach((s, i) => {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= line) current = i;
+      });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY >= max - 2) current = list.length - 1;
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  return { stops, active };
+}
+
+/**
+ * True while the page is being moved by the tour's own buttons. The smooth scroll they start reads
+ * as "scrolling down", which used to hide the bar the moment Start the tour was pressed, and on a
+ * phone the reader had to scroll back up to get it back. It ends as soon as the reader scrolls by
+ * hand (touch, wheel or keys).
+ */
+function useTourDriving() {
+  const [driving, setDriving] = useState(false);
+  useEffect(() => {
+    if (!driving) return;
+    const stop = () => setDriving(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) stop();
+    };
+    window.addEventListener('touchmove', stop, { passive: true });
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [driving]);
+  return [driving, () => setDriving(true)] as const;
+}
+
+/** True for a moment after each scroll; the bar comes back once the reader stops scrolling. */
+function useScrolling(settle = 900) {
+  const [scrolling, setScrolling] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      setScrolling(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setScrolling(false), settle);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+    };
+  }, [settle]);
+  return scrolling;
+}
+
 /**
  * The tour guide: a bar along the bottom that says which part of the site is being built and takes
- * the reader to the next one. It never scrolls by itself. Like the story scrubber, it steps aside
- * while the reader scrolls down and returns on scroll-up or at the end of the page.
+ * the reader to the next one. It never scrolls by itself. It steps aside while the reader scrolls
+ * down by hand, and comes back on scroll-up, when they stop scrolling, and at the end of the page.
+ * It stays put while its own buttons move the page.
  */
-export default function TourGuide({ active }: { active: number }) {
+export default function TourGuide() {
   const inIntro = useInIntro();
   const down = useScrollingDown();
-  const last = CHAPTERS.length - 1;
-  const next = inIntro ? CHAPTERS[0] : CHAPTERS[active === last ? 0 : active + 1];
+  const scrolling = useScrolling();
+  const [driving, drive] = useTourDriving();
+  const { stops, active } = useTourStop();
+  const last = stops.length - 1;
+  const next = inIntro ? stops[0] : stops[active === last ? 0 : active + 1];
   const label = inIntro ? 'Start the tour' : active === last ? 'Back to top' : `Next: ${next.label}`;
-  // Stay put through the intro (Start the tour) and at the end; otherwise mirror StoryScrubber.
-  const visible = inIntro || !down || active === last;
+  const visible = inIntro || driving || !down || !scrolling || active === last;
+  const go = (id: string) => {
+    drive();
+    goToChapter(id);
+  };
 
   return (
     <Box
@@ -75,21 +180,21 @@ export default function TourGuide({ active }: { active: number }) {
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Typography aria-live="polite" sx={{ fontFamily: mono, fontSize: 11, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {/* The word "Building" goes on the narrowest screens, so the chapter name never runs into Back. */}
-          {inIntro ? 'Guided build' : <><Box component="span" sx={{ '@media (max-width:399.95px)': { display: 'none' } }}>Building </Box>{active + 1}/{CHAPTERS.length} · <Box component="span" sx={{ color: 'text.primary' }}>{CHAPTERS[active].label}</Box></>}
+          {inIntro ? 'Guided build' : <><Box component="span" sx={{ '@media (max-width:399.95px)': { display: 'none' } }}>Building </Box>{active + 1}/{stops.length} · <Box component="span" sx={{ color: 'text.primary' }}>{stops[active].label}</Box></>}
         </Typography>
         {/* One block per chapter, filled as the tour gets there. */}
         <Box aria-hidden="true" sx={{ display: 'flex', gap: '3px', mt: 0.75 }}>
-          {CHAPTERS.map((c, i) => (
+          {stops.map((c, i) => (
             <Box key={c.id} sx={{ flex: 1, height: 6, bgcolor: !inIntro && i <= active ? c.hue : 'action.selected' }} />
           ))}
         </Box>
       </Box>
       {!inIntro && active > 0 ? (
-        <Button size="small" color="inherit" onClick={() => goToChapter(CHAPTERS[active - 1].id)} sx={{ minWidth: 0 }}>
+        <Button size="small" color="inherit" onClick={() => go(stops[active - 1].id)} sx={{ minWidth: 0 }}>
           Back
         </Button>
       ) : null}
-      <Button size="small" variant="contained" onClick={() => goToChapter(next.id)} sx={{ whiteSpace: 'nowrap' }}>
+      <Button size="small" variant="contained" onClick={() => go(next.id)} sx={{ whiteSpace: 'nowrap' }}>
         {label}
       </Button>
     </Box>

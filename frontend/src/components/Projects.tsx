@@ -164,7 +164,8 @@ export function updatedLabel(updated: string): string {
 function Featured({ label, items }: { label: string; items: Numbered[] }) {
   if (!items.length) return null;
   return (
-    <Box sx={{ mb: 8 }}>
+    // id="featured" is a stop of its own on the home page's guided tour (TourGuide).
+    <Box id="featured" sx={{ mb: 8 }}>
       <Typography
         variant="h3"
         component="h3"
