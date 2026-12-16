@@ -4,7 +4,7 @@
   "description": "",
   "devDependencies": {
     "@storybook/html-vite": "10.1.0",
-    "storybook": "10.1.0",
+    "storybook": "10.6.10",
     "vite": "6.4.6"
   },
   "scripts": {
