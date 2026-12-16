@@ -2,7 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { useDb } from '@/lib/useDb';
 import { onSeedProgress, resetDemo } from '@/lib/store';
-import { runMatching } from '@/lib/matching';
+import { processPhotos } from '@/lib/matching';
 import { BRAND } from '@/brand';
 
 // Route-level code splitting: each screen is its own chunk.
@@ -46,9 +46,9 @@ function ScrollReset() {
 
 export default function App() {
   const { data, error, refetch } = useDb();
-  // New real photos and selfies get checked for faces in the background.
+  // Small added photos get upscaled, and new real photos and selfies checked for faces, in the background.
   useEffect(() => {
-    if (data) void runMatching();
+    if (data) void processPhotos();
   }, [data]);
   if (error) {
     return (

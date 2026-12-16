@@ -697,3 +697,4 @@ main:focus { outline: none; }
 .qr { flex: none; }
 .g-foot .reset { margin-top: 10px; }
 .g-foot .btn-quiet { color: var(--g-muted); padding-left: 0; }
+.frame-tag { margin-left: auto; margin-right: 6px; font-size: 0.75rem; font-weight: 600; color: var(--graphite-2); white-space: nowrap; }

@@ -17,7 +17,7 @@ test("the build ships a strict Content Security Policy", () => {
   const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1];
   assert.ok(csp, "CSP meta tag present");
   assert.match(csp, /default-src 'self'/);
-  assert.match(csp, /script-src 'self'(;|$)/, "no inline or remote scripts, no eval, no wasm");
+  assert.match(csp, /script-src 'self' 'wasm-unsafe-eval'(;|$)/, "no inline or remote scripts and no eval; WebAssembly only, for the on-device upscaler");
   assert.match(csp, /worker-src 'self'/, "the image worker comes from this site");
   assert.match(csp, /img-src 'self' data: blob:(;|$)/);
   assert.match(csp, /connect-src 'self'(;|$)/, "no fetches to other hosts");

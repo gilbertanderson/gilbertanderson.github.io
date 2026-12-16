@@ -44,12 +44,22 @@ interface StudioProps {
 }
 
 /** The studio's working contact sheet: open a frame, or circle it as a highlight for everyone. */
+/** A short note on a frame's diffusion upscaling, if it has any. */
+export function upscaleTag(p: PhotoRec): string | null {
+  const u = p.upscale;
+  if (!u) return null;
+  if (u.state === 'done') return `Upscaled ${Math.round((p.w / Math.max(1, u.from[0])) * 10) / 10}×`;
+  if (u.state === 'failed' || u.state === 'skipped') return 'Not upscaled';
+  return 'Upscaling…';
+}
+
 export function StudioSheet({ photos, names, justMarked, onOpen, onToggleHighlight }: StudioProps) {
   return (
     <ol className="sheet" aria-label="Frames">
       {photos.map((p, i) => {
         const who = p.people.map((x) => names.get(x.guestId) ?? 'Unknown guest');
-        const label = `Frame ${p.n}${who.length ? `: ${who.join(', ')}` : ', no one found'}${p.highlight ? ', highlight' : ''}`;
+        const up = upscaleTag(p);
+        const label = `Frame ${p.n}${who.length ? `: ${who.join(', ')}` : ', no one found'}${p.highlight ? ', highlight' : ''}${up ? `, ${up.toLowerCase()}` : ''}`;
         return (
           <li key={p.id} className={`frame ${p.highlight ? 'is-highlight' : ''}`}>
             <span className="frame-film">
@@ -72,6 +82,7 @@ export function StudioSheet({ photos, names, justMarked, onOpen, onToggleHighlig
                   <span className="frame-none">No one found</span>
                 )}
               </span>
+              {up && <span className="frame-tag" aria-hidden="true">{up}</span>}
               <button
                 type="button"
                 className="mark-btn"

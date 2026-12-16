@@ -1,0 +1,5 @@
+{
+  "note": "Test stand-in for the ResShift model: the same inputs and output, nearest-neighbour 4x.",
+  "parts": ["stub.onnx"],
+  "bytes": 288
+}
