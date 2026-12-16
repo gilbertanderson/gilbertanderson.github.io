@@ -113,6 +113,29 @@ for (const width of [320, 375, 768, 1280]) {
   });
 }
 
+// Fixed rule (AGENTS.md): the home page is the 3D site. PR 207 replaced it with the recruiter view
+// without Gilbert asking and was reverted. The built home page must open on the tunnel intro hero.
+test("The live site's home page opens on the 3D tunnel intro", async (t) => {
+  if (!srv.siteBuilt) return t.skip("site not built");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: "dark" });
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${srv.base}/`);
+    const intro = page.locator("section#intro");
+    await intro.waitFor({ state: "attached" });
+    const box = await intro.boundingBox();
+    assert.ok(box && box.y < 200 && box.height >= 900, `tunnel intro fills the top of the page (${JSON.stringify(box)})`);
+    const first = await page.evaluate(() => {
+      const intro = document.querySelector("section#intro"), top = document.querySelector("#top");
+      return !!(intro && top && intro.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    assert.ok(first, "tunnel intro comes before the profile (#top)");
+    assert.match(await intro.innerText(), /scroll to fly through|projects/i);
+    assert.equal(await page.getByText("One-page summary").count(), 0, "recruiter view is not the home page");
+  } finally { await ctx.close(); }
+});
+
 test("The live site's hero Resume control matches its link story", async (t) => {
   if (!srv.siteBuilt) return t.skip("site not built");
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
