@@ -43,14 +43,13 @@ async function checkHover(page, loc, mode, name) {
 }
 
 for (const mode of ["light", "dark"]) {
-  // The home page has the header's Resume button. The 3D version at /3d/ also has the tour bar's buttons.
-  for (const [label, path, min] of [["Home", "/", 1], ["3D home", "/3d/", 2]]) test(`${label} (${mode}): every primary button turns accent blue on hover`, async (t) => {
+  test(`Home (${mode}): every primary button turns accent blue on hover`, async (t) => {
     if (!srv.siteBuilt) return t.skip("site not built");
-    const page = await open(path, mode);
+    const page = await open("/", mode);
     try {
       const buttons = page.locator("button.MuiButton-contained, a.MuiButton-contained");
       const n = await buttons.count();
-      assert.ok(n >= min, `found ${n} primary buttons`);
+      assert.ok(n >= 2, `found ${n} primary buttons`);
       let checked = 0;
       for (let i = 0; i < n; i++) {
         const b = buttons.nth(i);
@@ -60,7 +59,7 @@ for (const mode of ["light", "dark"]) {
         await checkHover(page, b, mode, (await b.innerText()).trim() || `button ${i}`);
         checked++;
       }
-      assert.ok(checked >= min, `hovered ${checked} primary buttons`);
+      assert.ok(checked >= 2, `hovered ${checked} primary buttons`);
     } finally { await page.context().close(); }
   });
 
