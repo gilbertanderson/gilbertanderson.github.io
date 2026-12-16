@@ -145,6 +145,7 @@ export default function Profile({ site, links, credentials = [], recruiter = fal
           {/* Sticky nav owns the solid Resume CTA; hero keeps a demoted download path among the links. */}
           <ResumeMenu pdf={site.resume_pdf} docx={site.resume} label="Resume" look="link" />
           {recruiter && email ? <TextLink href={`mailto:${email}`}>Email me</TextLink> : null}
+          {recruiter ? <TextLink href="/hire/">One-page summary</TextLink> : null}
           {links.map((l) => (
             <TextLink key={l.label} href={l.url} external>{l.label}</TextLink>
           ))}

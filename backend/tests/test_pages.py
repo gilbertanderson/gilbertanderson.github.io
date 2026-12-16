@@ -144,7 +144,7 @@ def test_hire_page_has_role_resume_contact_and_featured_work(content):
 
     html = render_hire(content)
     assert content.site.role and content.site.role in html
-    assert 'name="robots" content="noindex"' in html  # a preview until it is linked from the home page
+    assert 'name="robots"' not in html  # public and in the sitemap since the recruiter view became the home page
     assert "Download resume" in html and "mailto:" in html
     featured = [p for p in content.projects if p.featured]
     assert featured and all(f"/work/{p.slug}/" in html for p in featured)
