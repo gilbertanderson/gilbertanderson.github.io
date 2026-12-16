@@ -9,7 +9,8 @@ import react from '@vitejs/plugin-react';
 // build time only, because Vite's dev server injects inline scripts.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  // WebAssembly (no eval) for ONNX Runtime, which runs the diffusion upscaler.
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

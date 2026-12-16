@@ -194,6 +194,55 @@ test("adding photos: real ones join the contact sheet, other files are turned aw
   await page.context().close();
 });
 
+/** The uploaded photo's record, read straight from the demo's database. */
+const uploaded = page => page.evaluate(() => new Promise(resolve => {
+  const open = indexedDB.open("foundframe");
+  open.onsuccess = () => open.result.transaction("kv").objectStore("kv").get("db").onsuccess = e => resolve(e.target.result.photos.find(p => p.source === "upload"));
+}));
+
+test("small added photos are upscaled 4x with diffusion, and the original is kept", async () => {
+  // Tests serve a stand-in model with the real one's inputs and output (nearest-neighbour 4x).
+  const page = await openApp(browser, srv.base, { hash: "#/studio" });
+  await page.locator("input[type=file]").setInputFiles(path.join(__dirname, "fixtures/small-192x128.jpg"));
+  await page.getByText("Added 1 photo. Upscaling it with diffusion first", { exact: false }).waitFor();
+  const n = manifest.photos.length + 1;
+  await page.locator(".sheet .frame", { hasText: "Upscaled 4×" }).waitFor({ timeout: 120000 });
+  await page.waitForFunction(() => !document.querySelector(".upscale-bar"));
+  const stored = await uploaded(page);
+  assert.equal(stored.upscale.state, "done");
+  assert.deepEqual(stored.upscale.from, [192, 128]);
+  assert.deepEqual([stored.w, stored.h], [768, 512]);
+  assert.match(stored.key, /\/photos\/upscaled\//);
+  assert.match(stored.upscale.originalKey, /\/photos\/original\//);
+  await page.getByRole("button", { name: `Open frame ${n}` }).click();
+  await page.getByText(/Upscaled with diffusion from 192 × 128 to 768 × 512, on your (GPU|CPU)/).waitFor();
+  await page.getByRole("button", { name: "Show the photo as added" }).click();
+  await page.getByText("Showing the photo as added, 192 × 128.").waitFor();
+  await photosReady(page);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+test("photos too big to gain from upscaling on this device are kept as added", async () => {
+  const page = await openApp(browser, srv.base, { hash: "#/studio" });
+  await page.locator("input[type=file]").setInputFiles({ name: "big.jpg", mimeType: "image/jpeg", buffer: fs.readFileSync(path.join(SEED, "frame-01.jpg")) });
+  await page.locator(".sheet .frame", { hasText: /Upscaled|Not upscaled/ }).last().waitFor({ timeout: 120000 });
+  const stored = await uploaded(page);
+  const gpu = await page.evaluate(async () => !!(navigator.gpu && await navigator.gpu.requestAdapter()));
+  if (gpu) {
+    assert.equal(stored.upscale.state, "done");
+    assert.deepEqual([stored.w, stored.h], [2400, 1600]);
+  } else {
+    // Without WebGPU the model works on a 192 px copy, which can't improve a 1200 px photo.
+    assert.equal(stored.upscale.state, "skipped");
+    assert.equal(stored.upscale.skipped, "no-webgpu");
+    assert.deepEqual([stored.w, stored.h], [1200, 800]);
+    assert.ok(!page.requests.some(u => u.includes("/models/resshift/")), "no model download when it wouldn't be used");
+  }
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
 test("a gallery open in one tab updates when the studio changes something in another", async () => {
   const studio = await openApp(browser, srv.base, { hash: "#/studio" });
   const href = await galleryHash(studio, srv.base, "Lena Park");

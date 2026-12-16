@@ -7,8 +7,12 @@ const { chromium } = require("playwright");
 
 const ROOT = path.resolve(process.env.FF_DIST || path.join(__dirname, "../dist"));
 const MOUNT = "/foundframe/";
+// The real upscaler model is added at deploy time. Tests serve a tiny stand-in with the same
+// inputs and output (FF_MODEL_DIR can point at the real parts instead).
+const MODEL_PATH = "models/resshift/";
+const MODEL_DIR = path.resolve(process.env.FF_MODEL_DIR || path.join(__dirname, "fixtures/upscaler"));
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
-  ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff" };
+  ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".wasm": "application/wasm" };
 
 function startServer() {
   if (!fs.existsSync(path.join(ROOT, "index.html"))) throw new Error(`No build at ${ROOT}. Run "npm run build" in foundframe/ first.`);
@@ -17,8 +21,9 @@ function startServer() {
       const url = decodeURIComponent(new URL(req.url, "http://x").pathname);
       if (!url.startsWith(MOUNT)) { res.writeHead(404); return res.end("Not found"); }
       const rel = url.slice(MOUNT.length);
-      const file = path.join(ROOT, rel === "" ? "index.html" : rel);
-      if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("Not found"); }
+      const [dir, sub] = rel.startsWith(MODEL_PATH) ? [MODEL_DIR, rel.slice(MODEL_PATH.length)] : [ROOT, rel];
+      const file = path.join(dir, sub === "" ? "index.html" : sub);
+      if (!file.startsWith(dir) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end("Not found"); }
       res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" });
       fs.createReadStream(file).pipe(res);
     });

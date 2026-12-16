@@ -75,6 +75,21 @@ export interface Photo {
   /** Highlights go to every guest's gallery. */
   highlight: boolean;
   source: 'seed' | 'upload';
+  /** Diffusion upscaling of a small added photo. When done, key, w and h (and every face box) are the upscaled file's, and originalKey is the file as added. */
+  upscale?: PhotoUpscale;
+}
+
+export interface PhotoUpscale {
+  state: 'queued' | 'running' | 'done' | 'skipped' | 'failed';
+  /** Why it was skipped. */
+  skipped?: 'no-webgpu' | 'large';
+  /** Size of the photo as it was added. */
+  from: [number, number];
+  originalKey?: string;
+  /** Where the model ran, and how long it took. */
+  backend?: 'webgpu' | 'wasm';
+  ms?: number;
+  error?: string;
 }
 
 export interface Db {

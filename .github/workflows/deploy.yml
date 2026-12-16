@@ -88,6 +88,18 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           FF_OUT=../frontend/dist/foundframe npx vite build
+      - name: Get FoundFrame's diffusion upscaler model (ResShift, fp16 ONNX, kept on its own branch)
+        uses: actions/checkout@v7
+        with:
+          ref: foundframe-models
+          path: foundframe-models
+      - name: Add the upscaler model to the site at /foundframe/models/resshift/
+        working-directory: .
+        run: |
+          (cd foundframe-models/resshift && sha256sum -c SHA256SUMS)
+          mkdir -p frontend/dist/foundframe/models
+          cp -r foundframe-models/resshift frontend/dist/foundframe/models/resshift
+          rm frontend/dist/foundframe/models/resshift/SHA256SUMS
       - name: Get the BucketSeat source
         uses: actions/checkout@v7
         with:

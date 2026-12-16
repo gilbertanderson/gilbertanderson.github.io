@@ -4,6 +4,7 @@
 
 import { findFaces, learnFrom, matchPeople } from './faces';
 import { loadDb, mutate } from './store';
+import { runUpscaling, upscalePending } from './upscale';
 
 export interface MatchStatus {
   running: boolean;
@@ -32,7 +33,7 @@ export function runMatching({ redo = false } = {}): Promise<void> {
   running = (async () => {
     const db = await loadDb();
     const guestJobs = db.guests.filter((g) => g.selfieKey && (redo || !g.embedding));
-    const photoJobs = db.photos.filter((p) => p.checkFaces && (redo || !p.faces));
+    const photoJobs = db.photos.filter((p) => p.checkFaces && !upscalePending(p) && (redo || !p.faces));
     const total = guestJobs.length + photoJobs.length;
     if (!total) return;
     let done = 0;
@@ -85,4 +86,13 @@ export async function rematchAll(): Promise<void> {
     for (const p of d.photos) if (p.faces) { p.people = matchPeople(p, d.guests); learnFrom(p, d.guests); }
     for (const p of d.photos) if (p.faces) p.people = matchPeople(p, d.guests);
   });
+}
+
+/** Upscale small added photos first, then check faces, so matching sees the upscaled file. */
+export async function processPhotos(): Promise<void> {
+  const matching = runMatching();
+  await runUpscaling();
+  // Matching may have been busy when an upscaled photo finished: run it again for those.
+  await matching;
+  await runMatching();
 }
