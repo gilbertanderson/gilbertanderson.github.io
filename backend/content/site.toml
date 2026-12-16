@@ -45,7 +45,7 @@ url = "https://www.linkedin.com/in/gilbertanderson"
 [[projects]]
 title = "FoundFrame"
 kind = "Web app"
-description = "Event photos that find the people in them. The photographer's studio shows the night as a contact sheet, where circling a frame in grease pencil sends it to every guest as a highlight, and each guest gets a private, unguessable gallery link holding only the photos they're in. Face matching runs in the browser: a TensorFlow.js model in a Web Worker compares real photos with each guest's opt-in selfie, and their gallery fills in as the photos are checked. Guests sign up from a QR code: consent first, then a selfie from their own camera, checked and matched without leaving the device. Photos are drawn by a second worker that takes the same base64 JSON requests as the AWS Serverless Image Handler and caches them the way a CDN would. Covered by 32 automated feature, Section 508 and security tests."
+description = "Event photos that find the people in them. The photographer's studio shows the night as a contact sheet, where circling a frame in grease pencil sends it to every guest as a highlight, and each guest gets a private, unguessable gallery link holding only the photos they're in. Face matching runs in the browser: a TensorFlow.js model in a Web Worker turns faces into descriptions, and the math that compares them runs in Rust compiled to WebAssembly with SIMD, which made a full re-match 10.8 times faster. Small photos the studio adds are upscaled 4x first by ResShift, a diffusion model that runs on the device with ONNX Runtime Web and WebGPU, so nothing leaves the browser. Guests sign up from a QR code: consent first, then a selfie from their own camera. Covered by 40 automated feature, Section 508 and security tests, plus Rust tests in CI."
 url = "https://github.com/gilbertanderson/gilbertanderson.github.io/tree/master/foundframe"
 link_label = "View the code"
 demos = [
@@ -53,19 +53,26 @@ demos = [
 ]
 image = "/projects/foundframe.jpg"
 slug = "foundframe"
-summary = "Event photos that find the people in them: private guest galleries, filled by face matching that runs on the guest's own device."
+summary = "Event photos that find the people in them, with face matching in Rust/WebAssembly and diffusion upscaling that both run on the guest's own device."
+# The latest merged PR (208, Rust/WebAssembly face matching). The newest project here is featured on the home page.
+updated = 2026-12-16T07:38:31Z
 
 [projects.case_study]
-lede = "A photographer shoots the night, guests opt in with a selfie, and each guest gets a private gallery of only the photos they're in. I built it to find out how much of an event-photo service could run safely on the guest's own device."
+lede = "A photographer shoots the night, guests opt in with a selfie, and each guest gets a private gallery of only the photos they're in. I built it to find out how much of an event-photo service could run safely on the guest's own device, and lately that's grown to include a diffusion model and a small Rust module."
 facts = [
-    { value = "32", label = "automated feature, Section 508 and security tests" },
+    { value = "10.8x", label = "faster face matching in Rust/WebAssembly, 3.6 s down to 0.33 s" },
+    { value = "4x", label = "diffusion upscaling of small photos, run on the device" },
+    { value = "40", label = "automated feature, Section 508 and security tests" },
     { value = "160-bit", label = "secret in every private gallery link" },
-    { value = "On device", label = "selfie checks and face matching, in a Web Worker" },
 ]
 stack = [
     "React",
     "TypeScript",
     "Vite",
+    "Rust",
+    "WebAssembly (SIMD)",
+    "ONNX Runtime Web",
+    "WebGPU",
     "Web Workers",
     "TensorFlow.js (Human)",
     "OffscreenCanvas",
@@ -90,13 +97,27 @@ Guests join from a QR code at the event. The first screen asks for consent, and 
 Each guest's gallery is a private link holding a 160-bit secret. It shows only that guest's photos and the shared highlights, never anyone else's name, and any photo the studio adds is re-encoded so its location data never gets stored."""
 
 [[projects.case_study.sections]]
-heading = "Face matching in a worker"
-body = "Matching runs in a Web Worker so the page stays responsive while it works. I used Human, a TensorFlow.js library, with only its face detector and face description models loaded, running on WebGL with a CPU fallback."
+heading = "Face matching on the device"
+body = "Finding faces runs in a Web Worker so the page stays responsive while it works. I used Human, a TensorFlow.js library, with only its face detector and face description models loaded, running on WebGL with a CPU fallback."
 bullets = [
     "Every selfie and every real photo becomes a 1,024-number face description.",
     "Descriptions are compared by cosine similarity with a threshold of 0.5, and each face goes to its closest match.",
     "A guest's gallery fills in as the photos are checked, so there's no long wait up front.",
 ]
+
+[[projects.case_study.sections]]
+heading = "Moving the busiest loop to Rust"
+body = """
+Once matching worked, I went looking for the slowest part, and it turned out to be the comparison itself, since every new guest means checking their face against every face in every photo. For 200 guests and 500 photos that's about 2 billion multiply-adds, and it was happening one pair at a time in JavaScript on the main thread.
+
+I rewrote that loop in Rust and compiled it to WebAssembly with 128-bit SIMD, so the guests' faces are normalized once into a single matrix that stays in WebAssembly memory and each photo is scored against all of them in one call, four numbers at a time. The module is 18 KB with no imports, so it loads under the same strict Content Security Policy, and if it can't load the app falls back to a batched JavaScript version. On the benchmark I wrote for it, a full re-match went from 3,565 ms to 330 ms, which is 10.8 times faster, and the tests check that both versions pick exactly the same people with the same scores as the original code."""
+
+[[projects.case_study.sections]]
+heading = "Sharper photos with on-device diffusion"
+body = """
+Photos a studio adds are sometimes small, i.e. a quick export or a screenshot, and small faces are hard to match, so anything under 1,600 px on its long edge gets upscaled 4x before matching. I wanted to keep the promise that nothing leaves the browser, so instead of calling a hosted API I run ResShift, a diffusion model that only needs 4 denoising steps, as one ONNX graph in ONNX Runtime Web.
+
+It uses WebGPU where the browser has it and falls back to WebAssembly otherwise, working through the photo in overlapping 64 px tiles that are feathered back together so the seams don't show. The 376 MB model downloads once, in parts, and is kept in Cache Storage, and the original file is kept too so the studio can compare before and after. One thing worth knowing is that ResShift's license is non-commercial, which is fine for a portfolio demo but would need swapping out for a product."""
 
 [[projects.case_study.sections]]
 heading = "A studio that feels like a contact sheet"
@@ -111,7 +132,7 @@ body = "Images are requested the way the AWS Serverless Image Handler takes them
 
 [[projects.case_study.sections]]
 heading = "Testing"
-body = "32 Playwright and axe-core tests run against the production build and cover the features, Section 508 and security. The site's deploy workflow won't publish if any of them fail."
+body = "40 Playwright and axe-core tests run against the production build and cover the features, Section 508, security and the face matching itself. CI also runs the Rust crate's tests, rustfmt and clippy and checks that the WebAssembly still builds, and the site's deploy workflow won't publish if any of it fails."
 
 [[projects]]
 title = "The Club"
@@ -178,53 +199,77 @@ summary = "Scan a grocery barcode and see whether it fits your diet, with every 
 
 [[projects]]
 title = "BucketSeat"
-kind = "WebXR prototype"
-description = "A seat-booking prototype built for PC VR that also runs in the browser: pick one of 2,612 seats in a 3D concert hall, step into it to see your exact view, and watch a live broadcast from the stage before you book. Each seat gets a sightline score with a plain-language reason. Built with React Three Fiber, WebXR and TypeScript."
-url = "https://github.com/gilbertanderson/sightline-xr"
+kind = "WebXR app"
+description = "A showtime finder that saves the 3D for the moment it matters. Search movies, concerts and theater across Alamo Drafthouse, AMC, Cinemark, Ticketmaster and SeatGeek in one list, with live availability, a date strip that shows which nights are filling fast and a map, then pick a seat on a plain 2D seat map. Only once you've picked a seat does the 3D open: a first-person view from that exact seat in a detailed cinema, or a full-scale concert hall you can step into in VR or mixed reality on Meta Quest. Booking hands off to the provider. Built with React, MUI, React Three Fiber and WebXR on a design system that syncs from Figma, with its own Storybook."
+url = "https://github.com/gilbertanderson/bucketseat"
 demos = [
-  { label = "Open it", hint = "Desktop or PC VR", url = "https://gilbertanderson.com/bucketseat/" },
+  { label = "Open it", hint = "Desktop, phone or Meta Quest", url = "https://gilbertanderson.com/bucketseat/" },
   { label = "Open Storybook", hint = "Its components and tokens", url = "https://gilbertanderson.com/bucketseat/storybook/" },
 ]
-image = "/projects/sightline-xr.jpg"
+image = "/projects/bucketseat.jpg"
 slug = "bucketseat"
-# Featured work shows only what Gilbert is working on now.
-featured = true
-summary = "Step into any seat before you book it: a WebXR seat-booking prototype for PC VR and the browser."
+summary = "Find a showtime in plain 2D, pick a seat, then step into it in 3D, VR or mixed reality before you book."
+# The latest merged PR in the bucketseat repo (10). The newest project here is featured on the home page.
+updated = 2026-12-16T06:53:55Z
 
 [projects.case_study]
-lede = "BucketSeat lets you pick a seat in a 3D venue, step into it to see your exact view, and watch a live broadcast on the big screen while you decide. It's built for PC VR first, and it also runs in Quest's browser and in any ordinary browser."
+lede = "BucketSeat helps you find a showtime with good seats left and then lets you sit in the seat before you book it. The first version opened straight into 3D, so I rebuilt it around a simple finder, and the 3D, VR and mixed reality views now open only once you've picked a seat."
 facts = [
-    { value = "2,612", label = "seats in 12 sections of the concert hall" },
-    { value = "3", label = "venues: concert hall, basketball arena and football stadium" },
+    { value = "2D first", label = "find a showtime and a seat, then the 3D opens" },
+    { value = "6", label = "cinema and ticketing sources compared in one search" },
     { value = "0–100", label = "sightline score for every seat, with a plain-language reason" },
 ]
 stack = [
+    "React",
+    "TypeScript",
+    "MUI",
     "React Three Fiber",
     "three.js",
     "WebXR",
-    "TypeScript",
-    "Vite",
-    "Web Audio",
+    "Zustand",
+    "Hono",
+    "Gemini API",
+    "Storybook",
+    "Figma",
+    "Playwright",
+    "Vitest",
 ]
 
 [[projects.case_study.sections]]
 heading = "The problem"
-body = "Seat maps tell you where a seat is, but not what you'll actually see from it. I wanted to close that gap by letting people sit in the seat before they pay for it."
+body = "Seat maps tell you where a seat is, but not what you'll actually see from it, and finding a showtime that still has good seats usually means checking three or four sites. I wanted one place to answer both questions, i.e. when can I go and what will it look like from where I'm sitting."
+
+[[projects.case_study.sections]]
+heading = "Why the 3D comes second"
+body = """
+The first version dropped you straight into a 3D concert hall, which made a great first impression but got in the way of the thing most people actually came to do, which is find a time that works. So I rebuilt it the other way around, a lot like how Google Flights shows you the options before it asks you to pick a seat.
+
+Now the finder comes first, in plain 2D that loads fast and reads well on a phone, and the 3D is the reward at the end instead of the obstacle at the start."""
 
 [[projects.case_study.sections]]
 heading = "What it does"
-body = "There are three fictional venues: Larkspur Hall for concerts, Caprock Arena for basketball and Pecan Grove Stadium for football. The checkout takes no payment and issues a ticket marked as a demo."
 bullets = [
-    "Step into a seat: on desktop the camera glides to seated eye height, and in VR the view fades and you're sitting there at true scale.",
-    "The sightline score combines distance to the performers, how far off center the seat is, neck tilt, and how much of the stage is blocked by speaker stacks, the balcony rail or the overhang.",
-    "Virtual cameras inside the hall render a live broadcast (Wide, Close-up, Crowd and Your section), so there are no video files or stream rights to worry about.",
-    "Best available finds side-by-side seats for groups of two to six, and you can compare up to three pinned seats by flipping between their views.",
-    "Holds count down from ten minutes before a demo checkout.",
+    "One search across movies, concerts and theater, sorted and grouped by venue, with each time marked wide open, filling fast or almost gone, a date strip, a map view and a watchlist.",
+    "A 2D seat map for each showtime, where Best together finds side-by-side seats for your group.",
+    "Pick a seat and a 70/30 split opens: a first-person 3D view from that seat on most of the screen, with the 2D map docked beside it (or as a bottom sheet on a phone) so you can hop between seats and compare up to three.",
+    "Concerts open a full-scale 3D concert hall with a live broadcast on the big screen from virtual cameras, plus Enter VR and Enter MR for Meta Quest.",
+    "Every seat gets a sightline score from 0 to 100 with a one-line reason, and booking hands you off to the provider's own checkout.",
 ]
 
 [[projects.case_study.sections]]
+heading = "Live data without hammering anyone"
+body = """
+Behind the finder there's a small Hono server with adapters for Alamo Drafthouse, AMC, Ticketmaster and SeatGeek, plus Gemini with Google Search grounding to find concerts and shows the ticketing APIs miss, along with the sources it used. Each provider sits behind its own circuit breaker, so a 401, 403 or 429 backs it off for five minutes instead of retrying until it gets blocked, and results are cached and de-duplicated across sources.
+
+Every result says where it came from and how fresh it is, and anything that's an estimate is labeled as one. The demo on this site runs on a snapshot of Austin showtimes, since GitHub Pages can't host the server."""
+
+[[projects.case_study.sections]]
+heading = "One design system, from Figma to Storybook"
+body = "BucketSeat shares this site's design tokens, which come from a Figma design system. My design2code tool turns them into light and dark CSS variables and an MUI theme, and CI fails if the generated files fall out of date, so the app, its Storybook and Figma all stay in step. The Storybook is published at /bucketseat/storybook/, and Playwright tests check the app on desktop, mobile and in VR."
+
+[[projects.case_study.sections]]
 heading = "Built for every kind of visitor"
-body = "The same booking flow works with a mouse, with touch on a phone, where the panel becomes a bottom sheet, and with VR controllers or hands. Hide UI clears every panel so the hall fills the screen. The seats are generated from a seeded script, so every build is identical, and the controller and hand models ship with the app instead of loading from a CDN."
+body = "The same flow works with a mouse, with touch on a phone and with Quest controllers or hands. The 3D panels follow a Meta Horizon OS style spatial HUD that can be hidden so the venue fills the screen, the seats are generated from a seeded script so every build is identical, and the controller and hand models ship with the app instead of loading from a CDN."
 
 [[projects]]
 title = "REST API Example"

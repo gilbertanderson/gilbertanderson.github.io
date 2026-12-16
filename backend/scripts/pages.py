@@ -8,7 +8,9 @@ choice.
 
 import json
 import re
+from datetime import datetime, timezone
 from html import escape
+from zoneinfo import ZoneInfo
 
 from app.schemas import Project, SiteContent
 
@@ -72,6 +74,14 @@ THEME_TOGGLE = (
 )
 
 THEME_SCRIPT = """(function(){try{var s=localStorage.getItem('ga-color-mode');var l=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches;document.documentElement.setAttribute('data-mui-color-scheme',s==='dark'||(s!=='light'&&!l)?'dark':'light')}catch(e){}})();"""
+
+
+def _updated_label(updated) -> str:
+    """"Dec 16, 2026" in Gilbert's time zone (US Eastern), matching the home page's Featured work."""
+    if isinstance(updated, datetime):
+        u = updated if updated.tzinfo else updated.replace(tzinfo=timezone.utc)
+        updated = u.astimezone(ZoneInfo("America/New_York")).date()
+    return f"{updated:%b} {updated.day}, {updated.year}"
 
 
 def _paragraphs(body: str) -> str:
@@ -234,6 +244,7 @@ HIRE_STYLE = """
 .cards{list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .cards>li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
 .cards p{margin:0 0 10px;color:var(--mut);font-size:16px}
+.cards p.updated{margin:-6px 0 8px;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
 .cards .figs{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px;font-size:14px;color:var(--mut)}
 .cards .figs b{font:500 15px "IBM Plex Mono",monospace;color:var(--fg)}
 .now{list-style:none;padding:0;margin:0}.now li{padding:10px 0;border-top:1px solid var(--line)}.now li:first-child{border-top:0}
@@ -294,7 +305,9 @@ def render_hire(content: SiteContent) -> str:
         if p.demos:
             links.append(f'<a href="{E(p.demos[0].url)}">{E(p.demos[0].label)}</a>')
         cards.append(
-            f'<li><h3>{E(p.title)}</h3><p>{E(p.summary or p.description)}</p>'
+            f'<li><h3>{E(p.title)}</h3>'
+            + (f'<p class="updated">Latest update <time datetime="{E(p.updated.isoformat())}">{E(_updated_label(p.updated))}</time></p>' if p.updated else "")
+            + f'<p>{E(p.summary or p.description)}</p>'
             + (f'<div class="figs">{figs}</div>' if figs else "")
             + f'<div class="ctas" style="margin:0">{"".join(links)}</div></li>'
         )

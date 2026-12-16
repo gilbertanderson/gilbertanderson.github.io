@@ -103,7 +103,7 @@ jobs:
       - name: Get the BucketSeat source
         uses: actions/checkout@v7
         with:
-          repository: gilbertanderson/sightline-xr
+          repository: gilbertanderson/bucketseat
           path: bucketseat-src
       - name: Test and build BucketSeat into the site at /bucketseat/
         working-directory: bucketseat-src

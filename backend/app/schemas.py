@@ -6,6 +6,7 @@ in the React code that uses it.
 """
 
 import re
+from datetime import date, datetime, timezone
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
@@ -87,7 +88,14 @@ class Project(Strict):
     slug: str | None = Field(default=None, pattern=r"^[a-z0-9]+$", description="Lowercase, no hyphens; the case study lives at /work/<slug>/.")
     summary: str | None = Field(default=None, max_length=200, description="One line for the card; the full description moves to the case study.")
     case_study: CaseStudy | None = None
-    featured: bool = Field(default=False, description="One of the top three, shown first with its key figures in the recruiter view.")
+    updated: datetime | date | None = Field(
+        default=None,
+        description="When the project last shipped a change (its latest merged PR). The newest one is featured on the home page.",
+    )
+    featured: bool = Field(
+        default=False,
+        description="Set automatically, never by hand: true only for the project with the newest `updated`, shown first as Featured work.",
+    )
 
     @model_validator(mode="after")
     def _case_study_needs_slug(self) -> "Project":
@@ -241,9 +249,17 @@ class SiteContent(Strict):
         dupes = sorted({s for s in slugs if slugs.count(s) > 1})
         if dupes:
             raise ValueError(f"project slugs must be unique: {', '.join(dupes)}")
-        featured = [p.title for p in self.projects if p.featured]
-        if len(featured) > 3:
-            raise ValueError(f"feature at most three projects, not {len(featured)}: {', '.join(featured)}")
+        # Featured work is the one project with the latest update; ties go to the one listed first.
+        def when(p: "Project") -> datetime:
+            u = p.updated
+            if isinstance(u, datetime):
+                return u if u.tzinfo else u.replace(tzinfo=timezone.utc)
+            return datetime(u.year, u.month, u.day, tzinfo=timezone.utc)
+
+        dated = [p for p in self.projects if p.updated]
+        latest = max(dated, key=when) if dated else None
+        for p in self.projects:
+            p.featured = p is latest
         return self
 
 
