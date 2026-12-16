@@ -644,10 +644,27 @@
               }
             ]
           },
+          "updated": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated",
+            "description": "When the project last shipped a change (its latest merged PR). The newest one is featured on the home page."
+          },
           "featured": {
             "type": "boolean",
             "title": "Featured",
-            "description": "One of the top three, shown first with its key figures in the recruiter view.",
+            "description": "Set automatically, never by hand: true only for the project with the newest `updated`, shown first as Featured work.",
             "default": false
           }
         },

@@ -8,7 +8,7 @@ import { measureScroll, scrollState, smoothstep } from './scroll';
 
 /** Downsized project screenshots that tile the tunnel walls (all under frontend/public/projects). */
 const TUNNEL_IMAGES = [
-  'firstpass', 'foundframe', 'theclub', 'sharecrops', 'nutritionscanner', 'sightline-xr',
+  'firstpass', 'foundframe', 'theclub', 'sharecrops', 'nutritionscanner', 'bucketseat',
   'reignpropertyholdings', 'restful-api', 'terminal-guidance', 'disaster-drive', 'stormers-mvp',
 ].map((name) => `/projects/${name}-800.webp`);
 

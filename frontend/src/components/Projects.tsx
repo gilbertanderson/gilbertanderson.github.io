@@ -154,6 +154,13 @@ function Group({ label, items, layout }: { label: string; items: Numbered[]; lay
  * The top projects in the recruiter view: a wide card each, with the case study's key figures, so a
  * hiring manager sees what was built and how well before opening anything.
  */
+/** "Dec 16, 2026" in Gilbert's time zone, so the date doesn't shift with the visitor's clock. A plain date stays as written. */
+export function updatedLabel(updated: string): string {
+  const plain = /^\d{4}-\d{2}-\d{2}$/.test(updated);
+  const d = new Date(plain ? `${updated}T12:00:00Z` : updated);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: plain ? 'UTC' : 'America/New_York' });
+}
+
 function Featured({ label, items }: { label: string; items: Numbered[] }) {
   if (!items.length) return null;
   return (
@@ -184,6 +191,11 @@ function Featured({ label, items }: { label: string; items: Numbered[] }) {
                   <Box component="span" sx={{ color: 'text.secondary' }}>{n}</Box>
                 </Stack>
                 <Typography variant="h4" component="h4" sx={{ fontSize: { xs: 24, sm: '2.25rem' } }}>{p.title}</Typography>
+                {p.updated ? (
+                  <Typography sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'text.secondary' }}>
+                    Latest update <time dateTime={p.updated}>{updatedLabel(p.updated)}</time>
+                  </Typography>
+                ) : null}
                 <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 15, sm: '1.0625rem' } }}>
                   {p.case_study?.lede ?? p.summary ?? p.description}
                 </Typography>
