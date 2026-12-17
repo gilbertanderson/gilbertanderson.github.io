@@ -140,7 +140,9 @@ export default function TourGuide() {
   const [driving, drive] = useTourDriving();
   const { stops, active } = useTourStop();
   const last = stops.length - 1;
-  const next = inIntro ? stops[0] : stops[active === last ? 0 : active + 1];
+  // From the 3D intro, Start the tour goes straight to the projects (the Work chapter) instead of the
+  // profile, which sits several screens of tunnel below (interviewer feedback, Dec 17 2026).
+  const next = inIntro ? stops.find((s) => s.id === 'work') ?? stops[0] : stops[active === last ? 0 : active + 1];
   const label = inIntro ? 'Start the tour' : active === last ? 'Back to top' : `Next: ${next.label}`;
   const visible = inIntro || driving || !down || !scrolling || active === last;
   const go = (id: string) => {

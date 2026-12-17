@@ -81,4 +81,20 @@ describe('guided build', () => {
     });
     expect(getComputedStyle(tour).visibility).toBe('visible');
   });
+
+  it('jumps straight to the projects when Start the tour is pressed in the intro (interviewer feedback, Dec 17 2026)', async () => {
+    const scrolled = vi.fn();
+    Element.prototype.scrollIntoView = scrolled;
+    // The profile is still far below the screen, so the 3D intro fills it.
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(() => ({ top: 9999 }) as DOMRect);
+    render(
+      <Provider store={makeStore()}>
+        <App content={content} guided />
+      </Provider>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Start the tour' }));
+    expect(scrolled).toHaveBeenCalledTimes(1);
+    expect(scrolled.mock.contexts[0]).toBe(document.getElementById('work'));
+    expect(window.location.hash).toBe('#work');
+  });
 });

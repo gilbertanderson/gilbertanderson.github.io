@@ -43,7 +43,7 @@ export default function Scene3D() {
         <ScrollDriver />
         <fog attach="fog" args={[BACKDROP, 3, 34]} />
         <Suspense fallback={null}>
-          <Tunnel rings={phone ? 10 : 14} radius={phone ? 3.4 : 6} still={still} />
+          <Tunnel rings={phone ? 10 : 14} radius={phone ? 3.4 : 6} still={still} phone={phone} />
         </Suspense>
       </Canvas>
     </Box>
@@ -76,7 +76,7 @@ const FOV = 60;
 /** Portrait screens are narrow, so phones get a wider lens and a narrower tunnel to keep the walls in view. */
 const FOV_PHONE = 78;
 
-function Tunnel({ rings, radius, still }: { rings: number; radius: number; still: boolean }) {
+function Tunnel({ rings, radius, still, phone }: { rings: number; radius: number; still: boolean; phone: boolean }) {
   const textures = useTexture(TUNNEL_IMAGES);
   const group = useRef<THREE.Group>(null);
   const { gl, camera, invalidate } = useThree();
@@ -122,8 +122,9 @@ function Tunnel({ rings, radius, still }: { rings: number; radius: number; still
     const t = still ? 0.35 : scrollState.tunnel;
     // Fly forward through the tunnel, easing out as the intro ends.
     camera.position.z = -t * (length - 4);
-    // A gentle roll that unwinds by the end, so the page below sits level.
-    camera.rotation.z = still ? 0 : Math.sin(t * Math.PI) * 0.45;
+    // A gentle roll that unwinds by the end, so the page below sits level. On a phone the roll is
+    // left out: a tilting picture while the thumb scrolls felt dizzy and clumsy (interviewers, Dec 17 2026).
+    camera.rotation.z = still || phone ? 0 : Math.sin(t * Math.PI) * 0.45;
     const fade = 1 - smoothstep(0.82, 1, scrollState.tunnel);
     materials.forEach((m) => (m.opacity = fade));
     if (group.current) group.current.visible = fade > 0.001;
