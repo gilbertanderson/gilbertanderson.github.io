@@ -10,11 +10,11 @@ export const BuildContext = createContext(false);
 
 const ROWS = 4;
 /** Time between one piece starting to fall and the next. */
-const STAGGER = 110;
+const STAGGER = 40;
 /** How long a piece takes to fall into its slot. */
-const FALL = 420;
+const FALL = 260;
 /** How long a locked piece takes to turn into the part of the page under it. */
-const SETTLE = 380;
+const SETTLE = 240;
 
 const drop = keyframes`
   from { opacity: 0; transform: translateY(-180px) rotateX(-70deg); }
@@ -44,7 +44,8 @@ export default function Build(props: Props) {
 function Assemble({ children, seed = 7, band = false }: Props) {
   const [ref, seen] = useInView<HTMLDivElement>();
   // Without IntersectionObserver or with reduced motion there is nothing to animate.
-  const [animate] = useState(() => typeof IntersectionObserver !== 'undefined' && !prefersReducedMotion());
+  // Phones skip it too: the pieces covered text while a thumb was already moving down the page.
+  const [animate] = useState(() => typeof IntersectionObserver !== 'undefined' && !prefersReducedMotion() && window.innerWidth >= 600);
   const [done, setDone] = useState(false);
   const pieces = useMemo(() => tileWall(ROWS, seed), [seed]);
   const total = (pieces.length - 1) * STAGGER + FALL + SETTLE;
