@@ -70,7 +70,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
       {background ?? <BlocksBackground />}
       <Header name={site.name} avatar={site.avatar} progress={progress} active={active} resume={site.resume} resumePdf={site.resume_pdf} />
       {recruiter ? null : <ChapterRail active={active} />}
-      {recruiter ? null : guided ? <TourGuide active={active} /> : <StoryScrubber progress={progress} active={active} />}
+      {recruiter ? null : guided ? <TourGuide /> : <StoryScrubber progress={progress} active={active} />}
       <BuildContext.Provider value={guided}>
       <Box component="main" id="main">
         {intro}
