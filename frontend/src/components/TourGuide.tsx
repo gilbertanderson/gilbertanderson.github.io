@@ -6,7 +6,6 @@ import { alpha } from '@mui/material/styles';
 import { colors } from '../design/tokens';
 import { CHAPTERS, EASE, goToChapter } from '../motion';
 import { mono, dur, shape } from '../theme';
-import { useScrollingDown } from './StoryNav';
 
 const reduce = { '@media (prefers-reduced-motion: reduce)': { transition: 'none' } };
 
@@ -31,17 +30,14 @@ function useInIntro() {
 
 /**
  * The tour guide: a bar along the bottom that says which part of the site is being built and takes
- * the reader to the next one. It never scrolls by itself. Like the story scrubber, it steps aside
- * while the reader scrolls down and returns on scroll-up or at the end of the page.
+ * the reader to the next one. It stays visible throughout the guided tour so chapter navigation
+ * (including Featured work) is never hidden mid-scroll.
  */
 export default function TourGuide({ active }: { active: number }) {
   const inIntro = useInIntro();
-  const down = useScrollingDown();
   const last = CHAPTERS.length - 1;
   const next = inIntro ? CHAPTERS[0] : CHAPTERS[active === last ? 0 : active + 1];
   const label = inIntro ? 'Start the tour' : active === last ? 'Back to top' : `Next: ${next.label}`;
-  // Stay put through the intro (Start the tour) and at the end; otherwise mirror StoryScrubber.
-  const visible = inIntro || !down || active === last;
 
   return (
     <Box
@@ -50,8 +46,7 @@ export default function TourGuide({ active }: { active: number }) {
       sx={(theme) => ({
         position: 'fixed',
         left: '50%',
-        transform: visible ? 'translateX(-50%)' : 'translate(-50%, 140%)',
-        visibility: visible ? 'visible' : 'hidden',
+        transform: 'translateX(-50%)',
         bottom: 'calc(12px + env(safe-area-inset-bottom))',
         zIndex: 1001,
         width: 'min(440px, calc(100vw - 24px))',
