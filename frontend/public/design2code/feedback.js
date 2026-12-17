@@ -31,9 +31,9 @@
   var base = { fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', boxSizing: 'border-box' };
   function css(extra) { return Object.assign({}, base, extra); }
 
-  // A slim tab on the right edge, so it never covers a tab bar, a Post button or other controls.
+  // A slim tab on the right edge, above the middle, so it stays clear of tab bars, Post buttons and lightbox arrows.
   var opener = el('button', css({
-    position: 'fixed', right: '0', top: '50%', transform: 'translateY(-50%)', zIndex: '2147483000',
+    position: 'fixed', right: '0', top: '28%', zIndex: '2147483000',
     width: '32px', padding: '14px 0', border: '1px solid ' + C.line, borderRight: '0', borderRadius: '10px 0 0 10px',
     background: C.bg, color: C.fg, fontSize: '13px', fontWeight: '600', cursor: 'pointer',
     writingMode: 'vertical-rl', letterSpacing: '0.04em', boxShadow: '0 2px 10px rgba(0,0,0,0.25)',
@@ -42,7 +42,7 @@
   opener.setAttribute('data-feedback-open', '');
 
   var panel = el('div', css({
-    position: 'fixed', right: '44px', top: '50%', transform: 'translateY(-50%)', maxHeight: '90vh', overflow: 'auto', zIndex: '2147483001',
+    position: 'fixed', right: '44px', top: '28%', maxHeight: '70vh', overflow: 'auto', zIndex: '2147483001',
     width: 'min(340px, calc(100vw - 56px))', padding: '16px', border: '1px solid ' + C.line, borderRadius: '12px',
     background: C.bg, color: C.fg, boxShadow: '0 8px 30px rgba(0,0,0,0.35)', display: 'none',
   }));
