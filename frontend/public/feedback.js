@@ -32,7 +32,7 @@
   function css(extra) { return Object.assign({}, base, extra); }
 
   var opener = el('button', css({
-    position: 'fixed', left: '12px', bottom: 'calc(12px + env(safe-area-inset-bottom, 0px))', zIndex: '2147483000',
+    position: 'fixed', right: '12px', bottom: 'calc(88px + env(safe-area-inset-bottom, 0px))', zIndex: '2147483000',
     minHeight: '44px', padding: '0 16px', border: '1px solid ' + C.line, borderRadius: '12px',
     background: C.bg, color: C.fg, fontSize: '14px', fontWeight: '600', cursor: 'pointer',
     boxShadow: '0 2px 10px rgba(0,0,0,0.25)',
@@ -41,7 +41,7 @@
   opener.setAttribute('data-feedback-open', '');
 
   var panel = el('div', css({
-    position: 'fixed', left: '12px', bottom: 'calc(64px + env(safe-area-inset-bottom, 0px))', zIndex: '2147483001',
+    position: 'fixed', right: '12px', bottom: 'calc(140px + env(safe-area-inset-bottom, 0px))', zIndex: '2147483001',
     width: 'min(340px, calc(100vw - 24px))', padding: '16px', border: '1px solid ' + C.line, borderRadius: '12px',
     background: C.bg, color: C.fg, boxShadow: '0 8px 30px rgba(0,0,0,0.35)', display: 'none',
   }));
