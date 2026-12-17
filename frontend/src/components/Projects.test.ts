@@ -48,6 +48,13 @@ describe('groupProjects', () => {
     expect(groups.flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`))).toEqual(['05 Dev B', '02 Design A', '04 Design B', '01 Dev A', '03 Game A']);
   });
 
+  it('shows up to three featured projects newest first, whatever their site.toml order', () => {
+    const f = (title: string, updated: string) => ({ ...p(title, 'development'), featured: true, updated }) as Project;
+    const withFeatured = [f('Older', '2026-12-16T07:38:31Z'), ...list, f('Newest', '2026-12-16T11:39:43Z'), f('Middle', '2026-12-16T10:49:26Z')];
+    const [first] = groupProjects(withFeatured);
+    expect(first.items.map((x) => x.project.title)).toEqual(['Newest', 'Middle', 'Older']);
+  });
+
   it('numbers in page order for the recruiter view', () => {
     const numbers = groupProjects(list, true).flatMap((g) => g.items.map((x) => `${x.n} ${x.project.title}`));
     expect(numbers).toEqual(['01 Design A', '02 Design B', '03 Dev A', '04 Game A']);

@@ -103,9 +103,9 @@ export type Project = {
   /** One line for the card; the full description moves to the case study. */
   summary?: string | null;
   case_study?: CaseStudy | null;
-  /** When the project last shipped a change (its latest merged PR). The newest one is featured on the home page. */
+  /** When the project last shipped a change (its latest merged PR). Projects that carry a date compete for Featured work: the newest three are featured, newest first. The site build moves it forward to the repo's latest commit (scripts/repo_dates.py). */
   updated?: string | string | null;
-  /** Set automatically, never by hand: true only for the project with the newest `updated`, shown first as Featured work. */
+  /** Set automatically, never by hand: true for the (up to) three projects with the newest `updated`, shown first as Featured work, newest first. */
   featured?: boolean;
 };
 export type Position = {

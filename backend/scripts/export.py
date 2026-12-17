@@ -18,6 +18,7 @@ import shutil
 
 from app.content import load_content
 from app.main import app
+from scripts.repo_dates import refresh_updated
 from scripts.pages import case_study_pages, llms_txt, render_hire, sitemap_xml
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
@@ -31,6 +32,7 @@ def write(path: Path, text: str) -> None:
 
 def main() -> None:
     content = load_content()  # raises a readable ValidationError if site.toml is wrong
+    content = refresh_updated(content)  # featured projects follow their repos' real latest commits
     base = str(content.site.url).rstrip("/")
 
     write(FRONTEND / "openapi.json", json.dumps(app.openapi(), indent=2) + "\n")
