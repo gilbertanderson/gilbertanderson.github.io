@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import Background from './Background';
@@ -31,6 +31,22 @@ describe('3D background', () => {
     await new Promise((r) => setTimeout(r, 20));
     expect(screen.getByTestId('blocks-background')).toBeInTheDocument();
     expect(screen.queryByTestId('scene-3d')).not.toBeInTheDocument();
+  });
+
+  it('waits for the first paint before loading 3D', async () => {
+    withWebGL();
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    show();
+
+    expect(screen.queryByTestId('scene-3d')).not.toBeInTheDocument();
+    act(() => frames.splice(0).forEach((frame) => frame(0)));
+    expect(screen.queryByTestId('scene-3d')).not.toBeInTheDocument();
+    act(() => frames.splice(0).forEach((frame) => frame(16)));
+    await waitFor(() => expect(screen.getByTestId('scene-3d')).toBeInTheDocument());
   });
 
   it('keeps the page and the other layer when one 3D part fails', async () => {

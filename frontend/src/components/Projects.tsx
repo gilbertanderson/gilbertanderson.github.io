@@ -161,8 +161,9 @@ export function updatedLabel(updated: string): string {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: plain ? 'UTC' : 'America/New_York' });
 }
 
-function Featured({ label, items }: { label: string; items: Numbered[] }) {
+function Featured({ label, items, layout }: { label: string; items: Numbered[]; layout: Layout }) {
   if (!items.length) return null;
+  const list = layout === 'list';
   return (
     // id="featured" is a stop of its own on the home page's guided tour (TourGuide).
     <Box id="featured" sx={{ mb: 8 }}>
@@ -173,7 +174,18 @@ function Featured({ label, items }: { label: string; items: Numbered[] }) {
       >
         {label}
       </Typography>
-      <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gap: { xs: 6, md: 8 } }}>
+      <Box
+        component="ul"
+        data-layout={layout}
+        sx={{
+          listStyle: 'none',
+          m: 0,
+          p: 0,
+          display: 'grid',
+          gap: list ? { xs: 6, md: 8 } : { xs: 4, md: 5 },
+          gridTemplateColumns: list ? '1fr' : 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+        }}
+      >
         {items.map(({ project: p, n }) => {
           const study = caseStudyHref(p);
           const facts = p.case_study?.facts?.slice(0, 3) ?? [];
@@ -183,10 +195,19 @@ function Featured({ label, items }: { label: string; items: Numbered[] }) {
               component="li"
               y={48}
               scale={0.96}
-              sx={{ minWidth: 0, display: 'grid', gap: { xs: 2.5, md: 4 }, gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.1fr) minmax(0, 1fr)' }, alignItems: 'start' }}
+              sx={{
+                minWidth: 0,
+                display: 'grid',
+                gap: { xs: 2, md: 4 },
+                gridTemplateColumns: { xs: '96px minmax(0, 1fr)', sm: list ? '220px minmax(0, 1fr)' : '1fr' },
+                alignItems: 'start',
+                pb: { xs: 3.5, sm: list ? 4.5 : 0 },
+                borderBottom: { xs: 1, sm: list ? 1 : 0 },
+                borderColor: 'divider',
+              }}
             >
               <Thumb project={p} />
-              <Stack spacing={1.5}>
+              <Stack spacing={1.5} sx={{ minWidth: 0 }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ fontFamily: mono, fontSize: 12, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                   <Box component="span" sx={{ color: 'primary.main' }}>{p.kind}</Box>
                   <Box component="span" sx={{ color: 'text.secondary' }}>{n}</Box>
@@ -197,7 +218,7 @@ function Featured({ label, items }: { label: string; items: Numbered[] }) {
                     Latest update <time dateTime={p.updated}>{updatedLabel(p.updated)}</time>
                   </Typography>
                 ) : null}
-                <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 15, sm: '1.0625rem' } }}>
+                <Typography color="text.secondary" sx={{ textWrap: 'pretty', fontSize: { xs: 15, sm: '1.0625rem' }, ...(list ? { display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' } : {}) }}>
                   {p.case_study?.lede ?? p.summary ?? p.description}
                 </Typography>
                 {facts.length ? (
@@ -296,7 +317,7 @@ export default function Projects({ projects, recruiter = false }: { projects: Pr
   return (
     <Section id="work" title="Projects" n="Chapter 01" action={toggle}>
       {groupProjects(projects, recruiter).map((g) =>
-        g.featured ? <Featured key={g.label} label={g.label} items={g.items} /> : <Group key={g.label} label={g.label} layout={layout} items={g.items} />,
+        g.featured ? <Featured key={g.label} label={g.label} layout={layout} items={g.items} /> : <Group key={g.label} label={g.label} layout={layout} items={g.items} />,
       )}
     </Section>
   );
