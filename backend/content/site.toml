@@ -4,7 +4,7 @@
 
 [site]
 name = "Gilbert Anderson"
-title = "Making Life Less Difficult | AI/UI FDE"
+title = "MAKING LIFE LESS TECHNICALLY DIFFICULT | AI/UI FDE"
 headline = "I design interfaces and build the software behind them."
 headline_highlights = ["design"]
 headline_warm = ["build", "interfaces", "software"]
@@ -1540,7 +1540,7 @@ video_caption = "A 34-second tour of this site, filmed from the real pages: the 
 [[questions]]
 question = "What are you passionate about?"
 answer = """
-I'm passionate about making life less difficult for the people who depend on it. A lot of my career has been spent next to analysts and operators who were waiting on an engineer to pull a report or fix a screen, and I get real satisfaction out of turning that into a tool they can use on their own.
+I'm passionate about making life less technically difficult for the people who depend on it. A lot of my career has been spent next to analysts and operators who were waiting on an engineer to pull a report or fix a screen, and I get real satisfaction out of turning that into a tool they can use on their own.
 
 Lately that has grown to include AI, because I think tools like Claude and GPT, used carefully and with a person in charge of what ships, can take a lot of the busywork off a team's plate. I also still love games and building things for fun, which is where side projects like Terminal Guidance came from.
 """
