@@ -136,6 +136,54 @@ test("The live site's home page opens on the 3D tunnel intro", async (t) => {
   } finally { await ctx.close(); }
 });
 
+test("The 3D hero advances to Featured work after 10 seconds and keeps the header visible", async (t) => {
+  if (!srv.siteBuilt) return t.skip("site not built");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "dark" });
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${srv.base}/`);
+    const nav = page.getByRole("navigation", { name: "Main" });
+    const heading = page.locator("#featured h3");
+    await heading.waitFor({ state: "attached" });
+    assert.equal(await page.evaluate(() => window.scrollY), 0, "starts at the hero");
+
+    await page.waitForTimeout(9_000);
+    assert.equal(await page.evaluate(() => window.scrollY), 0, "does not advance before 10 seconds");
+    await page.waitForFunction(() => window.scrollY > 0, null, { timeout: 2_500 });
+    await page.waitForFunction(() => {
+      const nav = document.querySelector('header nav[aria-label="Main"]');
+      const heading = document.querySelector("#featured h3");
+      if (!nav || !heading) return false;
+      const navBox = nav.getBoundingClientRect();
+      const headingBox = heading.getBoundingClientRect();
+      return navBox.top >= 0 && navBox.bottom <= headingBox.top && headingBox.top < window.innerHeight;
+    }, null, { timeout: 2_500 });
+    assert.equal(await nav.isVisible(), true, "header navigation remains visible");
+  } finally { await ctx.close(); }
+});
+
+test("The 3D hero does not auto-advance after the visitor starts scrolling", async (t) => {
+  if (!srv.siteBuilt) return t.skip("site not built");
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "dark" });
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: "text/css", body: "" }));
+  const page = await ctx.newPage();
+  try {
+    await page.clock.install();
+    await page.goto(`${srv.base}/`);
+    await page.locator("#featured h3").waitFor({ state: "attached" });
+    await page.clock.fastForward(9_000);
+    await page.mouse.wheel(0, 250);
+    await page.waitForFunction(() => window.scrollY > 0);
+    await page.clock.fastForward(2_000);
+    assert.ok(
+      await page.locator("#featured h3").evaluate((el) => el.getBoundingClientRect().top > window.innerHeight),
+      "manual scroll cancels the pending auto-advance",
+    );
+    assert.equal(await page.getByRole("navigation", { name: "Main" }).isVisible(), true, "header navigation remains visible");
+  } finally { await ctx.close(); }
+});
+
 test("The live site's hero Resume control matches its link story", async (t) => {
   if (!srv.siteBuilt) return t.skip("site not built");
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce", colorScheme: "light" });
