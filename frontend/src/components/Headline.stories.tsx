@@ -6,7 +6,7 @@ import { Headline } from './Profile';
 const meta: Meta<typeof Headline> = {
   title: 'Components/Headline',
   component: Headline,
-  args: { text: 'I design interfaces and build the software behind them.', highlights: ['design', 'build'], warm: ['interfaces', 'software'] },
+  args: { text: 'I design interfaces and build the software behind them.', highlights: ['design', 'software'], warm: ['build', 'interfaces'] },
   render: (args) => (
     <Typography variant="h1" sx={{ fontSize: { xs: 44, sm: 64 } }}>
       <Headline {...args} />

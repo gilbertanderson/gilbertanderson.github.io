@@ -6,8 +6,8 @@
 name = "Gilbert Anderson"
 title = "MAKING LIFE LESS TECHNICALLY DIFFICULT | AI/UI FDE"
 headline = "I design interfaces and build the software behind them."
-headline_highlights = ["design"]
-headline_warm = ["build", "interfaces", "software"]
+headline_highlights = ["design", "software"]
+headline_warm = ["build", "interfaces"]
 # The recruiter view (/v4/ preview): one clear role and a one-line pitch under the headline.
 role = "Senior Frontend / UI + AI Developer"
 pitch = "10+ years building React and TypeScript apps for DoD and Intelligence Community teams, now adding LLM features with Claude, GPT and AWS Bedrock. Active TS/SCI with CI polygraph."

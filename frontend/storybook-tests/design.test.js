@@ -67,8 +67,8 @@ for (const mode of ["light", "dark"]) {
     try {
       const word = (w) => page.locator("#storybook-root span span", { hasText: new RegExp(`^${w}$`) }).first();
       await page.waitForTimeout(1200); // the words rise in; reduced motion skips most of it
-      for (const w of ["design", "build"]) assert.equal(await color(word(w)), rgb(t.accent.$value), `"${w}"`);
-      for (const w of ["interfaces", "software"]) assert.equal(await color(word(w)), rgb(t.warm.$value), `"${w}"`);
+      for (const w of ["design", "software"]) assert.equal(await color(word(w)), rgb(t.accent.$value), `"${w}"`);
+      for (const w of ["build", "interfaces"]) assert.equal(await color(word(w)), rgb(t.warm.$value), `"${w}"`);
       for (const w of ["the", "behind"]) assert.equal(await color(word(w)), rgb(t.ink.$value), `"${w}"`);
       assert.equal(await page.getByRole("heading", { level: 1 }).innerText().then((s) => s.replace(/\s+/g, " ").trim()), "I design interfaces and build the software behind them.");
     } finally { await page.context().close(); }
