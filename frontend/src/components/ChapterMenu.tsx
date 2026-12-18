@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
@@ -6,6 +6,7 @@ import Modal from '@mui/material/Modal';
 import Typography from '@mui/material/Typography';
 import { CHAPTERS, EASE, goToChapter, prefersReducedMotion } from '../motion';
 import { mono, dur, shape } from '../theme';
+import FeedbackButton from './FeedbackButton';
 import Wrap from './Wrap';
 
 const TAGLINES: Record<string, string> = {
@@ -27,15 +28,17 @@ const MORE = [
   { id: 'questions', label: 'Q&A', tagline: 'In my own words' },
 ] as const;
 
-type Props = { open: boolean; active: number; onClose: () => void };
+type Props = { open: boolean; active: number; onClose: () => void; onCloseComplete?: () => void; onFeedback: () => void };
 
 /**
  * A full-screen table of contents. It opens as a circle growing out of the menu button, then the
  * chapter titles rise in one after another. MUI's Modal traps focus and closes on Escape.
  */
-export default function ChapterMenu({ open, active, onClose }: Props) {
+export default function ChapterMenu({ open, active, onClose, onCloseComplete, onFeedback }: Props) {
   const [mounted, setMounted] = useState(open);
   const [shown, setShown] = useState(false);
+  const onCloseCompleteRef = useRef(onCloseComplete);
+  onCloseCompleteRef.current = onCloseComplete;
 
   useEffect(() => {
     if (open) {
@@ -44,7 +47,11 @@ export default function ChapterMenu({ open, active, onClose }: Props) {
       return () => cancelAnimationFrame(id);
     }
     setShown(false);
-    const t = window.setTimeout(() => setMounted(false), prefersReducedMotion() ? 0 : 450);
+    if (!mounted) return;
+    const t = window.setTimeout(() => {
+      setMounted(false);
+      onCloseCompleteRef.current?.();
+    }, prefersReducedMotion() ? 0 : 450);
     return () => window.clearTimeout(t);
   }, [open]);
 
@@ -176,6 +183,9 @@ export default function ChapterMenu({ open, active, onClose }: Props) {
                   </ButtonBase>
                 </Box>
               ))}
+              <Box component="li">
+                <FeedbackButton variant="menu" onOpen={onFeedback} />
+              </Box>
             </Box>
           </Box>
         </Wrap>
