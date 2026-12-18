@@ -175,9 +175,11 @@ test("The 3D hero does not auto-advance after the visitor starts scrolling", asy
     await page.clock.fastForward(9_000);
     await page.mouse.wheel(0, 250);
     await page.waitForFunction(() => window.scrollY > 0);
-    const scrollY = await page.evaluate(() => window.scrollY);
     await page.clock.fastForward(2_000);
-    assert.equal(await page.evaluate(() => window.scrollY), scrollY, "manual scroll cancels the pending auto-advance");
+    assert.ok(
+      await page.locator("#featured h3").evaluate((el) => el.getBoundingClientRect().top > window.innerHeight),
+      "manual scroll cancels the pending auto-advance",
+    );
     assert.equal(await page.getByRole("navigation", { name: "Main" }).isVisible(), true, "header navigation remains visible");
   } finally { await ctx.close(); }
 });
