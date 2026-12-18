@@ -26,7 +26,7 @@ test("a whole session talks to nobody but this site (and the listing photo CDN)"
   await joinAsGuest(page);
   await page.locator(".listing-card").first().click();
   await atHash(page, "listing/");
-  await page.getByRole("button", { name: /back/i }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   for (const t of ["Offers", "Messages", "Profile", "Market"]) await tab(page, t);
   const hosts = new Set(page.requests.map(u => new URL(u).origin));
   hosts.delete(new URL(srv.base).origin);
@@ -49,7 +49,7 @@ test("script in a chat message or listing is shown as text, never run", async ()
   await page.locator(".modal-sheet button.btn-primary").last().click();
   await page.locator(".listing-card", { hasText: "Pears" }).first().click();
   await atHash(page, "listing/");
-  await tab(page, "Messages").catch(async () => { await page.getByRole("button", { name: /back/i }).click(); await tab(page, "Messages"); });
+  await tab(page, "Messages").catch(async () => { await page.getByRole("button", { name: "Back", exact: true }).click(); await tab(page, "Messages"); });
   await page.getByText("Support Team").click();
   await page.getByPlaceholder(/Message/).fill(payload);
   await page.getByPlaceholder(/Message/).press("Enter");

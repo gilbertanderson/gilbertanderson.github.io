@@ -26,6 +26,7 @@ import Tools from './components/Tools';
 import TourGuide from './components/TourGuide';
 import Writing from './components/Writing';
 import { makeTheme, dur } from './theme';
+import { GITHUB_REPOSITORY } from './github';
 
 type Props = {
   content: SiteContent;
@@ -42,8 +43,6 @@ type Props = {
    */
   recruiter?: boolean;
 };
-
-const REPO = 'https://github.com/gilbertanderson/gilbertanderson.github.io';
 
 export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, background, guided = false, recruiter = false }: Props) {
   const { site, links, projects, experience, stats, story_acts, skill_tracks, writing, tools, core_skills, credentials, how_built, contact, linkedin_posts, questions } = content;
@@ -88,7 +87,7 @@ export default function App({ content, contactEnabled = CONTACT_ENABLED, intro, 
         {experience?.length ? <Experience roles={experience} tracks={skill_tracks} resume={site.resume} resumePdf={site.resume_pdf} recruiter={recruiter} /> : null}
         {writing?.length ? <Writing articles={writing} /> : null}
         <Tools groups={tools} skills={core_skills} credentials={credentials} />
-        {how_built ? <HowBuilt data={how_built} repo={REPO} /> : null}
+        {how_built ? <HowBuilt data={how_built} repo={GITHUB_REPOSITORY} /> : null}
         {linkedin_posts?.length ? <LinkedInPosts posts={linkedin_posts} profile={linkedinProfile} /> : null}
         {questions?.length ? <Questions questions={questions} /> : null}
         <Build seed={5} band>

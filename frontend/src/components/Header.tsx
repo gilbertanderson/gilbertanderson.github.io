@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -9,6 +9,7 @@ import { chapterClick } from '../chapterClick';
 import { colors, size } from '../design/tokens';
 import { CHAPTERS, EASE } from '../motion';
 import ChapterMenu from './ChapterMenu';
+import FeedbackButton from './FeedbackButton';
 import ResumeMenu from './ResumeMenu';
 import ThemeToggle from './ThemeToggle';
 import Wrap from './Wrap';
@@ -32,10 +33,24 @@ const TABS = CHAPTERS.map((c, i) => ({ ...c, i })).filter((c) => c.id !== 'top')
  */
 export default function Header({ name, avatar, progress, active, resume, resumePdf }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackAfterMenuClose, setFeedbackAfterMenuClose] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const tabRefs = useRef<(HTMLElement | null)[]>([]);
   const [pill, setPill] = useState<{ left: number; width: number } | null>(null);
   const scrolled = progress > 0.005;
+  const onMenuCloseComplete = useCallback(() => {
+    if (feedbackAfterMenuClose) {
+      setFeedbackAfterMenuClose(false);
+      setFeedbackOpen(true);
+    } else {
+      menuButton.current?.focus();
+    }
+  }, [feedbackAfterMenuClose]);
+  const requestFeedback = () => {
+    setFeedbackAfterMenuClose(true);
+    setMenuOpen(false);
+  };
 
   // Measure the active tab so the pill can slide to it. Re-measured on resize and when fonts load.
   useLayoutEffect(() => {
@@ -59,6 +74,18 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
         bgcolor: alpha(colors.light.bg, 0.94),
         backdropFilter: 'saturate(1.4) blur(14px)',
         WebkitBackdropFilter: 'saturate(1.4) blur(14px)',
+        '&::before': {
+          content: '""',
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: '100%',
+          height: '120px',
+          background: 'inherit',
+          backdropFilter: 'inherit',
+          WebkitBackdropFilter: 'inherit',
+          pointerEvents: 'none',
+        },
         borderBottom: 1,
         borderColor: scrolled ? 'divider' : 'transparent',
         transition: `border-color ${dur.base} ${EASE}`,
@@ -176,11 +203,11 @@ export default function Header({ name, avatar, progress, active, resume, resumeP
       <ChapterMenu
         open={menuOpen}
         active={active}
-        onClose={() => {
-          setMenuOpen(false);
-          menuButton.current?.focus();
-        }}
+        onClose={() => setMenuOpen(false)}
+        onCloseComplete={onMenuCloseComplete}
+        onFeedback={requestFeedback}
       />
+      <FeedbackButton variant="dialog" open={feedbackOpen} onOpenChange={setFeedbackOpen} />
     </Box>
   );
 }
