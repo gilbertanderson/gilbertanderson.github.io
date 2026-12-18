@@ -1,28 +1,53 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import { alpha } from '@mui/material/styles';
 import { chapterClick } from '../chapterClick';
 import { colors, size } from '../design/tokens';
-import { CHAPTERS, EASE } from '../motion';
+import { CHAPTERS, EASE, prefersReducedMotion } from '../motion';
 import { mono, dur, shape } from '../theme';
 
 type Props = { progress: number; active: number };
 
 const reduce = { '@media (prefers-reduced-motion: reduce)': { transition: 'none' } };
 
+/** True for a few seconds the first time the reader moves past the intro, so the rail shows what it is. */
+export function useRailPeek(active: number, ms = 3500) {
+  const [peek, setPeek] = useState(false);
+  const shown = useRef(false);
+  useEffect(() => {
+    if (active < 1 || shown.current) return;
+    shown.current = true;
+    if (prefersReducedMotion()) return;
+    setPeek(true);
+    const timer = setTimeout(() => setPeek(false), ms);
+    return () => clearTimeout(timer);
+  }, [active, ms]);
+  return peek;
+}
+
 /**
  * Wide screens: a rail of chapter markers on the right edge. The marker for the chapter being read
  * stretches into a bar and its name slides out; read chapters fill with the accent color.
  */
 export function ChapterRail({ active }: Pick<Props, 'active'>) {
+  // Interviewers did not notice the rail at first (Dec 17 2026): every label slides out for a few
+  // seconds the first time the reader leaves the intro, and a small "Jump to" caption always sits above it.
+  const peek = useRailPeek(active);
   return (
     <Box
       component="nav"
       aria-label="Chapters"
       sx={{ position: 'fixed', right: 20, top: '50%', transform: 'translateY(-50%)', zIndex: 1000, display: { xs: 'none', lg: 'flex' }, flexDirection: 'column', alignItems: 'flex-end', gap: 1 }}
     >
+      <Typography
+        aria-hidden="true"
+        data-testid="rail-caption"
+        sx={{ fontFamily: mono, fontSize: 10, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'text.secondary', pr: 0.5, mb: 0.5 }}
+      >
+        Jump to
+      </Typography>
       {CHAPTERS.map((c, i) => {
         const on = i === active;
         return (
@@ -39,7 +64,7 @@ export function ChapterRail({ active }: Pick<Props, 'active'>) {
               minWidth: size.touch,
               minHeight: size.touch,
               borderRadius: shape.sm,
-              '& .label': { opacity: on ? 1 : 0, transform: on ? 'translateY(-50%)' : 'translate(8px, -50%)' },
+              '& .label': { opacity: on || peek ? 1 : 0, transform: on || peek ? 'translateY(-50%)' : 'translate(8px, -50%)' },
               '&:hover .label, &.Mui-focusVisible .label': { opacity: 1, transform: 'translateY(-50%)' },
             }}
           >
