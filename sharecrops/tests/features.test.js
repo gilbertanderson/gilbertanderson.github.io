@@ -41,7 +41,7 @@ test("full trade as a buyer: offer, seller accepts, chat reply, complete, rate, 
   await page.getByRole("button", { name: "Submit Offer" }).click();
   await page.getByText("Offer sent").waitFor();
 
-  await page.getByRole("button", { name: /back/i }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await tab(page, "Offers");
   await page.getByText("PENDING", { exact: false }).first().waitFor();
   // The simulated seller accepts about 4 seconds later, without a reload.
@@ -55,7 +55,7 @@ test("full trade as a buyer: offer, seller accepts, chat reply, complete, rate, 
   await box.press("Enter");
   await page.getByText(/porch|after 5/i).waitFor({ timeout: 8_000 });
 
-  await page.getByRole("button", { name: "Back" }).click();
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await tab(page, "Offers");
   await page.getByRole("button", { name: "Mark as Completed" }).click();
   await page.getByRole("button", { name: "Rate Exchange" }).click();
