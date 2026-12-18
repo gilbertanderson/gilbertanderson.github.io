@@ -126,15 +126,30 @@ export default function Profile({ site, links, credentials = [], recruiter = fal
           </Typography>
         </Box>
       </Stack>
-      <Typography variant="h1" component="h1" id="name-h" sx={{ fontSize: 'clamp(46px, 7.6vw, 112px)', maxWidth: '14ch', textWrap: 'balance' }}>
-        <Box
-          component="span"
-          sx={{ display: 'block', mb: 3.5, fontFamily: mono, fontWeight: 500, fontSize: 15, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'primary.main', lineHeight: 1.4, ...enter(150) }}
-        >
-          {site.name}
-        </Box>
-        <Headline text={site.headline} highlights={site.headline_highlights ?? []} warm={site.headline_warm ?? []} />
-      </Typography>
+      {/* The h1 is display: contents so its name and headline become flex items of this row: name and credentials badge side by side, headline below. */}
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', columnGap: 2, rowGap: 1.5 }}>
+        <Typography variant="h1" component="h1" id="name-h" sx={{ display: 'contents', fontSize: 'clamp(46px, 7.6vw, 112px)' }}>
+          <Box
+            component="span"
+            sx={{ order: 0, display: 'block', fontFamily: mono, fontWeight: 500, fontSize: 15, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'primary.main', lineHeight: 1.4, ...enter(150) }}
+          >
+            {site.name}
+          </Box>
+          <Box component="span" sx={{ order: 2, display: 'block', flexBasis: '100%', mt: 2, fontSize: 'clamp(46px, 7.6vw, 112px)', fontWeight: 'inherit', lineHeight: 'inherit', letterSpacing: 'inherit', maxWidth: '14ch', textWrap: 'balance' }}>
+            <Headline text={site.headline} highlights={site.headline_highlights ?? []} warm={site.headline_warm ?? []} />
+          </Box>
+        </Typography>
+        {credentials.length ? (
+          <Box component="ul" aria-label="Credentials" sx={{ order: 1, listStyle: 'none', m: 0, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(250) }}>
+            {credentials.map((c) => (
+              <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: shape.sm, fontSize: { xs: 12, sm: 13 }, color: 'text.secondary' }}>
+                <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
+                <BreakBeforeWith text={c.label} />
+              </Box>
+            ))}
+          </Box>
+        ) : null}
+      </Box>
       {recruiter && site.pitch ? (
         <Typography sx={{ maxWidth: '62ch', fontSize: { xs: 17, md: 20 }, lineHeight: 1.55, color: 'text.secondary', textWrap: 'pretty', ...enter(900) }}>
           {site.pitch}
@@ -152,17 +167,6 @@ export default function Profile({ site, links, credentials = [], recruiter = fal
         </Stack>
         <ScrollCue />
       </Stack>
-      {/* Credentials sit under the CTA row so they leave the first mobile fold to brand + headline + links. */}
-      {credentials.length ? (
-        <Box component="ul" aria-label="Credentials" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexWrap: 'wrap', gap: 1, ...enter(1100) }}>
-          {credentials.map((c) => (
-            <Box component="li" key={c.label} sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, px: 1.25, py: 0.5, border: 1, borderColor: 'divider', borderRadius: shape.sm, fontSize: 13, color: 'text.secondary' }}>
-              <Box component="strong" sx={{ fontFamily: mono, fontWeight: 500, color: 'text.primary' }}>{c.value}</Box>
-              <BreakBeforeWith text={c.label} />
-            </Box>
-          ))}
-        </Box>
-      ) : null}
     </Wrap>
   );
 }
