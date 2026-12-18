@@ -15,8 +15,9 @@ type Props = { name: string; avatar?: string | null; tagline: string; projectCou
  */
 export default function TunnelIntro({ name, avatar, tagline, projectCount }: Props) {
   const [still] = useState(() => prefersReducedMotion());
-  // Reduced motion: one viewport. Phones: shorter than desktop.
-  const height = still ? '100vh' : { xs: '130vh', md: '260vh' };
+  // Reduced motion: one viewport. Interviewers needed about four scrolls to get through the old
+  // 260vh (130vh on phones), so the tunnel is now a short fly-through and the profile is close behind.
+  const height = still ? '100vh' : { xs: '110vh', md: '160vh' };
 
   return (
     <>
