@@ -9,13 +9,13 @@ headline = "I design interfaces and build the software behind them."
 headline_highlights = ["design", "software"]
 headline_warm = ["build", "interfaces"]
 # The recruiter view (/v4/ preview): one clear role and a one-line pitch under the headline.
-role = "Senior Frontend / UI + AI Developer"
-pitch = "10+ years building React and TypeScript apps for DoD and Intelligence Community teams, now adding LLM features with Claude, GPT and AWS Bedrock. Active TS/SCI with CI polygraph."
+role = "Senior Software Engineer / Forward Deployed Engineer"
+pitch = "10+ years building secure React and TypeScript applications for DoD and Intelligence Community teams, including AI-assisted workflows with Claude, GPT and AWS Bedrock. Active TS/SCI with CI polygraph."
 # The bio. Separate paragraphs with a blank line; the first is shown larger. Leave empty to hide it.
 bio = """
 I'm a Forward Deployed Engineer and UI/UX & AI/Automation lead with 10+ years of experience building secure, data-driven applications for the U.S. Department of Defense and Intelligence Community.
 
-I embed directly with mission customers, now supporting the National Geospatial-Intelligence Agency (NGA) at CACI and the U.S. Army's CECOM at Eagle Integrated Services, and before that a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
+I embed directly with mission customers, now supporting the National Geospatial-Intelligence Agency (NGA) at CACI and the U.S. Army's CECOM through Eagle Integrated Services and Quadrant Inc., and before that a U.S. Navy program at CACI, so I can turn analyst workflows into self-service tools where people search, filter, drill down, visualize, and securely export data without waiting on an engineer.
 
 My strongest work is frontend and full-stack development with React, Angular, Vue, TypeScript, REST APIs with OpenAPI, and GraphQL, along with Grafana dashboards, and I also integrate LLMs and agentic tooling with Anthropic Claude, OpenAI GPT, and AWS Bedrock. I've used Docker and Kubernetes since 2016 and Podman more recently, and I'm a Certified ScrumMaster and Certified Scrum Professional who has worked as both a Scrum Master and a Scrum instructor. On top of that I bring general IT experience in cybersecurity, Linux, setting up AWS environments, and Tier 1 and Tier 2 support, and I hold an active TS/SCI clearance with CI polygraph.
 """
@@ -923,10 +923,10 @@ body = "I took on senior and lead roles across the Navy, Homeland Security, the 
 match = ["\\(Navy\\)", "\\(DHS\\)", "Plarium", "\\(DTRA\\)", "CJIS", "^GE Transportation"]
 
 [[story_acts]]
-title = "Now: UI lead and AI"
+title = "Now: Forward deployed engineering and AI"
 years = "2026 to today"
 start = 2026
-body = "Today I'm a statistician and data scientist at CACI supporting the National Geospatial-Intelligence Agency, where I build full stack applications and data analytics products, and a senior software and AI developer at Eagle Integrated Services supporting the U.S. Army's CECOM, after most of 2026 as a UI team lead at CACI on a U.S. Navy program, and I run StrikeWorks Studio alongside it all. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
+body = "Today I'm a senior software engineer and statistician at CACI supporting the National Geospatial-Intelligence Agency, and a senior software and AI developer through Eagle Integrated Services and Quadrant Inc. supporting the U.S. Army's CECOM. Before that, I spent most of 2026 as a forward deployed UI lead at CACI on a U.S. Navy program, and I run StrikeWorks Studio alongside it all. More and more of what I build puts AI to work, like FirstPass, where agents prepare a pull request and a person stays in charge of what ships."
 match = ["^Eagle Integrated", "^CACI", "StrikeWorks Studio"]
 
 [[experience]]
@@ -936,7 +936,7 @@ logo = "/logos/caci.svg"
 period = "Feb 2026 – Present"
 
 [[experience.positions]]
-title = "Statistician / Data Scientist"
+title = "Senior Software Engineer / Statistician / Data Scientist"
 period = "Dec 2026 – Present"
 note = "National Geospatial-Intelligence Agency (NGA)"
 highlights = [
@@ -949,7 +949,7 @@ highlights = [
 ]
 
 [[experience.positions]]
-title = "Senior Software Engineer, UI Team Lead"
+title = "Senior Software Engineer, UI Team Lead / Forward Deployed Engineer"
 period = "Feb 2026 – Dec 2026"
 note = "U.S. Navy program"
 highlights = [
@@ -964,9 +964,9 @@ highlights = [
 ]
 
 [[experience]]
-company = "Eagle Integrated Services, LLC (EIS)"
+company = "Eagle Integrated Services, LLC (EIS) | Quadrant Inc."
 sector = "defense"
-title = "Senior Software / AI Developer"
+title = "Senior Software / AI Developer / Forward Deployed Engineer"
 period = "Dec 2026 – Present"
 highlights = [
   "Supporting the AI integration effort for the U.S. Army Communications-Electronics Command (CECOM) ASIC program through Quadrant Inc., developing and maintaining working software and automation scripts that meet the customer's needs.",
@@ -1548,7 +1548,7 @@ Lately that has grown to include AI, because I think tools like Claude and GPT, 
 [[questions]]
 question = "Tell us about your current responsibilities."
 answer = """
-I just started as a Statistician / Data Scientist at CACI, supporting the National Geospatial-Intelligence Agency, where I'll be building, deploying, and sustaining full stack applications and data analytics products and the cloud environments they run on. I also recently started as a Senior Software / AI Developer at Eagle Integrated Services, supporting the U.S. Army's CECOM, so I'm still getting settled into both. Before that I was a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program, where I led the UI side of a React and TypeScript app with a Go backend, which meant building and reviewing components, keeping our MUI theme and Figma design system in step, and making sure everything was tested with Playwright before it went out through Jenkins.
+I work as a Senior Software Engineer and Statistician / Data Scientist at CACI, supporting the National Geospatial-Intelligence Agency, where I build, deploy, and sustain full stack applications and data analytics products and the cloud environments they run on. I also work as a Senior Software / AI Developer through Eagle Integrated Services and Quadrant Inc., supporting the U.S. Army's CECOM. Before that I was a Senior Software Engineer and UI Team Lead at CACI, embedded with a U.S. Navy program, where I led the UI side of a React and TypeScript app with a Go backend, including component review, MUI and Figma design-system alignment, and Playwright testing before release through Jenkins.
 
 I also built Grafana-like dashboards and self-service portals that let Navy stakeholders find and export their own data, and I helped bring generative AI into our workflow and taught my team and CACI's knowledge groups how to use it well. Alongside all of that I run StrikeWorks Studio, where I build web apps and dashboards for clients.
 """
